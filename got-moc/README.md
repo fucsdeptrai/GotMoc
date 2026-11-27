@@ -6,6 +6,12 @@ Xem [nội dung thương hiệu và website Gót Mộc](data/website/noi-dung-we
 
 Thanh điều hướng nhanh dùng React, Framer Motion và Lucide. Dải lụa ở Hero dùng WebGL, với nền kem tĩnh khi hiệu ứng tắt. Khi sửa `src/dock.tsx` hoặc các thành phần trong `src/components/`, chạy `npm ci` rồi `npm run build:dock` trong thư mục `got-moc/`. Kết quả nằm ở `dist/dock.js` để máy chủ tiếp tục phục vụ trực tiếp thư mục `dist/`.
 
+## Showcase 3D trang chủ
+
+Sân khấu dùng `dist/assets/showcase/carousel-stage.glb`. Đổi đường dẫn sân khấu và năm mẫu ở `STAGE_MODEL_PATH` và `CLOG_MODELS` trong `src/components/ClogStage3D.tsx`. Khi thay sân khấu, giữ tên các mesh mặt bục trong `PEDESTALS` hoặc cập nhật danh sách đó theo thứ tự bục giữa, rồi bốn đĩa từ trái sang phải. Xuất mẫu guốc riêng, bỏ phông studio, đèn và camera, kèm texture trong GLB.
+
+Chạy `npm run check:showcase` và `npm run build:showcase` sau khi sửa mã. Bundle `dist/vong-xoay.js` được tải khi người dùng cuộn đến gần showcase. Môi trường ánh sáng dùng bản đóng gói cục bộ của [studio_small_03](https://polyhaven.com/a/studio_small_03).
+
 ## Kết nối bảng tính và quản trị
 
 1. Tạo **một Google Sheet riêng cho Gót Mộc**. Đặt múi giờ của bảng tính và dự án Apps Script là Việt Nam (`Asia/Ho_Chi_Minh`).

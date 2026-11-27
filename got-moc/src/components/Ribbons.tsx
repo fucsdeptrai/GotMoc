@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 
 interface RibbonsProps {
   interactionTarget?: HTMLElement;
+  interactive?: boolean;
+  driftSpeed?: number;
   colors?: readonly string[];
   baseSpring?: number;
   baseFriction?: number;
@@ -159,6 +161,8 @@ function createRenderer(background: NonNullable<RibbonsProps["backgroundColor"]>
 
 export function Ribbons({
   interactionTarget,
+  interactive = true,
+  driftSpeed = 1,
   colors = palette,
   baseSpring = .025,
   baseFriction = .9,
@@ -216,7 +220,7 @@ export function Ribbons({
       const elapsed = lastTime ? Math.min(time - lastTime, 50) : frameLength;
       const step = elapsed / frameLength;
       lastTime = time;
-      phase += elapsed / 1000;
+      phase += elapsed * driftSpeed / 1000;
       if (!tracking) {
         target.x = .18 + .59 * Math.sin(phase * .65);
         target.y = -.45 + .18 * Math.sin(phase * .85);
@@ -313,11 +317,13 @@ export function Ribbons({
     window.addEventListener("resize", sync);
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
-    area.addEventListener("mousemove", mouseMove);
-    area.addEventListener("mouseleave", release);
-    area.addEventListener("touchmove", touchMove, { passive: true });
-    area.addEventListener("touchend", release);
-    area.addEventListener("touchcancel", release);
+    if (interactive) {
+      area.addEventListener("mousemove", mouseMove);
+      area.addEventListener("mouseleave", release);
+      area.addEventListener("touchmove", touchMove, { passive: true });
+      area.addEventListener("touchend", release);
+      area.addEventListener("touchcancel", release);
+    }
     sync();
 
     return () => {
@@ -327,15 +333,17 @@ export function Ribbons({
       window.removeEventListener("resize", sync);
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
-      area.removeEventListener("mousemove", mouseMove);
-      area.removeEventListener("mouseleave", release);
-      area.removeEventListener("touchmove", touchMove);
-      area.removeEventListener("touchend", release);
-      area.removeEventListener("touchcancel", release);
+      if (interactive) {
+        area.removeEventListener("mousemove", mouseMove);
+        area.removeEventListener("mouseleave", release);
+        area.removeEventListener("touchmove", touchMove);
+        area.removeEventListener("touchend", release);
+        area.removeEventListener("touchcancel", release);
+      }
       renderer?.canvas.removeEventListener("webglcontextlost", contextLost);
       renderer?.dispose();
     };
-  }, [interactionTarget, colors, baseSpring, baseFriction, baseThickness, offsetFactor, maxAge, pointCount, speedMultiplier, enableFade, enableShaderEffect, effectAmplitude, backgroundColor]);
+  }, [interactionTarget, interactive, driftSpeed, colors, baseSpring, baseFriction, baseThickness, offsetFactor, maxAge, pointCount, speedMultiplier, enableFade, enableShaderEffect, effectAmplitude, backgroundColor]);
 
   return <div ref={containerRef} className="ribbons-canvas" aria-hidden="true" />;
 }

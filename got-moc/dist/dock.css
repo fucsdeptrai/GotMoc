@@ -23,12 +23,12 @@
   max-width: 100%;
   gap: .5rem;
   padding: 0 .75rem .4375rem;
-  border: 1px solid rgb(92 58 33 / .15);
+  border: 1px solid rgb(92 58 33 / .33);
   border-radius: 999px;
-  background: rgb(250 246 240 / .8);
+  background: rgb(250 246 240 / .93);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: 0 .5rem 2rem rgb(42 26 16 / .24);
+  box-shadow: 0 .5rem 2rem rgb(42 26 16 / .24), 0 .125rem .4rem rgb(42 26 16 / .12);
   pointer-events: auto;
 }
 

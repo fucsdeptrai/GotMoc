@@ -13,7 +13,6 @@
   <script defer src="noi-dung.js"></script>
   <script defer src="site.js"></script>
   <script defer src="dich-vu.js"></script>
-  <script defer src="vong-xoay.js"></script>
   <script defer src="trang-chu.js"></script>
   <script defer src="dock.js"></script>
 </head>
@@ -174,21 +173,10 @@
 
       <section class="wrap spin" aria-labelledby="spin-title">
         <h2 id="spin-title">5 mẫu guốc mộc hiện đại</h2>
-        <p>Kéo ngang để xoay, kéo lên xuống để đổi góc nhìn. Chạm vào ảnh để xem mẫu.</p>
-        <div class="spin-stage" id="spin-stage" aria-hidden="true">
-          <div class="spin-scene" id="spin-scene">
-            <div class="spin-floor"></div>
-            <div class="spin-ring" id="spin-ring"></div>
-          </div>
+        <p>Chạm vào mô hình để phóng to rồi kéo để xoay. Chọn tên mẫu bên dưới để xem sản phẩm.</p>
+        <div id="spin-showcase">
+          <div class="spin-stage"><p class="spin-loading" role="status">Đang tải sân khấu 3D…</p></div>
         </div>
-        <div class="spin-controls" id="spin-controls" role="group" aria-label="Điều khiển vòng xoay">
-          <button type="button" class="outline" id="spin-prev">Mẫu trước</button>
-          <p><a id="spin-product" href="#/re-play">Re:Play</a></p>
-          <button type="button" class="outline" id="spin-next">Mẫu sau</button>
-        </div>
-        <p class="spin-summary" id="spin-summary"></p>
-        <button type="button" id="spin-auto" class="spin-auto" hidden>Dừng tự xoay</button>
-        <p id="spin-status" class="visually-hidden" aria-live="polite"></p>
       </section>
 
       <section class="wrap feature" aria-labelledby="feature-title">
@@ -464,53 +452,79 @@
       <a class="text-link" href="https://www.instagram.com/got_moc/">Xem ảnh phối đồ trên Instagram</a>
     </section>
 
-    <section class="wrap page subpage" data-page="cau-chuyen" hidden aria-labelledby="story-title">
+    <section class="wrap page subpage story-page" data-page="cau-chuyen" hidden aria-labelledby="story-title">
       <p class="eyebrow">Về Gót Mộc</p>
       <h1 id="story-title">Khi di sản bước vào nhịp sống hôm nay</h1>
       <p class="lead">Thoát khuôn Mộc, Bật Gu độc.</p>
-      <div class="feature">
-        <div class="feature-copy">
-          <h2>Câu chuyện thương hiệu &amp; Sứ mệnh</h2>
+      <section class="story-mission" aria-labelledby="mission-title">
+        <div class="story-copy">
+          <h2 id="mission-title">Câu chuyện thương hiệu &amp; Sứ mệnh</h2>
           <p>Gót Mộc đưa phom guốc mộc truyền thống thoát khỏi khuôn mẫu cũ để đồng hành cùng Gen Z. Thương hiệu giữ hồn gỗ và bản sắc văn hóa Việt, làm mới chất liệu, phom dáng và cách phối để người trẻ tự tin thể hiện cá tính riêng.</p>
           <p>Cảm hứng đến từ nghề thủ công và chất liệu gỗ tự nhiên của guốc mộc Việt Nam. Gót Mộc đưa vẻ đẹp mộc mạc vốn gắn với ký ức truyền thống bước vào thời trang và lối sống đương đại.</p>
+          <section class="story-why" aria-labelledby="story-why-title">
+            <h2 id="story-why-title">Vì sao là Gót Mộc?</h2>
+            <p>Nhiều người trẻ yêu thích nét văn hóa và sự độc bản của guốc mộc, nhưng ngại mang thường xuyên vì kiểu dáng quen thuộc khó phối đồ, cùng lo lắng về độ cứng, cảm giác đau chân, trơn trượt và tiếng gõ. Gót Mộc muốn thay đổi điều đó bằng những thiết kế có thể phối linh hoạt với phong cách Casual, Streetwear và Smart-casual mỗi ngày.</p>
+          </section>
         </div>
-        <img class="story-art" src="assets/bia.webp" width="1800" height="684" loading="lazy" alt="Ảnh bìa nhận diện Gót Mộc">
-      </div>
-      <section class="story-why" aria-labelledby="story-why-title">
-        <h2 id="story-why-title">Vì sao là Gót Mộc?</h2>
-        <p>Nhiều người trẻ yêu thích nét văn hóa và sự độc bản của guốc mộc, nhưng ngại mang thường xuyên vì kiểu dáng quen thuộc khó phối đồ, cùng lo lắng về độ cứng, cảm giác đau chân, trơn trượt và tiếng gõ. Gót Mộc muốn thay đổi điều đó bằng những thiết kế có thể phối linh hoạt với phong cách Casual, Streetwear và Smart-casual mỗi ngày.</p>
+        <img class="story-portrait" src="assets/san-pham/uyen-moc.webp" width="744" height="1050" loading="lazy" alt="Đôi guốc gỗ Uyển Mộc với quai gấm">
       </section>
       <section class="brand-block" aria-labelledby="values-title">
         <h2 id="values-title">Chúng tôi tin vào</h2>
-        <div class="home-links four-cards">
-          <article><h3>Tự tin</h3><p>Sải bước vững vàng, tự do thể hiện cá tính riêng trên từng cung đường.</p></article>
-          <article><h3>Khác biệt</h3><p>Vượt khỏi khuôn mẫu cũ để mỗi thiết kế và cách phối mang dấu ấn riêng.</p></article>
-          <article><h3>Độc bản</h3><p>Kết hợp chất liệu tự nhiên, kỹ thuật thủ công và tư duy thiết kế sáng tạo.</p></article>
-          <article><h3>Bền vững</h3><p>Tôn trọng nghề truyền thống, ưu tiên tính ứng dụng lâu dài và trải nghiệm có trách nhiệm.</p></article>
+        <div class="story-values">
+          <article><span class="story-index">01</span><h3>Tự tin</h3><p>Sải bước vững vàng, tự do thể hiện cá tính riêng trên từng cung đường.</p></article>
+          <article><span class="story-index">02</span><h3>Khác biệt</h3><p>Vượt khỏi khuôn mẫu cũ để mỗi thiết kế và cách phối mang dấu ấn riêng.</p></article>
+          <article><span class="story-index">03</span><h3>Độc bản</h3><p>Kết hợp chất liệu tự nhiên, kỹ thuật thủ công và tư duy thiết kế sáng tạo.</p></article>
+          <article><span class="story-index">04</span><h3>Bền vững</h3><p>Tôn trọng nghề truyền thống, ưu tiên tính ứng dụng lâu dài và trải nghiệm có trách nhiệm.</p></article>
         </div>
       </section>
       <section class="brand-block" aria-labelledby="process-title">
         <h2 id="process-title">Từ khối gỗ đến đôi guốc</h2>
-        <div class="home-links">
-          <article><h3>Tạo phom &amp; Cải tiến</h3><p>Chọn gỗ, tạo dáng ôm chân và tối ưu độ êm, độ bám cho việc di chuyển hằng ngày.</p></article>
-          <article><h3>Chế tác &amp; Hoàn thiện</h3><p>Xử lý bề mặt gỗ bằng tay, chạm khắc họa tiết, rồi hoàn thiện quai và các chi tiết điểm nhấn.</p></article>
-          <article><h3>Biến hóa &amp; Kiểm tra</h3><p>Tích hợp hệ phối và thay quai linh hoạt, kiểm tra từng chi tiết trước khi đôi guốc đến tay người dùng.</p></article>
+        <div class="story-process">
+          <article>
+            <div class="story-landscape" aria-hidden="true"></div>
+            <div class="story-process-copy">
+              <h3>Tạo phom &amp; Cải tiến</h3>
+              <p>Chọn gỗ, tạo dáng ôm chân và tối ưu độ êm, độ bám cho việc di chuyển hằng ngày.</p>
+            </div>
+          </article>
+          <article>
+            <div class="story-landscape" aria-hidden="true"></div>
+            <div class="story-process-copy">
+              <h3>Chế tác &amp; Hoàn thiện</h3>
+              <p>Xử lý bề mặt gỗ bằng tay, chạm khắc họa tiết, rồi hoàn thiện quai và các chi tiết điểm nhấn.</p>
+            </div>
+          </article>
+          <article>
+            <div class="story-landscape" aria-hidden="true"></div>
+            <div class="story-process-copy">
+              <h3>Biến hóa &amp; Kiểm tra</h3>
+              <p>Tích hợp hệ phối và thay quai linh hoạt, kiểm tra từng chi tiết trước khi đôi guốc đến tay người dùng.</p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="brand-block" aria-labelledby="journey-title">
         <h2 id="journey-title">Hành trình 3 năm</h2>
         <p class="page-intro">The Cassette, The Vinyl và The Harmony kể câu chuyện guốc mộc bằng âm thanh và nhịp điệu. Ba chặng song hành với hành trình trưởng thành của người trẻ đô thị, từ phá bỏ định kiến, đón nhận nét bất toàn đến tự tin mang bản sắc Việt vào đời sống hiện đại.</p>
-        <div class="home-links">
-          <article><h3>The Cassette</h3><p>Bấm “Play” để bước qua định kiến cũ và đưa guốc mộc vào nhịp sống hiện đại.</p></article>
-          <article><h3>The Vinyl</h3><p>Ôm lấy những vết xước và nét bất toàn để biến chúng thành bản sắc riêng.</p></article>
-          <article><h3>The Harmony</h3><p>Giao hòa giữa bản lĩnh, sự thanh tao và niềm tự hào văn hóa Việt.</p></article>
-        </div>
+        <ol class="story-timeline">
+          <li><p class="story-index">Năm 01</p><h3>The Cassette</h3><p>Bấm “Play” để bước qua định kiến cũ và đưa guốc mộc vào nhịp sống hiện đại.</p></li>
+          <li><p class="story-index">Năm 02</p><h3>The Vinyl</h3><p>Ôm lấy những vết xước và nét bất toàn để biến chúng thành bản sắc riêng.</p></li>
+          <li><p class="story-index">Năm 03</p><h3>The Harmony</h3><p>Giao hòa giữa bản lĩnh, sự thanh tao và niềm tự hào văn hóa Việt.</p></li>
+        </ol>
       </section>
       <section class="brand-block" aria-labelledby="team-title">
         <h2 id="team-title">Nghệ nhân &amp; Đội ngũ</h2>
-        <div class="brand-columns">
-          <div><h3>Nghệ nhân &amp; Chế tác</h3><p>Gót Mộc đồng hành cùng Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo, xưởng thủ công hơn 100 năm tuổi tại khu vực Xóm Guốc xưa, nay thuộc phường Thủ Dầu Một, TP.HCM. Từ chọn gỗ, đẽo gót và chà nhám đến khắc laser, dát vàng hay khảm xà cừ, mỗi công đoạn làm nên một phần bản sắc của đôi guốc.</p></div>
-          <div><h3>Nhóm FLEXUAL</h3><p>Tập thể sinh viên học phần Chiến lược Quảng cáo, Khoa Quan hệ Công chúng, Trường Đại học Văn Lang. Nhóm mang góc nhìn Gen Z để kết nối thủ công truyền thống với thời trang và trải nghiệm hiện đại.</p></div>
+        <div class="story-team">
+          <article>
+            <div class="story-landscape" aria-hidden="true"></div>
+            <h3>Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo</h3>
+            <p>Gót Mộc đồng hành cùng Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo, xưởng thủ công hơn 100 năm tuổi tại khu vực Xóm Guốc xưa, nay thuộc phường Thủ Dầu Một, TP.HCM. Từ chọn gỗ, đẽo gót và chà nhám đến khắc laser, dát vàng hay khảm xà cừ, mỗi công đoạn làm nên một phần bản sắc của đôi guốc.</p>
+          </article>
+          <article>
+            <div class="story-landscape" aria-hidden="true"></div>
+            <h3>Nhóm FLEXUAL</h3>
+            <p>Tập thể sinh viên học phần Chiến lược Quảng cáo, Khoa Quan hệ Công chúng, Trường Đại học Văn Lang. Nhóm mang góc nhìn Gen Z để kết nối thủ công truyền thống với thời trang và trải nghiệm hiện đại.</p>
+          </article>
         </div>
       </section>
       <section class="brand-block atelier-intro" aria-labelledby="story-cta">

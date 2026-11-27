@@ -1,6 +1,36 @@
 "use strict";
 
 (() => {
+  const showcase = document.getElementById("spin-showcase");
+  if (!showcase) return;
+
+  function loadShowcase() {
+    const script = document.createElement("script");
+    script.src = "vong-xoay.js";
+    script.addEventListener("error", () => {
+      const status = showcase.querySelector(".spin-loading");
+      status.textContent = "Không thể tải sân khấu 3D.";
+      const link = document.createElement("a");
+      link.href = "#/bo-suu-tap";
+      link.textContent = "Xem các mẫu guốc";
+      status.append(link);
+    }, { once: true });
+    document.head.append(script);
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    loadShowcase();
+    return;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadShowcase();
+  }, { rootMargin: "280px 0px" });
+  observer.observe(showcase);
+})();
+
+(() => {
   const home = document.querySelector(".home-page");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches) return;
