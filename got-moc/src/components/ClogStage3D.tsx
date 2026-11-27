@@ -2,8 +2,8 @@ import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type 
 import { ContactShadows, Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
-  Box3, CatmullRomCurve3, Color, Group, MathUtils, PerspectiveCamera, Vector3,
-  type Object3D
+  Box3, CatmullRomCurve3, Color, Group, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, Vector3,
+  type Material, type Object3D
 } from "three";
 
 const ASSET_DIRECTORY = "assets/showcase/";
@@ -64,9 +64,48 @@ function prepareStage(source: Object3D) {
   return { stage, satellites: surfaces.slice(1), slots, orbit: new CatmullRomCurve3(slots, true) };
 }
 
-function centerClog(source: Object3D, excludeNode?: string) {
+function centerClog(source: Object3D, config: typeof CLOG_MODELS[number]) {
+  const { slug, excludeNode } = config;
+  const isUyenMoc = slug === "uyen-moc";
   const model = source.clone(true);
   if (excludeNode) model.children.find(child => glbName(child.name) === glbName(excludeNode))?.removeFromParent();
+  const finishes = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+  model.traverse(object => {
+    if (!(object instanceof Mesh)) return;
+    const tune = (material: Material) => {
+      if (!(material instanceof MeshStandardMaterial) || (!material.metalnessMap && material.metalness >= .5)) return material;
+      const existing = finishes.get(material);
+      if (existing) return existing;
+
+      // Keep the baked maps and reduce the studio reflections over wood and fabric.
+      const finish = material.clone();
+      if (finish instanceof MeshPhysicalMaterial) {
+        finish.specularIntensity *= .45;
+        finish.clearcoat *= .25;
+        if (!finish.roughnessMap) finish.roughness = Math.max(finish.roughness, .68);
+      }
+      if (finish.map) {
+        // Adjust the baked base color before lighting, leaving normal and roughness maps intact.
+        const pivot = isUyenMoc ? ".76" : ".48";
+        const gamma = isUyenMoc ? "1.6" : "1.22";
+        finish.customProgramCacheKey = () => `clog-contrast-${pivot}-${gamma}`;
+        finish.onBeforeCompile = shader => {
+          shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
+            #include <map_fragment>
+            float luma = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+            float value = sqrt(clamp(luma, 0., 1.));
+            float adjusted = value < ${pivot}
+              ? ${pivot} * pow(value / ${pivot}, ${gamma})
+              : 1. - (1. - ${pivot}) * pow((1. - value) / (1. - ${pivot}), ${gamma});
+            diffuseColor.rgb *= adjusted * adjusted / max(luma, .0001);
+          `);
+        };
+      }
+      finishes.set(material, finish);
+      return finish;
+    };
+    object.material = Array.isArray(object.material) ? object.material.map(tune) : tune(object.material);
+  });
   const bounds = new Box3().setFromObject(model, true);
   const center = bounds.getCenter(new Vector3());
   const size = bounds.getSize(new Vector3());
@@ -123,7 +162,7 @@ type SceneProps = {
 function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onReady }: SceneProps) {
   const models = useGLTF(MODEL_PATHS, false, true);
   const { stage, satellites, slots, orbit } = useMemo(() => prepareStage(models[0].scene), [models]);
-  const clogs = useMemo(() => models.slice(1).map((model, index) => centerClog(model.scene, CLOG_MODELS[index].excludeNode)), [models]);
+  const clogs = useMemo(() => models.slice(1).map((model, index) => centerClog(model.scene, CLOG_MODELS[index])), [models]);
   const groups = useRef<(Group | null)[]>([]);
   const dragging = useRef(false);
   const zoomTarget = useRef<number | null>(null);
@@ -219,10 +258,10 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
       <primitive object={spotlightTarget} position={[0, heroY, 0]} />
       <spotLight
         position={[.1, 3.4, .8]} target={spotlightTarget} color="#FFE0B2"
-        intensity={18} angle={.73} penumbra={.85}
+        intensity={12} angle={.73} penumbra={.85}
       />
       <hemisphereLight color="#FFF4E5" groundColor="#A7836E" intensity={1.12} />
-      <directionalLight color="#FFF4E8" position={[-2, 2.8, -1]} intensity={1.05} />
+      <directionalLight color="#FFF4E8" position={[-2, 2.8, 1.4]} intensity={.65} />
       <pointLight color={AMBER} position={[0, .16, .72]} intensity={.25} distance={.8} />
       <AmberHalo />
       {clogs.map((clog, index) => (
@@ -281,7 +320,7 @@ export function ClogStage3D({ onUnavailable, ...sceneProps }: SceneProps & { onU
         }}
       >
         <Suspense fallback={null}>
-          <Environment files={STUDIO_ENVIRONMENT_PATH} environmentIntensity={.45} />
+          <Environment files={STUDIO_ENVIRONMENT_PATH} environmentIntensity={.3} />
           <Scene {...sceneProps} />
         </Suspense>
       </Canvas>

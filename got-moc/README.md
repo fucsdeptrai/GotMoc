@@ -10,6 +10,15 @@ Thanh điều hướng nhanh dùng React, Framer Motion và Lucide. Dải lụa 
 
 Sân khấu dùng `dist/assets/showcase/carousel-stage.glb`. Đổi đường dẫn sân khấu và năm mẫu ở `STAGE_MODEL_PATH` và `CLOG_MODELS` trong `src/components/ClogStage3D.tsx`. Khi thay sân khấu, giữ tên các mesh mặt bục trong `PEDESTALS` hoặc cập nhật danh sách đó theo thứ tự bục giữa, rồi bốn đĩa từ trái sang phải. Xuất mẫu guốc riêng, bỏ phông studio, đèn và camera, kèm texture trong GLB.
 
+Các GLB guốc trên web dùng texture bake từ file Blender gốc. Từ thư mục `got-moc/`, ví dụ xuất lại Re:Play bằng Blender 5.3:
+
+```sh
+blender -b data/*Got-Moc-3D*/re-play.blend -t 6 --python-exit-code 1 \
+  -P scripts/bake-showcase.py -- /tmp/re-play.glb
+```
+
+Script giữ riêng UV nguồn và UV bake, rồi nhúng Base Color, normal tangent-space và roughness/metallic theo từng vật liệu. Xuất ra thư mục tạm, kiểm tra mẫu trong trình duyệt trước khi thay GLB ở `dist/assets/showcase/`. Có thể nén texture bằng WebP và hình học bằng Meshopt như các bản đang phục vụ. Khi nén các map normal và roughness/metallic, dùng chế độ lossless.
+
 Chạy `npm run check:showcase` và `npm run build:showcase` sau khi sửa mã. Bundle `dist/vong-xoay.js` được tải khi người dùng cuộn đến gần showcase. Môi trường ánh sáng dùng bản đóng gói cục bộ của [studio_small_03](https://polyhaven.com/a/studio_small_03).
 
 ## Kết nối bảng tính và quản trị

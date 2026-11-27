@@ -6,7 +6,7 @@
   --ink: #302118;
   --muted: #655045;
   --line: #cfc2b4;
-  --serif: Georgia, "Times New Roman", serif;
+  --serif: "Noto Serif", Georgia, "Times New Roman", serif;
   --motion-ease: cubic-bezier(.2,.75,.22,1);
   --motion-spring: cubic-bezier(.22,1.3,.38,1);
   font-family: system-ui, sans-serif;
@@ -317,6 +317,8 @@ main:has(.story-page:not([hidden])) + .footer {
 .footer-brand p + p { margin-top: .3rem; }
 .footer-brand .footer-credit { margin-top: .85rem; font-size: .85rem; }
 .brand-footer nav, .footer-social-links { display: grid; justify-items: start; gap: .25rem; }
+.brand-footer .footer-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .85rem; }
+.footer-catalog h3 { grid-column: 1 / -1; }
 .brand-footer nav h3 {
   margin: .2rem 0 .65rem;
   color: var(--footer-heading);
@@ -349,7 +351,7 @@ main:has(.story-page:not([hidden])) + .footer {
   .brand-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .footer-brand, .footer-social { grid-column: 1 / -1; }
+  .footer-brand, .footer-catalog, .footer-social { grid-column: 1 / -1; }
   .footer-social-links { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
 }
 dialog { width: min(32rem, 100% - 2rem); max-height: 85dvh; overflow: auto; padding: 1.25rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
@@ -608,14 +610,13 @@ main:has(.story-page:not([hidden])) { background: #F7F5F0; }
 .story-copy p { margin-top: .85rem; }
 .story-why { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); }
 .story-why h2 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
-.story-portrait, .story-landscape {
+.story-mission-image, .story-landscape {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
   background: var(--story-cream);
 }
-.story-portrait { aspect-ratio: 4 / 5; max-width: 28rem; justify-self: end; }
 .story-landscape { aspect-ratio: 16 / 10; }
 .story-values, .story-process, .story-team, .story-timeline { display: grid; gap: var(--story-gap); }
 .story-values { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -652,7 +653,6 @@ main:has(.story-page:not([hidden])) { background: #F7F5F0; }
 }
 @media (max-width: 700px) {
   .story-mission, .story-process, .story-timeline, .story-team { grid-template-columns: 1fr; }
-  .story-portrait { justify-self: start; }
   .story-timeline li { padding: 0 0 0 1.4rem; }
   .story-timeline li::before { top: .4rem; }
   .story-timeline li:not(:last-child)::after {
