@@ -2,9 +2,11 @@
 
 Gót Mộc và Lộc Cộc là hai đồ án môn học cùng lớp. Dùng Lộc Cộc làm mốc cho phạm vi và cấu trúc, rồi đưa nhận diện, sản phẩm, nội dung và số liệu của Gót Mộc vào. Có thể gửi từng phần hoặc trả lời ngay trong chat.
 
-Bản website nằm ở [got-moc/dist/index.html](../got-moc/dist/index.html) và có thể mở trực tiếp trong trình duyệt. Bản này dùng cấu trúc điều hướng, tìm kiếm và Atelier 3D từ Lộc Cộc. Trang liên hệ dẫn đến các kênh của nhóm; bộ sưu tập đã lưu và bản nháp thiết kế nằm trên trình duyệt. Atelier tải thư viện Three.js khi mở trang thiết kế.
+Bản website nằm ở [got-moc/dist/index.html](../dist/index.html) và có thể mở trực tiếp trong trình duyệt. Bản này dùng cấu trúc điều hướng, tìm kiếm và Atelier 3D từ Lộc Cộc. Trang liên hệ dẫn đến các kênh của nhóm. Danh sách sản phẩm đã lưu và bản nháp thiết kế nằm trên trình duyệt. Atelier tải thư viện Three.js khi mở trang thiết kế.
 
 Bộ logo và ảnh bìa gốc nằm trong [logo/](logo/). Ảnh chụp và liên kết ba kênh nằm trong [bao-cao/mang-xa-hoi/](bao-cao/mang-xa-hoi/README.md).
+
+Thư mục `[GÓT MỘC] Ảnh website` có ảnh chính của năm mẫu guốc và ảnh phối đồ cho Re:Play, Wabi-Sabi. Bản WebP dành cho mục Collection nằm trong [dist/assets/lookbook/](../dist/assets/lookbook/).
 
 [Nội dung thương hiệu và website Gót Mộc](website/noi-dung-website.md) tập hợp câu chuyện thương hiệu, ba concept, năm mẫu guốc và nội dung dự kiến cho website.
 

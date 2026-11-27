@@ -1,0 +1,20 @@
+{
+  "name": "got-moc-website",
+  "private": true,
+  "scripts": {
+    "build:dock": "esbuild src/dock.tsx --bundle --minify --jsx=automatic --format=iife --legal-comments=eof --outfile=dist/dock.js",
+    "check:dock": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler --jsx react-jsx src/dock.tsx"
+  },
+  "dependencies": {
+    "framer-motion": "11.18.2",
+    "lucide-react": "0.475.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

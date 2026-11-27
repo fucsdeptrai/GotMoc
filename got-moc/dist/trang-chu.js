@@ -14,7 +14,7 @@
       }
     }, { threshold: .12, rootMargin: "0px 0px -4% 0px" });
 
-    for (const heading of home.querySelectorAll("section[aria-labelledby] > h2, .feature-copy > h2")) {
+    for (const heading of home.querySelectorAll("section[aria-labelledby] > h2, .feature-copy > h2, .atelier-intro-copy > h2")) {
       const title = heading.textContent.trim();
       const words = title.split(/\s+/).map((word, index) => {
         const mask = document.createElement("span");

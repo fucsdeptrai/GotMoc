@@ -2,9 +2,9 @@
 
 Website tĩnh trong `dist/`. Trang quản trị ở `dist/quantrivien/index.html`, báo cáo ở `dist/quantrivien/baocao.html`. Backend Apps Script nằm ngoài thư mục website.
 
-Xem [nội dung thương hiệu và website Gót Mộc](../got-moc-tai-lieu/website/noi-dung-website.md) để tra cứu nội dung thương hiệu, sản phẩm và các mục dự kiến trên website.
+Xem [nội dung thương hiệu và website Gót Mộc](data/website/noi-dung-website.md) để tra cứu nội dung thương hiệu, sản phẩm và các mục dự kiến trên website. [Tư liệu gốc](data/README.md) nằm trong `data/`. Website dùng ảnh WebP trong `dist/assets/`.
 
-Điền URL kênh chính thức vào `youtube` và `zalo` trong `dist/cau-hinh.js` để hiện các liên kết tương ứng.
+Thanh điều hướng nhanh dùng React, Framer Motion và Lucide. Dải lụa ở Hero dùng WebGL, với nền kem tĩnh khi hiệu ứng tắt. Khi sửa `src/dock.tsx` hoặc các thành phần trong `src/components/`, chạy `npm ci` rồi `npm run build:dock` trong thư mục `got-moc/`. Kết quả nằm ở `dist/dock.js` để máy chủ tiếp tục phục vụ trực tiếp thư mục `dist/`.
 
 ## Kết nối bảng tính và quản trị
 

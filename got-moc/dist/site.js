@@ -4,6 +4,7 @@ const pages = Array.from(document.querySelectorAll("[data-page]"));
 const productPages = pages.filter(page => page.hasAttribute("data-product"));
 const pageByRoute = new Map(pages.map(page => [page.dataset.page, page]));
 const main = document.getElementById("noi-dung");
+const cartDrawer = document.getElementById("cart-drawer");
 const nav = Array.from(document.querySelectorAll(".main-nav a"));
 const navMenus = Array.from(document.querySelectorAll(".nav-menu"));
 const sectionRoutes = new Map(Array.from(document.querySelectorAll("[data-section-route]"),
@@ -32,6 +33,7 @@ function route() {
   const nextRoute = article || sectionTarget || contactRoute ? path : nextPage.dataset.page;
 
   if (nextRoute === activeRoute) return;
+  if (cartDrawer.open) cartDrawer.close();
   const previousPage = activePage;
   activePage = nextPage;
   activeRoute = nextRoute;
@@ -142,17 +144,6 @@ document.addEventListener("keydown", event => {
   opened.open = false;
   opened.querySelector("summary").focus();
 });
-
-const channels = { youtube: /^(?:www\.)?youtube\.com$|^youtu\.be$/, zalo: /^(?:www\.)?zalo\.me$/ };
-for (const link of document.querySelectorAll("[data-channel]")) {
-  const name = link.dataset.channel;
-  try {
-    const url = new URL(window.GOT_MOC_CONFIG[name]);
-    if (url.protocol !== "https:" || !channels[name].test(url.hostname)) continue;
-    link.href = url.href;
-    link.hidden = false;
-  } catch { /* Liên kết xuất hiện khi có URL chính thức. */ }
-}
 
 function readLocal(key) {
   try {
@@ -303,16 +294,28 @@ function displayResults() {
 
 query.addEventListener("input", displayResults);
 
-for (const button of document.querySelectorAll("[data-open]")) {
-  const dialog = document.getElementById(button.dataset.open);
-  button.addEventListener("click", () => {
-    if (dialog.id === "search") {
-      query.value = "";
-      displayResults();
-    }
-    dialog.showModal();
-  });
+const cartContent = document.getElementById("cart-content");
+const cartPage = cartContent.parentElement;
+const dialogs = new Map(Array.from(document.querySelectorAll("dialog"), dialog => [dialog.id, dialog]));
+
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("[data-open]");
+  const dialog = dialogs.get(trigger?.dataset.open);
+  if (!dialog || dialog.open) return;
+
+  if (dialog.id === "search") {
+    query.value = "";
+    displayResults();
+  }
+  if (dialog === cartDrawer) cartDrawer.append(cartContent);
+  dialog.showModal();
+});
+
+for (const dialog of dialogs.values()) {
   dialog.addEventListener("click", event => {
     if (event.target.closest('a[href^="#/"]')) dialog.close();
   });
 }
+cartDrawer.addEventListener("close", () => {
+  if (!cartDrawer.open) cartPage.append(cartContent);
+});

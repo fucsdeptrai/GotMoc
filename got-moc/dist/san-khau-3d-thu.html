@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sân khấu 3D thử nghiệm | Gót Mộc</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dock.css">
   <script defer src="san-khau-3d-thu.js"></script>
+  <script defer src="dock.js"></script>
   <style>
     body { background: #1f1713; color: #fbf2e3; }
     main { width: min(100% - 2rem, 76rem); margin-inline: auto; }
@@ -36,7 +38,7 @@
     @media (max-width: 550px) { canvas { height: 24rem; } }
   </style>
 </head>
-<body>
+<body class="turntable-page">
   <main>
     <header>
       <img src="assets/bieutuong.webp" width="240" height="240" alt="Gót Mộc">
@@ -65,5 +67,6 @@
     </div>
     <a id="model-link" class="model-link" href="index.html#/wabi">Xem ảnh Wabi</a>
   </main>
+  <div id="gm-dock" data-dock-page="turntable"></div>
 </body>
 </html>

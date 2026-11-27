@@ -3,7 +3,5 @@ window.GOT_MOC_CONFIG = Object.freeze({
   endpoint: "",
   campaignStart: "",
   trackVisits: false,
-  vercelAnalyticsScript: "",
-  youtube: "",
-  zalo: ""
+  vercelAnalyticsScript: ""
 });
