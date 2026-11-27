@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sân khấu 3D thử nghiệm | Gót Mộc</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f7f3ea;
+  --cream: #e7e2d8;
+  --wood: #7d4d32;
+  --ink: #302118;
+  --muted: #655045;
+  --line: #cfc2b4;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .24em; }
+p { margin: 0; line-height: 1.65; }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.75rem, 6.25vw, 6rem); line-height: 1.02; letter-spacing: -.058em; }
+h2 { font-size: clamp(1.65rem, 3.2vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
+h1 em { color: var(--wood); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.wrap { width: min(100% - 5rem, 83rem); margin-inline: auto; }
+main { min-height: 55vh; }
+
+.skip { position: absolute; z-index: 2; top: .75rem; left: .75rem; padding: .75rem 1rem; background: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: translateY(0); }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; }
+.header-inner { min-height: 5.25rem; }
+.brand img { width: 9rem; height: auto; }
+.main-nav, .header-tools, .socials, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+.main-nav a { font-size: .92rem; font-weight: 600; text-decoration: none; }
+.main-nav a:hover, .main-nav a[aria-current] { color: var(--wood); text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; margin-top: clamp(1.25rem, 4vw, 3.25rem); }
+.hero-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: clamp(1.6rem, 4vw, 4rem); background: var(--cream); }
+.eyebrow { color: var(--wood); font-size: .875rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.hero-copy > p:not(.eyebrow) { max-width: 26rem; color: var(--muted); }
+.hero-art { display: block; min-height: 23rem; background: var(--wood); overflow: hidden; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 82% center; }
+.actions { margin-top: .35rem; }
+
+.button, .outline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  padding: .65rem .95rem;
+  border: 1px solid var(--wood);
+  border-radius: .2rem;
+  background: var(--wood);
+  color: #fffaf0;
+  font: 650 .94rem/1.2 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.outline { background: transparent; color: var(--wood); }
+.button:hover, .outline:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.text-link { display: inline-block; color: var(--wood); font-weight: 650; }
+.text-link:hover { color: var(--ink); }
+
+.feature, .atelier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1.25rem, 5vw, 5rem); align-items: center; }
+.feature { padding-block: clamp(2rem, 6vw, 5rem); }
+.feature-copy { display: grid; justify-items: start; gap: .85rem; }
+.feature-copy h2 { font-size: clamp(2.6rem, 6vw, 5.5rem); }
+.feature-copy p:not(.eyebrow) { max-width: 37ch; }
+.lead { color: var(--wood); font: italic clamp(1.25rem, 2.3vw, 1.75rem)/1.35 var(--serif); }
+.photo-frame {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.photo-frame img { width: 100%; height: auto; }
+.product-detail .photo-frame img { max-height: 33rem; object-fit: contain; }
+.catalog-group { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.catalog-group h2 { margin-bottom: .45rem; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.catalog-card { max-width: 37rem; border: 1px solid var(--line); background: var(--cream); text-decoration: none; }
+.catalog-card:hover h3 { text-decoration: underline; }
+.catalog-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e6dfd2; }
+.catalog-card h3 { margin: .8rem 1rem; font: 400 1.55rem/1.2 var(--serif); }
+
+.spin {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(1.6rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 50% 44%, #805638, var(--ink));
+  color: var(--paper);
+  text-align: center;
+}
+.spin > h2, .spin > p { padding-inline: 1rem; }
+.spin > p { margin-top: .5rem; }
+.spin-stage {
+  --card-width: clamp(7.25rem, 29vw, 15rem);
+  --ring-radius: calc(var(--card-width) * 1.06);
+  position: relative;
+  min-height: clamp(16rem, 42vw, 31rem);
+  overflow: hidden;
+  perspective: 1050px;
+  perspective-origin: 50% 46%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.spin-stage.is-dragging { cursor: grabbing; }
+.spin-scene, .spin-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.spin-scene { transform: rotateX(-12deg); }
+.spin-floor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--ring-radius) * 2.65);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #21120dd9 12%, #21120d55 68%, transparent);
+  transform: translate(-50%, -50%) translateY(calc(var(--card-width) * .55)) rotateX(90deg);
+}
+.spin-ring { display: grid; place-items: center; }
+.spin-card {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--card-width);
+  transform-style: preserve-3d;
+  transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius));
+}
+.spin-card img, .spin-card::before {
+  border: .35rem solid var(--paper);
+  border-radius: .55rem;
+  backface-visibility: hidden;
+}
+.spin-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--cream);
+  box-shadow: 0 1rem 1.75rem #23120866;
+  filter: brightness(var(--card-light, 1));
+  transform: translateZ(1px);
+}
+.spin-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #a27955, #60402b);
+  transform: rotateY(180deg) translateZ(1px);
+}
+.spin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem 1rem;
+  padding-inline: .75rem;
+}
+.spin-controls .outline { border-color: var(--cream); color: var(--paper); }
+.spin-controls .outline:hover { background: var(--paper); color: var(--ink); }
+.spin-controls p { min-width: min(9rem, 100%); font-weight: 650; }
+
+.home-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: clamp(2.75rem, 6vw, 5rem); border: 1px solid var(--line); }
+.home-links article { display: grid; align-content: start; justify-items: start; gap: .8rem; padding: clamp(1.2rem, 3vw, 2.5rem); }
+.home-links article + article { border-left: 1px solid var(--line); }
+.home-links h2 { font-size: clamp(1.45rem, 2.5vw, 2.25rem); }
+.subpage { padding-block: clamp(2rem, 6vw, 5rem); }
+.subpage > h1 { margin-block: .5rem 1rem; }
+.subpage .home-links { margin-block: 2rem 1.4rem; }
+.page-intro { max-width: 60ch; margin-bottom: 1.7rem; color: var(--muted); }
+.story-art { width: 100%; height: auto; }
+.narrow { max-width: 52rem; }
+.faq { margin-top: 2.75rem; }
+.faq h2 { margin-bottom: .7rem; }
+details { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+summary { font-weight: 650; cursor: pointer; }
+details p { margin-top: .65rem; }
+
+.atelier { gap: 1.3rem; align-items: stretch; }
+.at-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 25rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 40%, var(--paper), var(--cream));
+  text-align: center;
+}
+.at-stage canvas { position: absolute; inset: 0; display: block; cursor: grab; }
+.at-stage canvas:active { cursor: grabbing; }
+.at-stage p { padding: .65rem; }
+.at-help { display: none; position: absolute; z-index: 1; inset: auto 0 0; pointer-events: none; }
+.at-unavailable, .at-stage.ready .at-fallback, .at-stage.nogl .at-fallback { display: none; }
+.at-stage.ready .at-help, .at-stage.nogl .at-unavailable { display: block; }
+.at-ui, .draft { display: grid; align-content: start; justify-items: start; gap: .9rem; padding: 1.3rem; border: 1px solid var(--line); }
+.at-ui h2 { font: 700 1rem/1.35 system-ui, sans-serif; }
+.at-ui small { margin-left: .35rem; color: var(--muted); font-weight: 500; }
+.sw, .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.sw button, .chips button { color: var(--ink); border: 1px solid var(--line); cursor: pointer; background: var(--paper); }
+.sw button { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--c); }
+.chips button { min-height: 2.25rem; padding: .35rem .6rem; font: inherit; font-size: .9rem; }
+.at-ui button[aria-pressed="true"] { outline: 2px solid var(--wood); outline-offset: 1px; }
+.at-ui label { display: grid; gap: .4rem; width: min(100%, 19rem); }
+input, textarea { width: 100%; padding: .65rem; border: 1px solid var(--line); background: #fffdf7; color: var(--ink); font: inherit; }
+textarea { resize: vertical; }
+.at-sum { color: var(--wood); }
+.draft { max-width: 44rem; margin-top: 2rem; scroll-margin-top: 1rem; }
+.draft p { color: var(--muted); }
+#draft-status:empty { display: none; }
+
+.footer { background: var(--ink); color: var(--cream); }
+.footer-inner { padding-block: 2rem 2.5rem; }
+.footer h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.footer p { margin-top: .4rem; }
+dialog { width: min(32rem, 100% - 2rem); max-height: 85dvh; overflow: auto; padding: 1.25rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(48 33 24 / .55); }
+.dialog-heading, .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.saved-item + .saved-item { margin-top: .65rem; }
+.dialog-heading { margin-bottom: 1rem; }
+dialog label { display: block; margin-bottom: .4rem; }
+.result-links { list-style: none; padding: 0; margin-bottom: 0; }
+.result-links li { padding: .6rem 0; border-top: 1px solid var(--line); }
+
+@media (max-width: 950px) {
+  .header-inner { padding-block: .75rem; }
+  .main-nav { order: 1; width: 100%; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2rem); }
+  .header-inner { gap: .6rem; }
+  .brand img { width: 6.75rem; }
+  .header-tools { gap: .35rem; }
+  .header-tools button { padding-inline: .45rem; }
+  .main-nav { gap: .6rem .85rem; }
+  .hero, .feature, .atelier, .home-links { grid-template-columns: 1fr; }
+  .hero-art { min-height: 0; }
+  .hero-art img { height: auto; }
+  .home-links article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .at-stage { min-height: 17rem; }
+}
+
+  </style>
+  <style>
+    body { background: #1f1713; color: #fbf2e3; }
+    main { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+    header img { width: 3rem; height: auto; }
+    header a { font-size: .92rem; }
+    h1 { font-size: clamp(2.25rem, 5.5vw, 4.6rem); margin: 1.2rem 0 .4rem; }
+    .intro { max-width: 62ch; color: #dcc7b4; }
+    .stage { position: relative; margin: 1.25rem 0 0; overflow: hidden; border: 1px solid #665043; border-radius: .4rem; background: #281d17; }
+    .stage-view { position: relative; }
+    canvas { display: block; width: 100%; height: clamp(24rem, 58vw, 38rem); }
+    canvas.is-orbiting { touch-action: none; cursor: grab; }
+    canvas.is-orbiting:active { cursor: grabbing; }
+    .inspect-model { position: absolute; padding: 0; border: 0; border-radius: .4rem; background: transparent; color: #fbf2e3; cursor: pointer; }
+    .inspect-model:hover { outline: 1px solid #f1d5a98c; outline-offset: 1px; }
+    .stage-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
+    .view-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .85rem 1rem; border-top: 1px solid #665043; }
+    .view-tools .outline { color: inherit; border-color: #af9275; }
+    .view-tools p { color: #dcc7b4; font-size: .92rem; }
+    .selectors { display: flex; justify-content: center; align-items: center; gap: clamp(.65rem, 3vw, 2rem); padding: 1.15rem .5rem 1.5rem; }
+    .selectors button { width: 3rem; height: 3rem; flex: 0 0 auto; border: 1px solid #af9275; border-radius: 50%; background: transparent; color: inherit; font: 1.8rem Georgia, serif; cursor: pointer; }
+    .selectors button:hover { background: #62432f; }
+    .selection { min-width: min(12rem, 45vw); text-align: center; }
+    .selection p { line-height: 1.3; }
+    #model-name { font: clamp(1.35rem, 4vw, 2rem)/1.2 Georgia, serif; }
+    #model-concept { margin-top: .3rem; color: #dcc7b4; font-size: .94rem; }
+    .model-link { display: block; text-align: center; margin-bottom: 1.8rem; color: #dcc7b4; }
+    @media (max-width: 550px) { canvas { height: 24rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="data:image/webp;base64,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" width="240" height="240" alt="Gót Mộc">
+    </header>
+    <h1>Bục xoay Gót Mộc</h1>
+    <p class="intro">Bấm mũi tên để xoay bục. Bấm vào đôi ở phía trước rồi kéo để xem 360°.</p>
+    <div class="stage">
+      <div class="stage-view">
+        <canvas id="stage" aria-label="Mâm xoay một tầng trưng bày năm đôi guốc 3D" aria-describedby="view-help"></canvas>
+        <button id="inspect-model" class="inspect-model" type="button" aria-label="Xem Wabi 360 độ" hidden></button>
+        <p id="stage-error" class="stage-error" role="status" hidden>Trình duyệt chưa bật WebGL. Hãy mở bản thử trong trình duyệt có hỗ trợ WebGL.</p>
+      </div>
+      <div class="view-tools">
+        <button class="outline" id="overview-view" type="button" hidden>Về bục xoay</button>
+        <p id="view-help">Phom 3D minh họa dựa trên ảnh sản phẩm.</p>
+      </div>
+    </div>
+    <div id="selectors" class="selectors" role="group" aria-label="Chọn đôi guốc">
+      <button type="button" id="previous" aria-label="Đôi trước">‹</button>
+      <div class="selection" aria-live="polite">
+        <p id="model-name">Wabi</p>
+        <p id="model-concept">Wabi-Sabi</p>
+      </div>
+      <button type="button" id="next" aria-label="Đôi sau">›</button>
+    </div>
+  </main>
+  <script>
+"use strict";
+
+// Bản thử cục bộ: mỗi đôi là lưới tam giác WebGL được dựng từ biên dạng đế và quai.
+const models = [
+  {name: "Wabi", slug: "wabi", concept: "Wabi-Sabi", wood: [.39,.22,.12], upper: [.85,.78,.66], heel: .18, style: "lattice"},
+  {name: "Sabi", slug: "sabi", concept: "Wabi-Sabi", wood: [.72,.57,.41], upper: [.17,.29,.45], heel: .12, style: "denim"},
+  {name: "Uy Linh Mộc", slug: "uy-linh-moc", concept: "Dấu Ấn Nam Phương", wood: [.36,.20,.11], upper: [.88,.82,.69], heel: .17, style: "silk"},
+  {name: "Uyển Mộc", slug: "uyen-moc", concept: "Dấu Ấn Nam Phương", wood: [.79,.70,.56], upper: [.73,.68,.76], heel: .14, style: "pearl"},
+  {name: "Re:Play", slug: "re-play", concept: "Mộc Re:Play", wood: [.60,.36,.20], upper: [.20,.15,.14], heel: .23, style: "belt"}
+];
+
+const plus = (a, b) => a.map((value, i) => value + b[i]);
+const minus = (a, b) => a.map((value, i) => value - b[i]);
+const times = (a, k) => a.map(value => value * k);
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const unit = a => times(a, 1 / (Math.hypot(...a) || 1));
+const lerp = (a, b, t) => a + (b - a) * t;
+const TAU = Math.PI * 2;
+const podiumHeight = .23;
+const podiumRadius = 1.66;
+const modelRadius = 1.02;
+const turnStep = TAU / models.length;
+const orbitStartDistance = 1.80;
+
+function triangle(mesh, a, b, c, color) {
+  const normal = unit(cross(minus(b,a), minus(c,a)));
+  for (const point of [a,b,c]) {
+    mesh.push(...point, ...normal, ...(typeof color === "function" ? color(point) : color));
+  }
+}
+
+function quad(mesh,a,b,c,d,color) {
+  triangle(mesh,a,b,c,color);
+  triangle(mesh,a,c,d,color);
+}
+
+function cylinder(radius, bottom, top, color) {
+  const mesh = [];
+  for (let i = 0; i < 64; i++) {
+    const a = i * TAU / 64, b = (i+1) * TAU / 64;
+    const p = y => [Math.cos(a)*radius,y,Math.sin(a)*radius];
+    const q = y => [Math.cos(b)*radius,y,Math.sin(b)*radius];
+    quad(mesh,p(bottom),p(top),q(top),q(bottom),color);
+    triangle(mesh,[0,top,0],q(top),p(top),color);
+  }
+  return mesh;
+}
+
+function deckInlays() {
+  const mesh = [];
+  const point = (angle, r) => [Math.sin(angle)*r,podiumHeight+.004,Math.cos(angle)*r];
+  for (let i=0; i<models.length; i++) {
+    for (let j=0; j<12; j++) {
+      const a=i*turnStep-.24+j*.04, b=a+.04;
+      quad(mesh,point(a,1.55),point(a,1.57),point(b,1.57),point(b,1.55),[.61,.36,.17]);
+    }
+  }
+  return mesh;
+}
+
+function pair(model) {
+  const mesh = [];
+  const arch = model.style === "lattice" ? .074 : model.style === "pearl" ? .032 : .011;
+  const soleTop = t => lerp(model.heel,.057,Math.min(1,t*1.29)) + .014*t**7;
+  const soleBottom = t => arch*Math.exp(-((t-.49)**2)/.023);
+  const grain = point => {
+    const wave = .09*Math.sin(point[1]*360 + Math.sin(point[2]*20)*1.5)
+      + .045*Math.sin(point[1]*710 + point[0]*35 + point[2]*16);
+    return times(model.wood, 1 + wave);
+  };
+
+  for (const center of [-.132,.132]) {
+    const loops = [];
+    for (let i = 0; i <= 36; i++) {
+      const t = i/36, z = lerp(-.345,.345,t);
+      const width = .026 + Math.sin(Math.PI*t)**.46 * (.055 + .041*t);
+      const lower = soleBottom(t), upper = soleTop(t);
+      const loop = [];
+      for (let j = 0; j < 24; j++) {
+        const angle = j*TAU/24, s = Math.sin(angle), c = Math.cos(angle);
+        loop.push([
+          center + Math.sign(c)*Math.abs(c)**.65*width,
+          (lower+upper)/2 + Math.sign(s)*Math.abs(s)**.43*(upper-lower)/2,
+          z
+        ]);
+      }
+      loops.push(loop);
+    }
+    for (let i = 0; i < loops.length; i++) {
+      for (let j = 0; j < 24; j++) {
+        const k = (j+1)%24;
+        if (i < loops.length-1) quad(mesh,loops[i][j],loops[i][k],loops[i+1][k],loops[i+1][j],grain);
+        if (i === 0 || i === loops.length-1) {
+          const t = i === 0 ? 0 : 1;
+          const mid = [center,soleTop(t)/2,lerp(-.345,.345,t)];
+          const [a,b] = i === 0 ? [k,j] : [j,k];
+          triangle(mesh,mid,loops[i][a],loops[i][b],grain);
+        }
+      }
+    }
+
+    const strapPoint = (angle, z) => [
+      center - Math.cos(angle)*.117, soleTop((z+.345)/.69) + .01 + Math.sin(angle)*.135, z
+    ];
+    function strapBand(line, width, color) {
+      for (let j = 0; j < 24; j++) {
+        const a = Math.PI*j/24, b = Math.PI*(j+1)/24;
+        const front = angle => strapPoint(angle,line(angle)-width/2);
+        const back = angle => strapPoint(angle,line(angle)+width/2);
+        quad(mesh,front(a),back(a),back(b),front(b),color);
+      }
+    }
+    if (model.style === "lattice") {
+      strapBand(() => .070,.026,model.upper);
+      strapBand(() => .215,.022,model.upper);
+      for (const phase of [-.75,0,.75]) {
+        strapBand(angle => .141 + Math.sin(angle*2.6+phase)*.069,.015,model.upper);
+      }
+    } else {
+      strapBand(angle => .136 + Math.sin(angle)*.022,.153,model.upper);
+      const edging = model.style === "denim" ? [.67,.50,.33] : [.56,.42,.30];
+      strapBand(angle => .204 + Math.sin(angle)*.025,.010,edging);
+    }
+
+    if (model.style === "belt" || model.style === "pearl") {
+      const metal = model.style === "belt" ? [.75,.63,.44] : [.9,.83,.8];
+      for (const x of [-.050,0,.050]) {
+        const y = soleTop(.70)+.158 - Math.abs(x)*.22;
+        const z = .158;
+        const r = model.style === "belt" ? .022 : .013;
+        const crown = [center+x,y+.013,z];
+        const corners = [[-1,-1],[-1,1],[1,1],[1,-1]].map(([a,b]) => [center+x+a*r,y,z+b*r]);
+        for (let i=0;i<4;i++) triangle(mesh,crown,corners[i],corners[(i+1)%4],metal);
+      }
+    }
+  }
+  return mesh;
+}
+
+const canvas = document.getElementById("stage");
+const previous = document.getElementById("previous");
+const next = document.getElementById("next");
+const inspectButton = document.getElementById("inspect-model");
+const overviewButton = document.getElementById("overview-view");
+const gl = canvas.getContext("webgl", {antialias:true, alpha:false, stencil:true});
+
+if (!gl) {
+  document.getElementById("stage-error").hidden = false;
+  previous.disabled = next.disabled = true;
+} else {
+  startStage();
+}
+
+function startStage() {
+  const vertexSource = `
+    attribute vec3 point, normal, color;
+    uniform vec3 camera, right, up, forward, position;
+    uniform float yaw, aspect, zoom, modelScale;
+    uniform mediump float shadowMode;
+    varying mediump vec3 vWorld, vNormal, vColor;
+    const vec3 lamp = vec3(-.45,2.25,1.05);
+    vec3 turn(vec3 p) {
+      float c=cos(yaw), s=sin(yaw);
+      return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
+    }
+    void main() {
+      vec3 p=turn(point*modelScale)+position;
+      if (shadowMode > .5) {
+        float t=(lamp.y-${podiumHeight+.003})/(lamp.y-p.y);
+        p=mix(lamp,p,t);
+      }
+      vWorld=p; vNormal=turn(normal); vColor=color;
+      vec3 relative=p-camera;
+      float depth=dot(relative,forward);
+      gl_Position=vec4(dot(relative,right)*zoom/aspect,dot(relative,up)*zoom,depth*1.02-.20,depth);
+    }`;
+  const fragmentSource = `
+    precision mediump float;
+    uniform mediump float shadowMode;
+    uniform float focus, ground, spotCenterZ;
+    varying mediump vec3 vWorld, vNormal, vColor;
+    const vec3 lamp=vec3(-.45,2.25,1.05);
+    void main() {
+      if(shadowMode>.5) {
+        if(length(vWorld.xz)>${podiumRadius-.003}) discard;
+        gl_FragColor=vec4(.08,.045,.026,.42);
+        return;
+      }
+      vec3 normal = normalize(vNormal);
+      if(!gl_FrontFacing) normal=-normal;
+      vec3 towards=normalize(lamp-vWorld);
+      float diffuse=max(0.,dot(normal,towards));
+      vec3 across=normalize(vec3(.3,.4,-.5));
+      float rim=max(0.,dot(normal,across));
+      float cone=smoothstep(.80,.966,dot(-towards,normalize(vec3(.45,-2.02,spotCenterZ-1.05))));
+      vec3 lit=vColor*(.38+.40*focus+diffuse*(.18+.55*cone)*focus+rim*.12);
+      if(ground>1.5) {
+        float spotlight=1.-smoothstep(.18,.88,length(vWorld.xz-vec2(0.,spotCenterZ)));
+        lit=vColor*(.53+.74*spotlight);
+      } else if(ground>.5) {
+        float pool=1.-smoothstep(.25,2.1,length(vWorld.xz));
+        float vignette=1.-smoothstep(2.0,4.8,length(vWorld.xz));
+        lit=vColor*(.32+.45*pool)*(.42+.58*vignette);
+      }
+      gl_FragColor=vec4(pow(max(lit,vec3(0.)),vec3(.84)),1.);
+    }`;
+  function shader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    return shader;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+
+  const attr = ["point","normal","color"].map(name => gl.getAttribLocation(program,name));
+  const uniforms = Object.fromEntries(
+    ["camera","right","up","forward","position","yaw","aspect","zoom","shadowMode","focus","ground","modelScale","spotCenterZ"]
+      .map(name => [name,gl.getUniformLocation(program,name)])
+  );
+  attr.forEach(value => gl.enableVertexAttribArray(value));
+
+  function upload(mesh) {
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);
+    return {buffer, count:mesh.length/9};
+  }
+  function draw(mesh, pos, yaw, focus, shadow=0, ground=0, scale=1) {
+    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
+    attr.forEach((value,i) => gl.vertexAttribPointer(value,3,gl.FLOAT,false,36,i*12));
+    gl.uniform3fv(uniforms.position,pos);
+    gl.uniform1f(uniforms.yaw,yaw);
+    gl.uniform1f(uniforms.focus,focus);
+    gl.uniform1f(uniforms.shadowMode,shadow);
+    gl.uniform1f(uniforms.ground,ground);
+    gl.uniform1f(uniforms.modelScale,scale);
+    gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+  }
+
+  const geometry = models.map(model => {
+    const mesh = pair(model);
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (let i=0; i<mesh.length; i+=9) for (let axis=0; axis<3; axis++) {
+      min[axis]=Math.min(min[axis],mesh[i+axis]);
+      max[axis]=Math.max(max[axis],mesh[i+axis]);
+    }
+    return {...upload(mesh),min,max};
+  });
+  const floorMesh = [];
+  quad(floorMesh,[-8,-.009,-8],[-8,-.009,8],[8,-.009,8],[8,-.009,-8],[.20,.128,.093]);
+  const floor = upload(floorMesh);
+  const inlays = upload(deckInlays());
+  const base = upload(cylinder(podiumRadius-.06,0,podiumHeight-.053,[.28,.17,.11]));
+  const skirt = upload(cylinder(podiumRadius,podiumHeight-.059,podiumHeight,[.55,.35,.20]));
+  const deck = upload(cylinder(podiumRadius-.006,podiumHeight-.004,podiumHeight+.002,[.83,.69,.51]));
+  const displayHeight = podiumHeight+.003;
+  const closePose = {p:[0,displayHeight,0],yaw:0,light:1,scale:1.35};
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let selected = 0, currentStep = 0, targetStep = 0, platterYaw = 0, active = null;
+  let closeView = false, orbitYaw = 0, orbitPitch = .24, orbitDistance = orbitStartDistance, orbitDrag = null;
+  const modelName = document.getElementById("model-name");
+  const modelConcept = document.getElementById("model-concept");
+  const viewHelp = document.getElementById("view-help");
+
+  function modelPose(index) {
+    const angle = index * turnStep + platterYaw;
+    const front = ((1+Math.cos(angle))/2)**4;
+    return {
+      p:[Math.sin(angle)*modelRadius,displayHeight,Math.cos(angle)*modelRadius],
+      yaw:angle,
+      light:lerp(.30,1,front),
+      scale:lerp(.87,1.35,front)
+    };
+  }
+
+  function positionInspectButton(camera,forward,right,up,zoom,aspect) {
+    inspectButton.hidden = closeView || Boolean(active);
+    if (inspectButton.hidden) return;
+    const {min,max} = geometry[selected];
+    const pose = modelPose(selected);
+    let left=100, rightEdge=0, top=100, bottom=0;
+    for (const x of [min[0],max[0]]) for (const y of [min[1],max[1]]) for (const z of [min[2],max[2]]) {
+      const relative=minus(plus(times([x,y,z],pose.scale),pose.p),camera);
+      const depth=dot(relative,forward);
+      const screenX=50*(1+dot(relative,right)*zoom/aspect/depth);
+      const screenY=50*(1-dot(relative,up)*zoom/depth);
+      left=Math.min(left,screenX);
+      rightEdge=Math.max(rightEdge,screenX);
+      top=Math.min(top,screenY);
+      bottom=Math.max(bottom,screenY);
+    }
+    Object.assign(inspectButton.style,{
+      left:left-1+"%",top:top-1+"%",width:rightEdge-left+2+"%",height:bottom-top+2+"%"
+    });
+  }
+
+  function render() {
+    const ratio = Math.min(window.devicePixelRatio||1,2);
+    const w = Math.max(1,Math.round(canvas.clientWidth*ratio));
+    const h = Math.max(1,Math.round(canvas.clientHeight*ratio));
+    if (canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
+    gl.viewport(0,0,w,h);
+    const aim = closeView ? [0,.42,0] : [0,.28,0];
+    const range = orbitDistance * Math.cos(orbitPitch);
+    const camera = closeView
+      ? [Math.sin(orbitYaw)*range, aim[1]+Math.sin(orbitPitch)*orbitDistance, Math.cos(orbitYaw)*range]
+      : [0,2.44,4.55];
+    const forward = unit(minus(aim,camera));
+    const right = unit(cross(forward,[0,1,0]));
+    gl.uniform3fv(uniforms.camera,camera);
+    gl.uniform3fv(uniforms.forward,forward);
+    gl.uniform3fv(uniforms.right,right);
+    const up = cross(right,forward);
+    const aspect = w/h;
+    const zoom = closeView ? Math.min(2.58,2.65*aspect) : Math.min(3.75,2.43*aspect);
+    gl.uniform3fv(uniforms.up,up);
+    gl.uniform1f(uniforms.aspect,aspect);
+    gl.uniform1f(uniforms.zoom,zoom);
+    gl.uniform1f(uniforms.spotCenterZ,closeView ? 0 : modelRadius);
+    positionInspectButton(camera,forward,right,up,zoom,aspect);
+    gl.clearColor(.117,.077,.058,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    draw(floor,[0,0,0],0,1,0,1);
+    draw(base,[0,0,0],0,.70);
+    draw(skirt,[0,0,0],platterYaw,.8);
+    draw(deck,[0,0,0],platterYaw,1,0,2);
+    if (!closeView) draw(inlays,[0,0,0],platterYaw,.82);
+    const poses = closeView
+      ? [[geometry[selected],closePose]]
+      : geometry.map((mesh,index)=>[mesh,modelPose(index)]);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.STENCIL_TEST);
+    gl.stencilFunc(gl.EQUAL,0,255);
+    gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);
+    gl.depthMask(false);
+    poses.forEach(([mesh,pose])=>draw(mesh,pose.p,pose.yaw,pose.light,1,0,pose.scale));
+    gl.depthMask(true);
+    gl.disable(gl.STENCIL_TEST);
+    gl.disable(gl.BLEND);
+    poses.forEach(([mesh,pose])=>draw(mesh,pose.p,pose.yaw,pose.light,0,0,pose.scale));
+  }
+
+  function setCloseView(open) {
+    closeView = open;
+    orbitYaw = 0;
+    orbitPitch = .24;
+    orbitDistance = orbitStartDistance;
+    orbitDrag = null;
+    canvas.classList.toggle("is-orbiting",open);
+    canvas.tabIndex = open ? 0 : -1;
+    overviewButton.hidden = !open;
+    viewHelp.textContent = open
+      ? "Kéo để xoay 360°. Cuộn để chỉnh độ phóng đại hoặc dùng các phím mũi tên để xoay."
+      : "Phom 3D minh họa dựa trên ảnh sản phẩm.";
+    render();
+  }
+
+  function orbit(yawDelta,pitchDelta) {
+    orbitYaw = (orbitYaw + yawDelta) % TAU;
+    orbitPitch = Math.max(-.12,Math.min(1.06,orbitPitch + pitchDelta));
+    render();
+  }
+
+  function updateLabel(index) {
+    const model = models[index];
+    modelName.textContent=model.name;
+    modelConcept.textContent=model.concept;
+    inspectButton.setAttribute("aria-label","Xem "+model.name+" 360 độ");
+  }
+  const smooth = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
+  function completeTurn(step) {
+    currentStep=step;
+    platterYaw=-step*turnStep;
+    selected=((step%models.length)+models.length)%models.length;
+    updateLabel(selected);
+  }
+  function advance() {
+    if (active || currentStep===targetStep) return;
+    if (motion.matches) {
+      completeTurn(targetStep);
+      render();
+      return;
+    }
+    const nextStep=currentStep+Math.sign(targetStep-currentStep);
+    active={start:performance.now(),from:platterYaw,step:nextStep};
+    inspectButton.hidden=true;
+    requestAnimationFrame(step);
+  }
+  function step(now) {
+    const {start,from,step:nextStep}=active;
+    const t=Math.max(0,Math.min(1,(now-start)/680));
+    platterYaw=lerp(from,-nextStep*turnStep,smooth(t));
+    if (t<1) requestAnimationFrame(step);
+    else {
+      completeTurn(nextStep);
+      active=null;
+      advance();
+    }
+    render();
+  }
+  function cycle(delta) {
+    if (closeView) setCloseView(false);
+    targetStep+=delta;
+    advance();
+  }
+
+  inspectButton.addEventListener("click",()=> {
+    if (active) return;
+    setCloseView(true);
+    canvas.focus({preventScroll:true});
+  });
+  overviewButton.addEventListener("click",()=> {
+    setCloseView(false);
+    inspectButton.focus({preventScroll:true});
+  });
+  canvas.addEventListener("pointerdown",event => {
+    if (!closeView || !event.isPrimary || event.button!==0) return;
+    orbitDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",event => {
+    if (event.pointerId!==orbitDrag?.id) return;
+    orbit((orbitDrag.x-event.clientX)*.012,(event.clientY-orbitDrag.y)*.008);
+    orbitDrag.x=event.clientX;
+    orbitDrag.y=event.clientY;
+  });
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+    canvas.addEventListener(type,event => { if (event.pointerId===orbitDrag?.id) orbitDrag=null; });
+  }
+  canvas.addEventListener("wheel",event => {
+    if (!closeView) return;
+    event.preventDefault();
+    orbitDistance=Math.max(1.48,Math.min(2.70,orbitDistance+event.deltaY*.002));
+    render();
+  },{passive:false});
+  canvas.addEventListener("keydown",event => {
+    if (!closeView) return;
+    switch (event.key) {
+      case "ArrowLeft": orbit(.2,0); break;
+      case "ArrowRight": orbit(-.2,0); break;
+      case "ArrowUp": orbit(0,.10); break;
+      case "ArrowDown": orbit(0,-.10); break;
+      case "Escape":
+        setCloseView(false);
+        inspectButton.focus({preventScroll:true});
+        break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  previous.addEventListener("click",()=>cycle(-1));
+  next.addEventListener("click",()=>cycle(1));
+  document.getElementById("selectors").addEventListener("keydown",event => {
+    if (event.key!=="ArrowLeft" && event.key!=="ArrowRight") return;
+    event.preventDefault();
+    cycle(event.key==="ArrowLeft"?-1:1);
+  });
+  window.addEventListener("resize",render);
+  updateLabel(selected);
+  render();
+}
+  </script>
+</body>
+</html>

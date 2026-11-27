@@ -1,0 +1,29 @@
+# Gót Mộc
+
+Website tĩnh trong `dist/`. Trang quản trị ở `dist/quantrivien/index.html`, báo cáo ở `dist/quantrivien/baocao.html`. Backend Apps Script nằm ngoài thư mục website.
+
+Xem [nội dung thương hiệu và website Gót Mộc](../got-moc-tai-lieu/website/noi-dung-website.md) để tra cứu nội dung thương hiệu, sản phẩm và các mục dự kiến trên website.
+
+Điền URL kênh chính thức vào `youtube` và `zalo` trong `dist/cau-hinh.js` để hiện các liên kết tương ứng.
+
+## Kết nối bảng tính và quản trị
+
+1. Tạo **một Google Sheet riêng cho Gót Mộc**. Đặt múi giờ của bảng tính và dự án Apps Script là Việt Nam (`Asia/Ho_Chi_Minh`).
+2. Trong Sheet chọn **Tiện ích mở rộng → Apps Script**. Dán nội dung `apps-script/Code.gs` vào một tệp mã, lưu rồi chạy **`khoiTaoGotMoc`** và cấp quyền. Hàm này ghim ID bảng tính, tạo các tab và làm mới báo cáo. Có thể chạy lại để cập nhật bố cục.
+3. Tải lại Sheet. Trong menu **Gót Mộc**, dùng **Đặt tài khoản quản trị** để tạo admin chính. Chọn **Bật gửi email nền** nếu muốn xử lý hàng chờ email xác nhận. **Gửi email thử cho tôi** gửi thử đến chính tài khoản thực hiện.
+4. Trong Apps Script chọn **Triển khai → Lượt triển khai mới → Ứng dụng web**. Chọn thực thi với tư cách chủ triển khai và cấp quyền truy cập công khai nếu muốn khách gửi form mà không cần tài khoản Google. Sao chép URL kết thúc bằng `/exec` vào `endpoint` trong `dist/cau-hinh.js`. URL phải trả JSON có `"app":"got-moc"`.
+5. Phát hành thư mục `dist/` trên hosting của Gót Mộc. Mở `/quantrivien/` để đăng nhập. Admin chính tạo tài khoản phụ, phân quyền và xem nhật ký ngay trong trang này. Khi sửa Apps Script sau đó, cập nhật phiên bản triển khai đang dùng để giữ URL.
+
+Để xem bố cục trên máy, mở `dist/index.html` hoặc phục vụ `dist/` bằng một HTTP server. Form chỉ xác nhận khi nhận mã từ backend. Giá và số tiền thu được để trống vì đây là luồng đặt thử của đồ án. Size 34–45 trên form là giá trị tham khảo.
+
+Thông tin khách lưu trong Sheet riêng. Quyền chia sẻ trực tiếp Google Sheet do chủ bảng tính quản lý. Tài khoản phụ chỉ cần quyền phù hợp trên trang quản trị.
+
+## Dữ liệu và báo cáo
+
+- **Website**. Có ba lookbook, Xưởng Thử Đồ 360°, cẩm nang phối đồ và đặt thử nhiều mẫu/size. Các đường dẫn tư vấn 1:1, quà tặng, quai rời, trạm trải nghiệm, Workshop và tra cứu sẽ chọn đúng loại yêu cầu trong form. Để nhận các loại mới, triển khai Apps Script từ phiên bản `1.1.0`. Mã trả về dạng `GM-0001` hoặc `LH-0001`.
+- **Tạp chí**. Bài nháp chỉ có trong quản trị. Bài xuất bản hoặc hẹn giờ xuất hiện ở `#/tap-chi` theo thời gian đặt.
+- **Bộ đếm**. Có thể bật `trackVisits` trong cấu hình website. Website chỉ ghi lượt xem cho người đã đồng ý ở trang Chính sách dữ liệu. Lượt quản trị đã đăng nhập được bỏ qua trên cùng trình duyệt. Nếu hosting trên Vercel và có bật Web Analytics, điền đường dẫn script được Vercel cấp vào `vercelAnalyticsScript`; script cũng chỉ tải cho người đã đồng ý.
+- **Mạng xã hội và quảng cáo**. Điền số liệu vào các tab Facebook, Instagram, TikTok và Quảng cáo đã tạo sẵn. Kết nối tự động qua menu tương ứng trong Sheet khi nhóm có tài khoản tích hợp. Vercel cần tên dự án và token riêng. Meta cần quyền với Fanpage Gót Mộc và tài khoản Instagram đã liên kết. TikTok cần Client Key/Secret và Redirect URI đúng URL trang quản trị đã đăng ký với TikTok. Các khóa tích hợp lưu trong Script Properties.
+- **Báo cáo cuối kỳ**. Trang báo cáo mở được ở chế độ Khung báo cáo trước khi cài đặt backend. Tài khoản có quyền Lượt truy cập có thể chọn ngày để xem số trực tiếp hoặc mở bản đã chốt. Admin chính có thể lưu bản chốt. Dùng nút **Trình chiếu** hoặc **In PDF** để trình bày hay xuất bộ slide. Biểu đồ theo ngày hiện tối đa 60 ngày gần nhất của khoảng đã chọn. Nếu có ngày bắt đầu chiến dịch chính thức, có thể đặt `campaignStart` trong cấu hình website.
+
+Tài liệu chính thức: [Triển khai ứng dụng web Apps Script](https://developers.google.com/apps-script/guides/web).

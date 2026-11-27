@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá năm mẫu guốc gỗ của Gót Mộc qua ba concept Dấu Ấn Nam Phương, Wabi-Sabi và Mộc Re:Play.">
+  <title>Gót Mộc Việt Nam</title>
+  <link rel="icon" href="assets/bieutuong.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="cau-hinh.js"></script>
+  <script defer src="du-lieu.js"></script>
+  <script defer src="noi-dung.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="dich-vu.js"></script>
+  <script defer src="vong-xoay.js"></script>
+  <script defer src="trang-chu.js"></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="Gót Mộc, về trang chủ">
+        <img src="assets/logo.webp" width="420" height="123" alt="Gót Mộc Việt Nam">
+      </a>
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <details class="nav-menu">
+          <summary>Cửa hàng</summary>
+          <div class="nav-panel nav-panel-wide">
+            <div><p>Mua hàng</p>
+              <a href="#/daily">Dòng Ứng Dụng</a>
+              <a href="#/bo-suu-tap">Bộ sưu tập</a>
+              <a href="#/quai-module">Quai tháo rời</a>
+              <a href="#/thiet-ke">Custom Độc Bản</a>
+            </div>
+            <div><p>Liên kết nhanh</p>
+              <a href="#/lien-he/tra-cuu">Tra cứu đơn hàng</a>
+              <a href="#/phoi-do">Cẩm nang phối đồ</a>
+              <a href="#/tram-trai-nghiem">Trạm trải nghiệm</a>
+              <a href="#/workshop">Workshop DIY</a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Collection</summary>
+          <div class="nav-panel">
+            <a href="#/bo-suu-tap/moc-re-play">Mộc Re:Play <span class="nav-subtitle">Y2K &amp; Cyber-Goth · Bản giới hạn</span></a>
+            <a href="#/bo-suu-tap/wabi-sabi">Wabi-Sabi <span class="nav-subtitle">Hoa sen cut-out · Denim tưa và nghệ thuật Kintsugi</span></a>
+            <a href="#/bo-suu-tap/nam-phuong">Dấu Ấn Nam Phương <span class="nav-subtitle">Uy Linh Mộc khắc Tứ Linh · Uyển Mộc khảm Tứ Quý</span></a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Custom</summary>
+          <div class="nav-panel">
+            <a href="#/thiet-ke">Xưởng Thử Đồ 360° <span class="nav-subtitle">Tự phối đế và quai tháo rời</span></a>
+            <a href="#/lien-he/tu-van">Tư vấn 1:1 <span class="nav-subtitle">Phối quai Module, khắc laser hoặc dát vàng theo yêu cầu</span></a>
+            <a href="#/lien-he/qua-tang">Quà tặng doanh nghiệp và cá nhân <span class="nav-subtitle">Tư vấn bộ quà theo dịp và ngân sách</span></a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Về Gót Mộc</summary>
+          <div class="nav-panel">
+            <a href="#/cau-chuyen">Câu chuyện và sứ mệnh</a>
+            <a href="#/tap-chi">Tạp chí</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Hỗ trợ</summary>
+          <div class="nav-panel nav-panel-wide nav-panel-compact">
+            <div>
+              <p>Về sản phẩm</p>
+              <a href="#/ho-tro/do-size">Hướng dẫn đo size</a>
+              <a href="#/ho-tro/bao-quan">Bảo quản gỗ và quai</a>
+              <a href="#/bao-hanh">Bảo hành và đổi trả</a>
+            </div>
+            <div>
+              <p>Về dịch vụ</p>
+              <a href="#/ho-tro/pre-order">Pre-order bản giới hạn</a>
+              <a href="#/lien-he/ho-tro">Hỗ trợ đơn hàng</a>
+              <a href="#/ho-tro/faq">Câu hỏi thường gặp</a>
+            </div>
+          </div>
+        </details>
+        <a href="#/lien-he">Liên hệ</a>
+      </nav>
+      <div class="header-tools">
+        <a href="#/dat-thu" class="outline">Giỏ hàng <span id="cart-count" hidden></span></a>
+        <button type="button" class="outline" data-open="search">Tìm kiếm</button>
+        <button type="button" class="outline" data-open="saved">Đã lưu <span id="saved-count" hidden></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <main id="noi-dung" tabindex="-1">
+    <section class="wrap page home-page" data-page="" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Thoát khuôn Mộc, bật gu Độc</p>
+          <h1 id="home-title"><span>Xỏ GU MỘC,</span> <span class="hero-outline">phá rập khuôn,</span> <em>bật phong cách.</em></h1>
+          <p>Đưa chất liệu gỗ thủ công Việt Nam bước vào nhịp sống đường phố và công sở đương đại.</p>
+          <div class="actions">
+            <a class="button" href="#/bo-suu-tap">Khám phá 5 thiết kế độc bản</a>
+            <a class="outline" href="#/thiet-ke">Tự phối quai</a>
+            <a class="outline" href="san-khau-3d-thu.html">Xem bục xoay 3D</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-arch" aria-hidden="true"><span></span><span></span><span></span></div>
+          <a class="hero-print hero-print-main" href="#/re-play" data-depth="30">
+            <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="" fetchpriority="high">
+            <span>Re:Play</span>
+          </a>
+          <a class="hero-print hero-print-light" href="#/uyen-moc" data-depth="51">
+            <img src="assets/san-pham/uyen-moc.webp" width="744" height="1050" alt="">
+            <span>Uyển Mộc</span>
+          </a>
+          <a class="hero-print hero-print-denim" href="#/sabi" data-depth="42">
+            <img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="">
+            <span>Sabi</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-tape" aria-hidden="true">
+        <div class="home-tape-track">
+          <span>Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b> Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b></span>
+          <span>Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b> Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b></span>
+        </div>
+      </div>
+
+      <section class="brand-block home-benefits" aria-labelledby="benefits-title">
+        <p class="eyebrow">Ba nỗi e ngại, ba lời giải từ Gót Mộc</p>
+        <h2 id="benefits-title">Guốc gỗ, nhưng không như bạn nghĩ</h2>
+        <p>Guốc mộc có thể bước ra khỏi khuôn mẫu cũ để theo bạn từ lớp học, văn phòng đến những buổi dạo phố.</p>
+        <div class="home-links">
+          <article><h2>Êm &amp; Vững</h2><p>Phom được cải tiến để ôm gọn bàn chân. Đệm lót, bề mặt chống trượt và chi tiết giảm tiếng gõ giúp bước đi nhẹ và vững hơn.</p></article>
+          <article><h2>Hợp mọi Gu</h2><p>Thiết kế tối giản, sắc cạnh, dễ phối từ blazer công sở, váy linen dạo phố đến trang phục Y2K và streetwear.</p><a class="text-link" href="#/phoi-do">Mở cẩm nang phối đồ</a></article>
+          <article><h2>Tự do cá nhân hoá</h2><p>Phối quai denim, da lộn, gấm hoặc vải lanh theo gu của bạn. Mức giá dự kiến từ 250.000đ.</p><a class="text-link" href="#/quai-module">Khám phá quai Module</a></article>
+        </div>
+      </section>
+
+      <section class="spin" aria-labelledby="spin-title">
+        <h2 id="spin-title">5 mẫu guốc mộc hiện đại</h2>
+        <p>Kéo ngang để xoay, kéo lên xuống để đổi góc nhìn. Chạm vào ảnh để xem mẫu.</p>
+        <div class="spin-stage" id="spin-stage" aria-hidden="true">
+          <div class="spin-scene" id="spin-scene">
+            <div class="spin-floor"></div>
+            <div class="spin-ring" id="spin-ring"></div>
+          </div>
+        </div>
+        <div class="spin-controls" id="spin-controls" role="group" aria-label="Điều khiển vòng xoay">
+          <button type="button" class="outline" id="spin-prev">Mẫu trước</button>
+          <p><a id="spin-product" href="#/re-play">Re:Play</a></p>
+          <button type="button" class="outline" id="spin-next">Mẫu sau</button>
+        </div>
+        <p class="spin-summary" id="spin-summary"></p>
+        <button type="button" id="spin-auto" class="spin-auto" hidden>Dừng tự xoay</button>
+        <p id="spin-status" class="visually-hidden" aria-live="polite"></p>
+      </section>
+
+      <section class="feature" aria-labelledby="feature-title">
+        <div class="feature-copy">
+          <p class="eyebrow">Mộc Re:Play</p>
+          <h2 id="feature-title">Re:Play</h2>
+          <p class="lead">Chạm chất mộc xưa. Bật gu chẳng trừa.</p>
+          <p>Guốc gỗ trong những cách phối đồ mang dấu ấn riêng.</p>
+          <a class="text-link" href="#/re-play">Xem mẫu Re:Play</a>
+        </div>
+        <div class="photo-frame">
+          <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt" loading="lazy">
+        </div>
+      </section>
+
+      <section class="brand-block atelier-intro" aria-labelledby="atelier-intro-title">
+        <p class="eyebrow">Hệ Quai Module Thông Minh</p>
+        <h2 id="atelier-intro-title">Xưởng Thử Đồ 360°</h2>
+        <p>Xoay mô hình để xem cách đế, quai và họa tiết phối cùng nhau.</p>
+        <dl class="brand-columns atelier-options">
+          <div><dt>Tông và dáng đế gỗ</dt><dd>Gỗ sáng bề mặt mờ, gỗ nâu tự nhiên giữ vân hoặc đế xuồng 6–7 cm.</dd></div>
+          <div><dt>Quai tháo rời</dt><dd>Gấm hoàng gia, denim tái chế viền tưa, da lộn cut-out hoặc dây nịt Y2K. Hệ Module hướng đến thay quai trong khoảng 30 giây.</dd></div>
+          <div><dt>Dấu ấn cá nhân</dt><dd>Khắc laser họa tiết hoặc tên lên thân gỗ, dát vàng hay khảm xà cừ.</dd></div>
+        </dl>
+        <a class="button" href="#/thiet-ke">Tự phối quai</a>
+      </section>
+      <section class="home-stack" aria-label="Khám phá Gót Mộc">
+        <article>
+          <div><h2>Quà tặng độc bản</h2><p>Gửi ý tưởng để nhóm tư vấn set quà cho cá nhân hoặc doanh nghiệp.</p><a class="text-link" href="#/lien-he/qua-tang">Hỏi về quà tặng</a></div>
+          <img src="assets/san-pham/uyen-moc.webp" width="744" height="1050" alt="" loading="lazy">
+        </article>
+        <article>
+          <div><h2>Phối guốc theo gu</h2><p>Tìm cảm hứng từ những cách phối Re:Play và thời trang Y2K.</p><a class="text-link" href="#/phoi-do">Xem gợi ý phối đồ</a></div>
+          <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="" loading="lazy">
+        </article>
+        <article>
+          <div><h2>Kể chuyện guốc mộc</h2><p>Theo dõi hành trình làm nên đôi guốc qua các video của nhóm.</p><a class="text-link" href="#/cau-chuyen">Đọc câu chuyện</a></div>
+          <img src="assets/san-pham/uy-linh-moc.webp" width="1050" height="742" alt="" loading="lazy">
+        </article>
+      </section>
+      <section class="faq brand-block" aria-labelledby="home-faq">
+        <h2 id="home-faq">Hỏi nhanh, đáp gọn</h2>
+        <details><summary>Mang guốc Gót Mộc đi làm, đi học cả ngày có đau chân hay trơn trượt không?</summary><p>Thiết kế hướng đến đế nhẹ, đệm êm, mặt đế có độ bám và hạn chế tiếng gõ ở văn phòng. Cảm giác khi đi còn tùy độ vừa chân và bề mặt di chuyển. <a href="#/ho-tro/do-size">Xem cách đo size</a>.</p></details>
+        <details><summary>Tôi đã có đế Gót Mộc, có thể mua thêm quai rời không?</summary><p>Hệ chốt cài Module được thiết kế để thay quai theo mùa trong khoảng 30 giây. Bạn có thể <a href="#/lien-he/quai">hỏi nhóm về mẫu quai rời</a> phù hợp với đế đang dùng.</p></details>
+        <details><summary>Làm sao để đặt bản Custom hoặc tham gia Workshop tự vẽ guốc?</summary><p>Gửi ý tưởng qua <a href="#/lien-he/tu-van">form tư vấn 1:1</a> hoặc <a href="#/workshop">đăng ký nhận thông tin Workshop DIY tại TP.HCM</a>. <a data-channel="zalo" hidden>Nhắn nhóm qua Zalo.</a></p></details>
+      </section>
+    </section>
+
+    <section class="wrap page subpage" data-page="bo-suu-tap" hidden aria-labelledby="catalog-title">
+      <p class="eyebrow">Gót Mộc</p>
+      <h1 id="catalog-title">Bộ sưu tập</h1>
+      <section class="catalog-group" aria-labelledby="nam-phuong-title" data-section-route="bo-suu-tap/nam-phuong" tabindex="-1">
+        <h2 id="nam-phuong-title">Dấu Ấn Nam Phương</h2>
+        <p class="page-intro">Lấy cảm hứng từ Hoàng hậu Nam Phương, Uy và Uyển kết hợp tư duy hiện đại và cốt cách Á Đông. Hình ảnh hướng đến là người phụ nữ Gen Z vừa tự chủ, bản lĩnh, vừa thanh tao và tĩnh tại.</p>
+        <div class="catalog-grid">
+          <a class="catalog-card" href="#/uy-linh-moc">
+            <img src="assets/san-pham/uy-linh-moc.webp" width="1050" height="742" alt="Guốc Uy Linh Mộc có đế gỗ khắc họa tiết và quai sáng màu" loading="lazy">
+            <h3>Uy Linh Mộc</h3>
+          </a>
+          <a class="catalog-card" href="#/uyen-moc">
+            <img src="assets/san-pham/uyen-moc.webp" width="744" height="1050" alt="Guốc Uyển Mộc với đế sáng và quai gấm đính họa tiết" loading="lazy">
+            <h3>Uyển Mộc</h3>
+          </a>
+        </div>
+      </section>
+      <section class="catalog-group" aria-labelledby="wabi-sabi-title" data-section-route="bo-suu-tap/wabi-sabi" tabindex="-1">
+        <h2 id="wabi-sabi-title">Wabi-Sabi</h2>
+        <p class="page-intro">Thay cho áp lực hoàn hảo trên mạng xã hội, Wabi-Sabi tôn vinh vân gỗ mộc, nét bất đối xứng và dấu vết thời gian. Hai mẫu khai thác quai hoa sen cut-out và denim theo tinh thần Kintsugi.</p>
+        <div class="catalog-grid">
+          <a class="catalog-card" href="#/wabi">
+            <img src="assets/san-pham/wabi.webp" width="1050" height="742" alt="Guốc Wabi có vân gỗ tự nhiên và quai hoa sen cắt rỗng" loading="lazy">
+            <h3>Wabi</h3>
+          </a>
+          <a class="catalog-card" href="#/sabi">
+            <img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="Guốc Sabi với đế gỗ sáng và quai denim phối nhiều sắc độ" loading="lazy">
+            <h3>Sabi</h3>
+          </a>
+        </div>
+      </section>
+      <section class="catalog-group" aria-labelledby="moc-re-play-title" data-section-route="bo-suu-tap/moc-re-play" tabindex="-1">
+        <h2 id="moc-re-play-title">Mộc Re:Play</h2>
+        <p class="page-intro">Dòng giới hạn đặt gỗ truyền thống cạnh Y2K, Cyber-Goth và Maximalism. Đế xuồng vẽ họa tiết và quai nhiều lớp tạo điểm nhấn cho những dịp nổi bật.</p>
+        <div class="catalog-grid">
+          <a class="catalog-card" href="#/re-play">
+            <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt" loading="lazy">
+            <h3>Re:Play</h3>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap page subpage" data-page="re-play" data-product hidden aria-labelledby="re-play-title">
+      <a class="text-link" href="#/bo-suu-tap">Tất cả mẫu guốc</a>
+      <div class="feature product-detail">
+        <div class="photo-frame"><img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt" loading="lazy"></div>
+        <div class="feature-copy">
+          <p class="eyebrow">Mộc Re:Play · Bản giới hạn</p>
+          <h1 id="re-play-title">Re:Play</h1>
+          <p class="lead">Chạm chất mộc xưa. Bật gu chẳng trừa.</p>
+          <p class="product-summary">Đế xuồng gỗ nguyên khối 6–7 cm vẽ họa tiết Gothic. Quai dây nịt nhiều lớp phối giả da, ren lưới, viền lông giả, đá đính, bi sắt, đinh tán và khoen kim loại theo tinh thần Y2K Maximalism.</p>
+          <div class="actions">
+            <button class="button" type="button" data-save-product aria-pressed="false">Lưu Re:Play</button>
+            <a class="outline" href="#/dat-thu" data-order-product="re-play">Đặt thử mẫu này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap page subpage" data-page="uy-linh-moc" data-product hidden aria-labelledby="uy-linh-moc-title">
+      <a class="text-link" href="#/bo-suu-tap">Tất cả mẫu guốc</a>
+      <div class="feature product-detail">
+        <div class="photo-frame"><img src="assets/san-pham/uy-linh-moc.webp" width="1050" height="742" alt="Guốc Uy Linh Mộc có đế gỗ khắc họa tiết và quai sáng màu" loading="lazy"></div>
+        <div class="feature-copy">
+          <p class="eyebrow">Dấu Ấn Nam Phương</p>
+          <h1 id="uy-linh-moc-title">Uy Linh Mộc</h1>
+          <p class="lead">Khí chất “Uy”</p>
+          <p class="product-summary">Lấy cảm hứng từ Hoàng hậu Nam Phương, mẫu guốc dùng đế gỗ tự nhiên khắc laser và mài nổi họa tiết Tứ Linh (Long, Lân, Quy, Phụng), phối quai gấm trắng hoặc kem ngà.</p>
+          <div class="actions">
+            <button class="button" type="button" data-save-product aria-pressed="false">Lưu Uy Linh Mộc</button>
+            <a class="outline" href="#/dat-thu" data-order-product="uy-linh-moc">Đặt thử mẫu này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap page subpage" data-page="uyen-moc" data-product hidden aria-labelledby="uyen-moc-title">
+      <a class="text-link" href="#/bo-suu-tap">Tất cả mẫu guốc</a>
+      <div class="feature product-detail">
+        <div class="photo-frame"><img src="assets/san-pham/uyen-moc.webp" width="744" height="1050" alt="Guốc Uyển Mộc với đế sáng và quai gấm đính họa tiết" loading="lazy"></div>
+        <div class="feature-copy">
+          <p class="eyebrow">Dấu Ấn Nam Phương</p>
+          <h1 id="uyen-moc-title">Uyển Mộc</h1>
+          <p class="lead">Khí chất “Uyển”</p>
+          <p class="product-summary">Đế gỗ sáng mịn khảm xà cừ họa tiết Tứ Quý (Mai, Lan, Cúc, Trúc). Quai gấm phối polyester với chi tiết mạ bạc và kim sa đính tiết chế.</p>
+          <div class="actions">
+            <button class="button" type="button" data-save-product aria-pressed="false">Lưu Uyển Mộc</button>
+            <a class="outline" href="#/dat-thu" data-order-product="uyen-moc">Đặt thử mẫu này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap page subpage" data-page="wabi" data-product hidden aria-labelledby="wabi-title">
+      <a class="text-link" href="#/bo-suu-tap">Tất cả mẫu guốc</a>
+      <div class="feature product-detail">
+        <div class="photo-frame"><img src="assets/san-pham/wabi.webp" width="1050" height="742" alt="Guốc Wabi có vân gỗ tự nhiên và quai hoa sen cắt rỗng" loading="lazy"></div>
+        <div class="feature-copy">
+          <p class="eyebrow">Wabi-Sabi</p>
+          <h1 id="wabi-title">Wabi</h1>
+          <p class="lead">Dáng hình của sự tĩnh tại</p>
+          <p class="product-summary">Đế gỗ giữ nguyên vân tự nhiên bất đối xứng, hoàn thiện vừa phải. Quai da lộn mịn lì có họa tiết hoa sen tối giản được cắt rỗng bằng laser.</p>
+          <div class="actions">
+            <button class="button" type="button" data-save-product aria-pressed="false">Lưu Wabi</button>
+            <a class="outline" href="#/dat-thu" data-order-product="wabi">Đặt thử mẫu này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap page subpage" data-page="sabi" data-product hidden aria-labelledby="sabi-title">
+      <a class="text-link" href="#/bo-suu-tap">Tất cả mẫu guốc</a>
+      <div class="feature product-detail">
+        <div class="photo-frame"><img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="Guốc Sabi với đế gỗ sáng và quai denim phối nhiều sắc độ" loading="lazy"></div>
+        <div class="feature-copy">
+          <p class="eyebrow">Wabi-Sabi</p>
+          <h1 id="sabi-title">Sabi</h1>
+          <p class="lead">Dấu ấn của thời gian · The Rebel Denim</p>
+          <p class="product-summary">Đế gỗ sáng hoàn thiện mờ hoặc bán mờ. Quai denim phai màu chắp vá, viền tưa, phối đường nối ánh vàng lấy cảm hứng từ Kintsugi và đinh tán đồng patina.</p>
+          <div class="actions">
+            <button class="button" type="button" data-save-product aria-pressed="false">Lưu Sabi</button>
+            <a class="outline" href="#/dat-thu" data-order-product="sabi">Đặt thử mẫu này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap page subpage" data-page="thiet-ke" hidden aria-labelledby="atelier-title">
+      <p class="eyebrow">Xưởng thử đồ</p>
+      <h1 id="atelier-title">Xưởng Thử Đồ 360°</h1>
+      <p class="page-intro">Thử tông và dáng đế, phối chất liệu quai Module rồi thêm dấu ấn riêng. Mô hình dùng để xem trước ý tưởng cho đồ án.</p>
+      <div class="atelier">
+        <div id="atStage" class="at-stage">
+          <p class="at-help" aria-hidden="true">Kéo để xoay</p>
+          <p class="at-fallback">Đang tải mô hình 3D…</p>
+          <p class="at-unavailable">Thiết bị chưa tải được mô hình 3D. Bạn vẫn có thể chọn và ghi lại cấu hình.</p>
+        </div>
+        <div class="at-ui">
+          <div><h2>Tông và dáng đế <small id="lWood"></small></h2><div class="sw" id="swWood" role="group" aria-label="Tông và dáng đế"></div></div>
+          <div><h2>Chất liệu quai <small id="lStrap"></small></h2><div class="sw" id="swStrap" role="group" aria-label="Chất liệu quai"></div></div>
+          <div><h2>Dấu ấn cá nhân <small id="lDeco"></small></h2><div class="chips" id="chDeco" role="group" aria-label="Dấu ấn cá nhân"></div></div>
+          <label>Tên khắc <input id="atName" maxlength="12" placeholder="Tối đa 12 ký tự"></label>
+          <p class="at-sum" id="atSum" aria-live="polite"></p>
+          <button class="button" id="atSend" type="button">Dùng cấu hình này</button>
+        </div>
+      </div>
+      <form id="draft-form" class="draft">
+        <h2>Ghi lại ý tưởng</h2>
+        <p>Bản nháp lưu trên trình duyệt để bạn xem lại. Bạn có thể gửi ý tưởng cho nhóm qua các kênh liên hệ.</p>
+        <label for="idea">Ý tưởng thiết kế</label>
+        <textarea id="idea" name="idea" rows="4" maxlength="800" required></textarea>
+        <div class="actions"><button type="submit" class="button">Lưu bản nháp</button><button class="outline" id="send-draft" type="button">Đưa vào form thiết kế</button></div>
+        <p id="draft-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="wrap page subpage" data-page="phoi-do" hidden aria-labelledby="style-title">
+      <p class="eyebrow">Gợi ý phối đồ</p>
+      <h1 id="style-title">Cẩm nang phối đồ</h1>
+      <div class="home-links">
+        <article><h2>Streetwear &amp; Y2K</h2><p>Phối Re:Play với denim ống rộng và phụ kiện ánh kim. Sabi hợp những lớp trang phục denim khác tông.</p><a class="text-link" href="#/re-play">Xem Re:Play</a></article>
+        <article><h2>Casual dạo phố</h2><p>Thử Wabi với váy linen, áo len mỏng và phụ kiện đồng tông gỗ.</p><a class="text-link" href="#/wabi">Xem Wabi</a></article>
+        <article><h2>Smart-casual</h2><p>Phối Uy Linh Mộc hoặc Uyển Mộc với blazer, quần suông và bảng màu trung tính.</p><a class="text-link" href="#/bo-suu-tap/nam-phuong">Xem Nam Phương</a></article>
+      </div>
+      <a class="text-link" href="https://www.instagram.com/got_moc/">Xem ảnh phối đồ trên Instagram</a>
+    </section>
+
+    <section class="wrap page subpage" data-page="cau-chuyen" hidden aria-labelledby="story-title">
+      <p class="eyebrow">Về Gót Mộc</p>
+      <h1 id="story-title">Khi di sản bước vào nhịp sống hôm nay</h1>
+      <p class="lead">Thoát khuôn Mộc, Bật Gu độc.</p>
+      <div class="feature">
+        <div class="feature-copy">
+          <h2>Câu chuyện thương hiệu &amp; Sứ mệnh</h2>
+          <p>Gót Mộc đưa phom guốc mộc truyền thống thoát khỏi khuôn mẫu cũ để đồng hành cùng Gen Z. Thương hiệu giữ hồn gỗ và bản sắc văn hóa Việt, làm mới chất liệu, phom dáng và cách phối để người trẻ tự tin thể hiện cá tính riêng.</p>
+          <p>Cảm hứng đến từ nghề thủ công và chất liệu gỗ tự nhiên của guốc mộc Việt Nam. Gót Mộc đưa vẻ đẹp mộc mạc vốn gắn với ký ức truyền thống bước vào thời trang và lối sống đương đại.</p>
+        </div>
+        <img class="story-art" src="assets/bia.webp" width="1800" height="684" loading="lazy" alt="Ảnh bìa nhận diện Gót Mộc">
+      </div>
+      <section class="story-why" aria-labelledby="story-why-title">
+        <h2 id="story-why-title">Vì sao là Gót Mộc?</h2>
+        <p>Nhiều người trẻ yêu thích nét văn hóa và sự độc bản của guốc mộc, nhưng ngại mang thường xuyên vì kiểu dáng quen thuộc khó phối đồ, cùng lo lắng về độ cứng, cảm giác đau chân, trơn trượt và tiếng gõ. Gót Mộc muốn thay đổi điều đó bằng những thiết kế có thể phối linh hoạt với phong cách Casual, Streetwear và Smart-casual mỗi ngày.</p>
+      </section>
+      <section class="brand-block" aria-labelledby="values-title">
+        <h2 id="values-title">Chúng tôi tin vào</h2>
+        <div class="home-links four-cards">
+          <article><h3>Tự tin</h3><p>Sải bước vững vàng, tự do thể hiện cá tính riêng trên từng cung đường.</p></article>
+          <article><h3>Khác biệt</h3><p>Vượt khỏi khuôn mẫu cũ để mỗi thiết kế và cách phối mang dấu ấn riêng.</p></article>
+          <article><h3>Độc bản</h3><p>Kết hợp chất liệu tự nhiên, kỹ thuật thủ công và tư duy thiết kế sáng tạo.</p></article>
+          <article><h3>Bền vững</h3><p>Tôn trọng nghề truyền thống, ưu tiên tính ứng dụng lâu dài và trải nghiệm có trách nhiệm.</p></article>
+        </div>
+      </section>
+      <section class="brand-block" aria-labelledby="process-title">
+        <h2 id="process-title">Từ khối gỗ đến đôi guốc</h2>
+        <div class="home-links">
+          <article><h3>Tạo phom &amp; Cải tiến</h3><p>Chọn gỗ, tạo dáng ôm chân và tối ưu độ êm, độ bám cho việc di chuyển hằng ngày.</p></article>
+          <article><h3>Chế tác &amp; Hoàn thiện</h3><p>Xử lý bề mặt gỗ bằng tay, chạm khắc họa tiết, rồi hoàn thiện quai và các chi tiết điểm nhấn.</p></article>
+          <article><h3>Biến hóa &amp; Kiểm tra</h3><p>Tích hợp hệ phối và thay quai linh hoạt, kiểm tra từng chi tiết trước khi đôi guốc đến tay người dùng.</p></article>
+        </div>
+      </section>
+      <section class="brand-block" aria-labelledby="journey-title">
+        <h2 id="journey-title">Hành trình 3 năm</h2>
+        <p class="page-intro">The Cassette, The Vinyl và The Harmony kể câu chuyện guốc mộc bằng âm thanh và nhịp điệu. Ba chặng song hành với hành trình trưởng thành của người trẻ đô thị, từ phá bỏ định kiến, đón nhận nét bất toàn đến tự tin mang bản sắc Việt vào đời sống hiện đại.</p>
+        <div class="home-links">
+          <article><h3>The Cassette</h3><p>Bấm “Play” để bước qua định kiến cũ và đưa guốc mộc vào nhịp sống hiện đại.</p></article>
+          <article><h3>The Vinyl</h3><p>Ôm lấy những vết xước và nét bất toàn để biến chúng thành bản sắc riêng.</p></article>
+          <article><h3>The Harmony</h3><p>Giao hòa giữa bản lĩnh, sự thanh tao và niềm tự hào văn hóa Việt.</p></article>
+        </div>
+      </section>
+      <section class="brand-block" aria-labelledby="team-title">
+        <h2 id="team-title">Nghệ nhân &amp; Đội ngũ</h2>
+        <div class="brand-columns">
+          <div><h3>Nghệ nhân &amp; Chế tác</h3><p>Gót Mộc đồng hành cùng Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo, xưởng thủ công hơn 100 năm tuổi tại khu vực Xóm Guốc xưa, nay thuộc phường Thủ Dầu Một, TP.HCM. Từ chọn gỗ, đẽo gót và chà nhám đến khắc laser, dát vàng hay khảm xà cừ, mỗi công đoạn làm nên một phần bản sắc của đôi guốc.</p></div>
+          <div><h3>Nhóm FLEXUAL</h3><p>Tập thể sinh viên học phần Chiến lược Quảng cáo, Khoa Quan hệ Công chúng, Trường Đại học Văn Lang. Nhóm mang góc nhìn Gen Z để kết nối thủ công truyền thống với thời trang và trải nghiệm hiện đại.</p></div>
+        </div>
+      </section>
+      <section class="brand-block atelier-intro" aria-labelledby="story-cta">
+        <h2 id="story-cta">Xỏ GU MỘC, phá rập khuôn, bật phong cách</h2>
+        <p>Khám phá các thiết kế của Gót Mộc và tự định hình phong cách của riêng bạn.</p>
+        <a class="button" href="#/bo-suu-tap">Khám phá 5 thiết kế</a>
+      </section>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="daily" hidden aria-labelledby="daily-title">
+      <p class="eyebrow">Daily</p>
+      <h1 id="daily-title">Dòng Ứng Dụng</h1>
+      <p class="page-intro">Gợi ý guốc mộc để phối đi học, đi làm hoặc dạo phố. Bắt đầu với vẻ tối giản của Wabi hoặc điểm nhấn denim của Sabi.</p>
+      <div class="catalog-grid">
+        <a class="catalog-card" href="#/wabi"><img src="assets/san-pham/wabi.webp" width="1050" height="742" alt="Guốc Wabi và quai hoa sen" loading="lazy"><h3>Wabi</h3></a>
+        <a class="catalog-card" href="#/sabi"><img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="Guốc Sabi và quai denim" loading="lazy"><h3>Sabi</h3></a>
+      </div>
+      <div class="actions"><a class="text-link" href="#/phoi-do">Xem cách phối</a><a class="text-link" href="#/ho-tro">Cách đo size</a></div>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="quai-module" hidden aria-labelledby="module-title">
+      <p class="eyebrow">Strap Module</p>
+      <h1 id="module-title">Quai tháo rời</h1>
+      <p class="page-intro">Hệ quai module hướng đến việc thay quai trong khoảng 30 giây. Tự phối dây nịt Y2K, gấm hoàng gia, denim tái chế viền tưa hoặc da lộn cut-out trên mô hình thử.</p>
+      <div class="actions"><a class="button" href="#/thiet-ke">Tự phối quai</a><a class="outline" href="#/lien-he/quai">Hỏi về quai rời</a></div>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="tram-trai-nghiem" hidden aria-labelledby="popup-title">
+      <p class="eyebrow">Pop-up Store</p>
+      <h1 id="popup-title">Trạm trải nghiệm</h1>
+      <p class="page-intro">Lịch và địa điểm trạm trải nghiệm tại TP.HCM sẽ được nhóm cập nhật. Bạn có thể để lại thông tin để được báo khi có lịch.</p>
+      <a class="button" href="#/lien-he/pop-up">Nhận tin về trạm trải nghiệm</a>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="workshop" hidden aria-labelledby="workshop-title">
+      <p class="eyebrow">Workshop DIY</p>
+      <h1 id="workshop-title">Tự vẽ guốc mộc</h1>
+      <p class="page-intro">Workshop DIY tại TP.HCM dành cho người muốn thử phối quai và tự vẽ họa tiết lên guốc. Nhóm sẽ công bố lịch và địa điểm cụ thể khi có thông tin.</p>
+      <a class="button" href="#/lien-he/workshop">Để lại thông tin quan tâm</a>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="ho-tro" hidden aria-labelledby="support-title">
+      <h1 id="support-title">Hỗ trợ</h1>
+      <section class="faq" aria-labelledby="size-title">
+        <h2 id="size-title">Về sản phẩm</h2>
+        <details data-section-route="ho-tro/do-size" tabindex="-1" open><summary>Hướng dẫn đo size</summary><p>Đứng thẳng trên tờ giấy, đánh dấu điểm sau gót và đầu ngón dài nhất. Đo cả hai chân theo cm, lấy số đo lớn hơn rồi gửi cho nhóm kèm mẫu muốn thử.</p></details>
+        <details data-section-route="ho-tro/bao-quan" tabindex="-1"><summary>Bảo quản gỗ và quai</summary><p>Dùng khăn mềm lau khô phần gỗ sau khi mang. Tránh ngâm nước hoặc phơi dưới nắng gắt. Với quai rời, hỏi nhóm cách vệ sinh theo chất liệu quai của bạn.</p></details>
+        <div class="actions"><a class="text-link" href="#/bao-hanh">Chính sách bảo hành và đổi trả</a></div>
+      </section>
+      <section class="faq" aria-labelledby="support-services">
+        <h2 id="support-services">Về dịch vụ</h2>
+        <details data-section-route="ho-tro/pre-order" tabindex="-1"><summary>Pre-order bản giới hạn</summary><p>Mở <a href="#/re-play">Re:Play</a>, chọn Đặt thử mẫu này rồi gửi yêu cầu qua <a href="#/dat-thu">giỏ hàng</a>. Đây là đặt thử cho đồ án, không phát sinh thanh toán.</p></details>
+        <div class="actions"><a class="text-link" href="#/lien-he/ho-tro">Hỗ trợ đơn hàng</a><a class="text-link" href="#/lien-he/tra-cuu">Tra cứu đơn hàng</a></div>
+      </section>
+      <section class="faq" aria-labelledby="support-faq" data-section-route="ho-tro/faq" tabindex="-1">
+        <h2 id="support-faq">Câu hỏi thường gặp</h2>
+        <details><summary>Tìm mã đơn đặt thử ở đâu?</summary><p>Mã đơn hiện sau khi bạn gửi yêu cầu thành công và được ghi trong email xác nhận. Dùng mã đó để <a href="#/lien-he/tra-cuu">hỏi tình trạng đơn</a>.</p></details>
+        <details><summary>Cấu hình trong Xưởng Thử Đồ có phải một đơn hàng không?</summary><p>Đó là bản mô phỏng. Bạn có thể lưu cấu hình rồi gửi qua <a href="#/lien-he/tu-van">form tư vấn 1:1</a> để trao đổi với nhóm.</p></details>
+      </section>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="bao-hanh" hidden aria-labelledby="warranty-title">
+      <h1 id="warranty-title">Bảo hành và đổi trả</h1>
+      <p class="page-intro">Gót Mộc sẽ cập nhật nội dung bảo hành và đổi trả khi có chính sách chính thức. Trong lúc chờ, hãy gửi câu hỏi và mã đơn đặt thử nếu có để nhóm giải đáp.</p>
+      <a class="button" href="#/lien-he/ho-tro">Hỏi nhóm Gót Mộc</a>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="dieu-khoan" hidden aria-labelledby="terms-title">
+      <h1 id="terms-title">Điều khoản dịch vụ</h1>
+      <p class="page-intro">Website phục vụ đồ án của nhóm FLEXUAL. Biểu mẫu đặt thử và tư vấn ghi nhận nhu cầu. Nhóm không thu tiền, giao hàng hoặc xác nhận lịch Workshop qua các biểu mẫu này.</p>
+      <a class="text-link" href="#/bao-mat">Chính sách dữ liệu</a>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="lien-he" hidden aria-labelledby="contact-title">
+      <p class="eyebrow">FLEXUAL · Gót Mộc</p>
+      <h1 id="contact-title">Liên hệ</h1>
+      <p class="page-intro">Nhắn nhóm để hỏi về mẫu guốc bạn quan tâm hoặc tìm hiểu thêm về dự án.</p>
+      <div class="actions">
+        <a class="button" href="https://www.instagram.com/got_moc/">Instagram</a>
+        <a class="outline" href="https://www.facebook.com/profile.php?id=61596090622567">Facebook</a>
+        <a class="outline" href="https://www.tiktok.com/@gotmoc_vietnam">TikTok</a>
+        <a class="outline" data-channel="zalo" hidden>Zalo</a>
+      </div>
+      <form class="draft service-form" id="contact-form" data-service-form tabindex="-1">
+        <h2>Gửi yêu cầu cho nhóm</h2>
+        <label>Loại yêu cầu <select name="loai" required>
+          <option>Liên hệ</option>
+          <option>Tư vấn chọn mẫu</option>
+          <option>Yêu cầu thiết kế riêng</option>
+          <option>Tình trạng đơn hàng</option>
+          <option>Hỗ trợ đơn hàng</option>
+          <option>Tư vấn 1:1</option>
+          <option>Quà tặng doanh nghiệp và cá nhân</option>
+          <option>Quai Module</option>
+          <option>Trạm trải nghiệm</option>
+          <option>Workshop DIY</option>
+        </select></label>
+        <p data-contact-context="Tư vấn 1:1" hidden>Để lại thông tin để nhóm tư vấn phối quai Module, khắc laser hoặc dát vàng theo yêu cầu. Bạn có thể ghi sẵn mẫu guốc và họa tiết muốn thử.</p>
+        <p data-contact-context="Quà tặng doanh nghiệp và cá nhân" hidden>Để lại thông tin để nhóm gợi ý bộ quà phù hợp. Bạn có thể ghi dịp tặng, số lượng và ngân sách dự kiến.</p>
+        <div class="form-grid">
+          <label>Họ và tên <input name="ten" autocomplete="name" maxlength="120" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label>Số điện thoại (tùy chọn) <input name="sdt" type="tel" autocomplete="tel" maxlength="20"></label>
+          <label>Mã đơn <input name="maDon" placeholder="GM-0001" pattern="GM-[0-9]{4,}" maxlength="40"></label>
+        </div>
+        <label>Nội dung <textarea name="noiDung" maxlength="2000" rows="4" required></textarea></label>
+        <label class="service-bot" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="form-consent"><input type="checkbox" name="dongY" required><span>Tôi đồng ý cho nhóm xử lý thông tin theo <a href="#/bao-mat">chính sách dữ liệu</a>.</span></label>
+        <button class="button" type="submit">Gửi yêu cầu</button>
+        <p role="status" data-feedback></p>
+      </form>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <details><summary>Xem năm mẫu guốc ở đâu?</summary><p>Mở <a href="#/bo-suu-tap">Bộ sưu tập</a> để xem ảnh và chất liệu của từng mẫu.</p></details>
+        <details><summary>Cấu hình trong Atelier có phải đơn hàng không?</summary><p>Atelier là bản mô phỏng của đồ án. Bạn có thể lưu bản nháp hoặc gửi ý tưởng qua mạng xã hội của nhóm.</p></details>
+      </section>
+      <div class="actions"><a class="text-link" href="#/bao-hanh">Thông tin bảo hành và đổi trả</a></div>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="dat-thu" hidden aria-labelledby="order-title">
+      <h1 id="order-title">Giỏ hàng</h1>
+      <p class="page-intro">Giỏ hàng dùng để gửi yêu cầu đặt thử cho đồ án. Nhóm không thu tiền hoặc giao hàng. <a href="#/bao-hanh">Xem thông tin bảo hành và đổi trả</a>.</p>
+      <form class="draft service-form" id="pick-product">
+        <h2>Thêm mẫu</h2>
+        <div class="form-grid">
+          <label>Mẫu guốc <select name="ma" required></select></label>
+          <label>Size tham khảo <select name="size" required></select></label>
+          <label>Số đôi <input name="sl" type="number" min="1" max="20" value="1" required></label>
+        </div>
+        <button class="outline" type="submit">Thêm vào giỏ</button>
+        <p id="cart-status" role="status"></p>
+      </form>
+      <form class="draft service-form" id="order-form" data-service-form>
+        <h2>Gửi yêu cầu đặt thử</h2>
+        <div id="service-cart" aria-live="polite"></div>
+        <div class="form-grid">
+          <label>Họ và tên <input name="ten" autocomplete="name" maxlength="120" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label>Số điện thoại (tùy chọn) <input name="sdt" type="tel" autocomplete="tel" maxlength="20"></label>
+        </div>
+        <label>Ghi chú (tùy chọn) <textarea name="noiDung" maxlength="1500" rows="3"></textarea></label>
+        <label class="service-bot" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="form-consent"><input type="checkbox" name="dongY" required><span>Tôi đồng ý cho nhóm xử lý thông tin theo <a href="#/bao-mat">chính sách dữ liệu</a>.</span></label>
+        <button class="button" type="submit" disabled>Gửi đặt thử</button>
+        <p role="status" data-feedback></p>
+      </form>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="tap-chi" hidden aria-labelledby="articles-title">
+      <h1 id="articles-title">Tạp chí</h1>
+      <div id="article-content" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap page subpage narrow" data-page="bao-mat" hidden aria-labelledby="privacy-title">
+      <h1 id="privacy-title">Thông tin và dữ liệu</h1>
+      <div class="draft">
+        <p>Nhóm FLEXUAL dùng tên, email, số điện thoại nếu bạn cung cấp, và nội dung biểu mẫu để xử lý yêu cầu trong khuôn khổ đồ án. Người quản trị được phân quyền có thể xem yêu cầu. Email dùng để gửi mã xác nhận và phản hồi.</p>
+        <p>Khi bộ đếm được bật, website lưu mã khách và phiên ngẫu nhiên, trang đã xem, loại thiết bị và nguồn truy cập. Nếu nhóm kết nối Vercel Analytics, dịch vụ này cũng có thể nhận dữ liệu thống kê truy cập. Bạn có thể tự bật hoặc tắt ghi nhận trên thiết bị này.</p>
+        <label class="form-consent"><input type="checkbox" id="allow-analytics"><span>Cho phép ghi nhận lượt truy cập trên thiết bị này.</span></label>
+        <p>Muốn sửa hoặc xóa thông tin đã gửi, liên hệ nhóm và cung cấp mã yêu cầu. <a href="#/lien-he">Mở trang liên hệ</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap brand-footer">
+      <div class="footer-brand">
+        <h2>Gót Mộc Việt Nam</h2>
+        <p>Phụ kiện thời trang văn hóa ứng dụng.</p>
+        <p>Giữ chất mộc · Phá khuôn mẫu · Mở phong cách.</p>
+        <p class="footer-credit">Đồ án Chiến lược Quảng cáo · Nhóm FLEXUAL</p>
+      </div>
+      <nav aria-labelledby="footer-catalog">
+        <h3 id="footer-catalog">Danh mục</h3>
+        <a href="#/daily">Dòng Ứng Dụng</a><a href="#/thiet-ke">Dòng Custom</a>
+        <a href="#/bo-suu-tap/moc-re-play">BST Mộc Re:Play</a><a href="#/bo-suu-tap/wabi-sabi">BST Wabi-Sabi</a>
+        <a href="#/bo-suu-tap/nam-phuong">BST Dấu Ấn Nam Phương</a><a href="#/quai-module">Quai Module tháo rời</a>
+      </nav>
+      <nav aria-labelledby="footer-support">
+        <h3 id="footer-support">Chăm sóc khách hàng</h3>
+        <a href="#/bao-hanh">Chính sách bảo hành và đổi trả</a><a href="#/bao-mat">Chính sách bảo mật</a>
+        <a href="#/dieu-khoan">Điều khoản dịch vụ</a><a href="#/lien-he/ho-tro">Hỗ trợ đơn hàng</a>
+      </nav>
+      <nav class="footer-social" aria-labelledby="footer-social">
+        <h3 id="footer-social">Kết nối</h3>
+        <div class="footer-social-links">
+          <a href="https://www.tiktok.com/@gotmoc_vietnam">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.75A4.25 4.25 0 1 1 9.75 10.5H11m3-7.5a5 5 0 0 0 5 5"/></svg>
+            <span>TikTok</span>
+          </a>
+          <a href="https://www.instagram.com/got_moc/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596090622567">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.6 21v-8h2.8l.4-3.1h-3.2V8c0-.9.3-1.5 1.6-1.5H17V3.7c-.3 0-1.4-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a data-channel="youtube" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </nav>
+      <p class="footer-copyright">© 2026–2029 GÓT MỘC Việt Nam. Bảo lưu mọi quyền.</p>
+    </div>
+  </footer>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="dialog-heading"><h2 id="search-title">Tìm kiếm</h2><form method="dialog"><button class="outline" type="submit">Đóng</button></form></div>
+    <label for="query">Tìm bộ sưu tập hoặc nội dung</label>
+    <input id="query" type="search" placeholder="Ví dụ: Re:Play, phối đồ" autofocus>
+    <ul id="results" class="result-links" aria-live="polite"></ul>
+  </dialog>
+  <dialog id="saved" aria-labelledby="saved-title">
+    <div class="dialog-heading"><h2 id="saved-title">Đã lưu</h2><form method="dialog"><button class="outline" type="submit">Đóng</button></form></div>
+    <p id="saved-empty">Chưa có mẫu guốc nào được lưu.</p>
+    <div id="saved-items"></div>
+  </dialog>
+</body>
+</html>

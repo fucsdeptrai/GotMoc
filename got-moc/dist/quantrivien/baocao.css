@@ -1,0 +1,301 @@
+/* Khung slide và hiệu ứng chuyển trang chuyển từ loccoc/quantrivien/baocao.html. */
+:root{--be:#E8DCC8;--be-l:#F3EBDD;--be-xl:#FAF6EF;--be-d:#D8C7AA;--red:#7D4D32;--red-d:#462A1D;--nau:#5A3E32;--nau-d:#3E2A21;
+ --ink:#1E130F;--tan:#B08A5E;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ /* chữ trên nền tối kính mờ: chỉ dùng sắc nhạt của Be / Đỏ / Nâu */
+ --chu:#FAF6EF;--chu2:rgba(250,246,239,.78);--mute:rgba(250,246,239,.58);--hl:#E3B686;--line:rgba(250,246,239,.14);
+ --kinh:rgba(255,248,240,.07);--kinh2:rgba(255,248,240,.15);--vien:rgba(255,248,240,.22);--ria:rgba(255,255,255,.55);
+ --h1a:#FFFFFF;--h1b:#E8DCC8;--nhay:#FFE9D6;
+ --mo:blur(30px) saturate(180%);--em:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 var(--sans);color:var(--chu);background:#140C09;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--hl)}
+:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+
+/* nền trang: mảng màu loang trôi chậm phía sau sân khấu */
+.nen{position:fixed;inset:-20%;z-index:-1;filter:blur(90px);opacity:.55;pointer-events:none;
+ background:radial-gradient(40% 35% at 20% 25%,#7D4D32,transparent 70%),radial-gradient(35% 40% at 80% 70%,#5A3E32,transparent 70%),radial-gradient(30% 30% at 70% 15%,#B08A5E,transparent 70%);
+ animation:troi 28s ease-in-out infinite alternate}
+@keyframes troi{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
+
+/* thanh điều khiển: viên kính nổi kiểu iOS */
+.thanh{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:4px;align-items:center;padding:5px;max-width:calc(100% - 24px);overflow-x:auto;
+ background:rgba(40,24,18,.5);backdrop-filter:var(--mo);-webkit-backdrop-filter:var(--mo);border:1px solid var(--vien);border-radius:999px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px -18px rgba(0,0,0,.7);scrollbar-width:none}
+.thanh b{font-weight:800;padding:0 10px 0 12px;white-space:nowrap;letter-spacing:-.01em}
+.thanh button,.thanh a{border:0;background:transparent;border-radius:999px;padding:8px 14px;color:var(--chu2);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.thanh button:hover,.thanh a:hover{background:rgba(255,248,240,.12);color:var(--chu)}
+.thanh button:active{transform:scale(.96)}
+.thanh button.chinh{background:linear-gradient(180deg,#9D6444,#7D4D32);color:var(--chu);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.thanh button[aria-pressed=true]{background:rgba(255,248,240,.92);color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.5)}
+.thanh .gach{width:1px;height:20px;background:var(--line);flex:none}
+.song{display:none;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--chu2);padding:0 10px;white-space:nowrap;cursor:pointer}
+body.dang-song .song{display:flex}
+.song i{width:8px;height:8px;border-radius:50%;background:#E3B686;box-shadow:0 0 0 0 rgba(227,182,134,.7);animation:mach 2s infinite}
+.song.dung i{animation:none;background:var(--mute)}
+@keyframes mach{70%{box-shadow:0 0 0 8px rgba(227,182,134,0)}100%{box-shadow:0 0 0 0 rgba(227,182,134,0)}}
+#tt{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;z-index:4}
+body.chieu .thanh,body.chieu #tt,body.chieu #dem,body.chieu .tien-do{opacity:0;pointer-events:none;transition:opacity .3s}
+body.chieu .thanh:hover{opacity:1;pointer-events:auto}
+
+/* sân khấu: mỗi slide 1280×720, co giãn theo màn hình */
+#san{min-height:100dvh;display:grid;place-items:center;padding:72px 0 40px}
+body.chieu #san{padding:0}
+.khung{width:calc(1280px*var(--k,1));height:calc(720px*var(--k,1));position:relative;border-radius:calc(28px*var(--k,1));
+ box-shadow:0 50px 120px -40px rgba(0,0,0,.85),0 0 0 1px var(--vien)}
+body.chieu .khung{border-radius:0;box-shadow:none}
+/* thanh tiến độ dưới khung */
+.tien-do{position:absolute;z-index:3;left:calc(28px*var(--k,1));right:calc(28px*var(--k,1));bottom:-14px;height:3px;border-radius:3px;background:rgba(255,248,240,.1);overflow:hidden}
+.tien-do i{display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,#9D6444,#E3B686);border-radius:3px;transition:width .6s var(--em)}
+
+.sl{position:absolute;inset:0 auto auto 0;width:1280px;height:720px;transform:scale(var(--k,1));transform-origin:0 0;border-radius:28px;
+ overflow:hidden;display:none;padding:50px 60px 54px;flex-direction:column;isolation:isolate;color:var(--chu);
+ background:radial-gradient(60% 70% at 0% 0%,#543323 0%,transparent 60%),radial-gradient(55% 60% at 100% 100%,#4A3229 0%,transparent 65%),linear-gradient(135deg,#2B1712,#1A100C)}
+body.chieu .sl{border-radius:0}
+/* hai đốm màu mờ trôi chậm phía sau để lớp kính có thứ để làm nhoè */
+.sl::before,.sl::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);animation:dom 18s ease-in-out infinite alternate}
+.sl::before{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(176,138,94,.75),transparent 70%)}
+.sl::after{width:620px;height:420px;left:18%;bottom:-220px;background:radial-gradient(circle,rgba(157,100,68,.85),transparent 70%);animation-duration:24s;animation-direction:alternate-reverse}
+.sl:nth-child(3n+2)::before{background:radial-gradient(circle,rgba(157,100,68,.8),transparent 70%);right:auto;left:-160px}
+.sl:nth-child(3n)::after{background:radial-gradient(circle,rgba(216,199,170,.45),transparent 70%)}
+@keyframes dom{to{transform:translate3d(-60px,40px,0) scale(1.15)}}
+.sl.on{display:flex}
+/* vào slide: cả trang trượt theo hướng bấm, các thẻ hiện lần lượt */
+.sl.on.vao{animation:vao .6s var(--em)}
+@keyframes vao{from{opacity:0;filter:blur(10px);transform:scale(var(--k,1)) translateX(calc(var(--huong,1)*36px))}}
+.sl.vao .phan,.sl.vao h1,.sl.vao .mo-ta{animation:len .7s var(--em) both}
+.sl.vao h1{animation-delay:.06s}.sl.vao .mo-ta{animation-delay:.12s}
+.sl.vao .noi>*{animation:len .75s var(--em) both}
+.sl.vao .noi>:nth-child(1){animation-delay:.14s}.sl.vao .noi>:nth-child(2){animation-delay:.22s}.sl.vao .noi>:nth-child(3){animation-delay:.3s}
+.sl.vao .noi>:nth-child(4){animation-delay:.38s}.sl.vao .noi>:nth-child(5){animation-delay:.46s}.sl.vao .noi>:nth-child(n+6){animation-delay:.52s}
+@keyframes len{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.so-trang{position:absolute;right:60px;bottom:22px;font-size:12px;color:var(--mute);letter-spacing:.12em;font-weight:700}
+.chan{position:absolute;left:60px;bottom:22px;font-size:12px;color:var(--mute);letter-spacing:.06em}
+#dem{position:fixed;right:18px;bottom:12px;color:var(--mute);font-size:12px;font-weight:600}
+
+/* chữ: tiêu đề cân dòng, không để một chữ rơi xuống dòng riêng */
+.phan{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--chu2);margin:0 0 14px;display:flex;gap:10px;align-items:center;flex:none}
+.phan i{font-style:normal;background:var(--kinh2);border:1px solid var(--vien);color:var(--chu);border-radius:999px;padding:3px 11px;letter-spacing:.06em;backdrop-filter:var(--mo);-webkit-backdrop-filter:var(--mo)}
+.phan s{text-decoration:none;color:var(--mute);font-weight:700;margin-left:auto;letter-spacing:.12em;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+/* padding dưới để dấu tiếng Việt (ạ, ặ, ỵ…) không bị cắt khi tô chữ bằng gradient */
+h1{font-size:38px;line-height:1.18;font-weight:800;letter-spacing:-.022em;margin:0 0 22px;padding:.06em 0 .1em;max-width:1140px;flex:none;text-wrap:balance;
+ background:linear-gradient(180deg,var(--h1a) 15%,var(--h1b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--chu2);margin:0 0 12px;line-height:1.4}
+p{margin:0 0 10px;text-wrap:pretty}
+.nho{font-size:12.5px;color:var(--mute)}
+.dat,.chua{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.02em;white-space:nowrap}
+.dat{background:rgba(250,246,239,.92);color:var(--ink)}
+.chua{background:rgba(157,100,68,.85);color:#FAF6EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* bố cục + thẻ kính lỏng: viền sáng chạy theo góc, ánh sáng quét qua khi vào slide */
+.noi{flex:1;display:grid;gap:18px;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.noi.tu{grid-auto-rows:auto;align-content:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.c52{grid-template-columns:1.25fr 1fr}.c25{grid-template-columns:1fr 1.25fr}
+.o{position:relative;background:linear-gradient(160deg,var(--kinh2),var(--kinh) 65%);backdrop-filter:var(--mo);-webkit-backdrop-filter:var(--mo);
+ border-radius:24px;padding:20px 22px;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px -28px rgba(0,0,0,.7)}
+.o::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(140deg,var(--ria),rgba(255,255,255,.04) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.3));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* ánh sáng quét: nằm gọn trong thẻ (inset:0) để không làm sai phép đo tràn chữ */
+.o::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%) no-repeat;background-size:260% 100%}
+.sl.vao .o::after{animation:quet 1.6s .5s var(--em)}
+@keyframes quet{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-20% 0}}
+.o>*{position:relative}
+.o{color:var(--chu)}
+.o.toi{background:linear-gradient(160deg,rgba(157,100,68,.6),rgba(70,42,29,.35))}
+.so{font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--chu);white-space:nowrap}
+.so small{font-size:18px;color:var(--mute);font-weight:600;letter-spacing:0}
+.bang{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.bang th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:700;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.bang td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--chu);overflow-wrap:anywhere}
+.bang td:first-child,.bang th:first-child{padding-left:0}
+.pdca td:first-child{white-space:nowrap;width:1%;padding-right:16px}
+.bang tr:last-child td{border-bottom:0}
+.bang td.s{text-align:right;white-space:nowrap;overflow-wrap:normal}
+.bang th.s{text-align:right}
+.o.gon{padding:16px 20px}.o.gon h2{margin-bottom:6px}.o.gon p{margin-bottom:6px;font-size:14px}.o.gon .so{font-size:38px}
+.nhan-dinh td{font-size:13.5px;line-height:1.45;color:var(--chu2)}
+.nhan-dinh td b{color:var(--chu);font-weight:700}
+.bd{position:relative;flex:1;min-height:0}
+.bd canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.anh{flex:1;min-height:0;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.anh img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.the-lk{display:flex;flex-direction:column;gap:6px}
+.lk{font-size:16px;font-weight:700;color:var(--chu);margin:0}
+.cat{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* thanh % đạt: chạy từ 0 khi vào slide */
+.tien{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden;min-width:70px}
+.tien i{display:block;height:100%;width:calc(min(var(--p),1)*100%);border-radius:6px;background:linear-gradient(90deg,#B08A5E,#E3B686)}
+.tien.du i{background:linear-gradient(90deg,#E8DCC8,#FAF6EF)}
+.sl.vao .tien i{animation:day 1.2s .35s var(--em) both}
+@keyframes day{from{width:0}}
+/* vòng tròn tiến độ trên bìa */
+.vong{--p:0;width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;font-weight:800;
+ background:radial-gradient(closest-side,rgba(43,23,18,.55) 76%,transparent 78% 100%),conic-gradient(#E3B686 calc(min(var(--p),1)*1turn),rgba(255,248,240,.14) 0)}
+.sl.vao .vong{animation:vong 1.4s .3s var(--em) both}
+@keyframes vong{from{--p:0}}
+.chi-so{display:flex;gap:16px;align-items:center}
+
+/* số đang chạy khi vừa cập nhật */
+.dem{display:inline-block;transition:color .4s,text-shadow .4s}
+.dem.nhay{color:var(--nhay);text-shadow:0 0 18px rgba(227,182,134,.9)}
+
+/* dòng thời gian */
+.moc{list-style:none;margin:0;padding:0 0 0 18px;position:relative;display:flex;flex-direction:column;gap:9px}
+.moc::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--hl),transparent)}
+.moc li{position:relative;font-size:14px;line-height:1.4;color:var(--chu2)}
+.moc li::before{content:"";position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 3px rgba(227,182,134,.2)}
+.moc b{color:var(--chu);margin-right:6px}
+.ds{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.ds li{line-height:1.45}
+.ds li::marker{color:var(--hl)}
+.o.toi .ds li::marker{color:#E8DCC8;font-weight:700}
+.lon{font-size:19px;line-height:1.45;font-weight:600;color:var(--chu)}
+
+/* ghi chú cho nhóm: chỉ hiện trên màn hình, không in ra PDF */
+.bs{border:1.5px dashed rgba(227,182,134,.6);border-radius:14px;padding:10px 14px;background:rgba(125,77,50,.18);color:var(--chu2);font-size:13px;margin-top:auto}
+.bs b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px;color:var(--hl)}
+body.in .bs{display:none}
+body.in .sl{display:flex!important;transform:none!important}   /* lúc in: slide ẩn cũng có kích thước thật (không bị thu nhỏ theo màn hình) để biểu đồ vẽ đúng cỡ */
+
+/* phễu */
+.pheu{display:flex;flex-direction:column;gap:10px;align-items:center;flex:1;justify-content:center}
+.tang{border-radius:20px;padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;border:1px solid rgba(255,248,240,.24);color:#FAF6EF;
+ background:linear-gradient(135deg,rgba(157,100,68,.92),rgba(110,12,17,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 30px -18px rgba(0,0,0,.8)}
+.tang.t2{background:linear-gradient(135deg,rgba(122,88,70,.92),rgba(90,62,50,.85))}
+.tang.t3{background:linear-gradient(135deg,rgba(201,162,126,.95),rgba(176,138,94,.88));color:var(--ink)}
+.tang b{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.tang span{font-size:14px;opacity:.9}
+.sl.vao .tang{animation:len .7s var(--em) both}.sl.vao .tang.t2{animation-delay:.25s}.sl.vao .tang.t3{animation-delay:.4s}
+.mui{font-size:12px;color:var(--mute);font-weight:600}
+
+/* bìa */
+.bia{padding:64px;background:radial-gradient(70% 80% at 10% 10%,#9D6444,transparent 60%),radial-gradient(60% 70% at 100% 100%,#5A3E32,transparent 65%),linear-gradient(135deg,#462A1D,#2B1712)}
+.bia h1{font-size:58px;max-width:1000px;line-height:1.08}
+.bia .so{font-size:46px}
+.mo-ta{font-size:18px;max-width:920px;color:var(--chu2)}
+
+/* slide sáng: nền be kính sữa, xen kẽ với slide tối cho đỡ đơn điệu */
+.sl.sang{--chu:#2B1712;--chu2:rgba(43,23,18,.78);--mute:rgba(62,42,33,.62);--hl:#7D4D32;--line:rgba(90,62,50,.16);
+ --kinh:rgba(255,255,255,.38);--kinh2:rgba(255,255,255,.72);--vien:rgba(255,255,255,.85);--ria:rgba(255,255,255,1);
+ --h1a:#3E2A21;--h1b:#7D4D32;--nhay:#7D4D32;
+ background:radial-gradient(60% 70% at 0% 0%,#FAF6EF 0%,transparent 60%),radial-gradient(55% 60% at 100% 100%,#D8C7AA 0%,transparent 65%),linear-gradient(135deg,#F3EBDD,#E8DCC8)}
+.sl.sang::before{background:radial-gradient(circle,rgba(157,100,68,.32),transparent 70%)}
+.sl.sang::after{background:radial-gradient(circle,rgba(176,138,94,.55),transparent 70%)}
+.sl.sang .o{box-shadow:inset 0 1px 0 #fff,0 24px 50px -30px rgba(90,62,50,.45)}
+.sl.sang .o.toi{background:linear-gradient(160deg,#9D6444,#7D4D32);--chu:#FAF6EF;--chu2:rgba(250,246,239,.85);--mute:rgba(250,246,239,.7)}
+.sl.sang .dat{background:#2B1712;color:#FAF6EF}
+.sl.sang .tien.du i{background:linear-gradient(90deg,#5A3E32,#2B1712)}
+.sl.sang .tien i{background:linear-gradient(90deg,#B08A5E,#7D4D32)}
+.sl.sang .bs{background:rgba(125,77,50,.06);border-color:rgba(125,77,50,.4)}
+.sl.sang .moc li::before{box-shadow:0 0 0 3px rgba(125,77,50,.15)}
+
+/* ═══ lớp hoàn thiện: vân hạt, tiêu đề vén màn, viền sáng theo chuột, số quay kiểu đồng hồ cơ, khung điện thoại, phóng ảnh ═══ */
+/* vân hạt phim phủ toàn trang để nền tối có chất liệu như giấy in */
+body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* tiêu đề vén từ dưới lên như rèm sân khấu */
+.sl.vao h1{animation:man 1s .05s var(--em) both}
+@keyframes man{from{clip-path:inset(0 0 100% 0);transform:translateY(34px)}to{clip-path:inset(-20% -4% -30% -4%);transform:none}}
+.sl.vao .phan{animation:len .7s var(--em) both}
+/* viền thẻ sáng lên theo vị trí chuột, thẻ nhấc nhẹ khi rê */
+.o{transition:translate .5s var(--em),box-shadow .5s var(--em)}
+.o::before{background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.95),transparent 70%),linear-gradient(140deg,var(--ria),rgba(255,255,255,.04) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.3))}
+.o:hover{translate:0 -3px}
+/* số quay: mỗi chữ số là một cuộn 0–9 lăn tới đích, vượt nhẹ rồi nảy về */
+.dem.quay{display:inline-flex;vertical-align:bottom}
+.rl,.rl-c{display:inline-block;height:1.08em;line-height:1.08em;overflow:hidden}
+.tang b span{font-size:inherit;opacity:1}   /* .tang span (14px) không được đè lên số lăn bên trong .tang b */
+.rl i{display:block;font-style:normal;transform:translateY(0);transition:transform var(--t) cubic-bezier(.17,1.25,.32,1) var(--tre)}
+.rl b{display:block;height:1.08em;font-weight:inherit}
+.dem.chay .rl i{transform:translateY(calc(-1.08em * (10 + var(--d))));animation:nhoe var(--t) var(--tre) both}
+@keyframes nhoe{0%{filter:blur(0)}25%{filter:blur(1.6px)}70%,100%{filter:blur(0)}}
+/* khung điện thoại cho ảnh chụp màn hình */
+.dt-o{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start}
+/* khung đặt cạnh chữ: rộng cố định theo cột, cao suy ra từ tỉ lệ máy */
+.dt-o.ben{flex:none;align-self:center}.dt-o.ben .dt{height:auto;width:100%}
+.dt{position:relative;margin:0;height:100%;aspect-ratio:9/18.5;max-width:100%;border-radius:30px;padding:6px;
+ background:linear-gradient(150deg,#4A352B,#140C09 55%,#2B1B15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.35),0 34px 60px -26px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.45)}
+.dt img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px;display:block;cursor:zoom-in;background:#0c0806}
+.dt::after{content:"";position:absolute;inset:6px;border-radius:24px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 30%)}
+.anh img{cursor:zoom-in}
+/* ảnh TikTok còn là bản chụp máy tính (TikTok bắt CAPTCHA khi chụp bản điện thoại): canh trái để thấy tên kênh */
+.dt img[src*="/tt.jpg"]{object-position:left top}
+.sl.vao .dt{animation:noi 1.1s .25s var(--em) both}
+@keyframes noi{from{opacity:0;transform:translateY(40px) rotate(-1.5deg) scale(.96)}}
+/* so sánh trước / sau */
+.ss{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ss-c{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;position:relative}
+.ss-c .nhan{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px;background:rgba(250,246,239,.14);border:1px solid var(--vien)}
+.ss-c.sau .nhan{background:#FAF6EF;color:#462A1D}
+.ss-c .dt{position:relative}
+.diem{position:absolute;left:4%;right:4%;border-radius:14px;pointer-events:none;box-shadow:0 0 0 2px #FAF6EF,0 0 0 6px rgba(250,246,239,.25),0 0 28px 6px rgba(227,182,134,.55);animation:diem 2.4s 1.2s ease-in-out infinite both}
+@keyframes diem{0%,100%{opacity:.55}50%{opacity:1}}
+/* phóng ảnh */
+#xem{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(14,8,6,.8);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);cursor:zoom-out;padding:3vh}
+#xem.on{display:grid;animation:mo .35s ease both}
+#xem img{max-width:94vw;max-height:94vh;border-radius:20px;box-shadow:0 40px 120px -30px rgba(0,0,0,.9);animation:phong .55s var(--em) both}
+@keyframes mo{from{opacity:0}}
+@keyframes phong{from{transform:scale(.9) translateY(20px);opacity:0}}
+
+#loi{position:fixed;inset:0;display:none;place-items:center;background:#1A100C;z-index:9;padding:24px;text-align:center}
+#loi.on{display:grid}
+#loi div{max-width:460px}
+
+@media print{
+ @page{size:1280px 720px;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+ /* in PDF: mọi phần tử hiện đủ ở trạng thái cuối, không dính trạng thái đầu của hiệu ứng vào slide */
+ .sl h1,.sl .phan,.sl .mo-ta,.sl .noi>*,.sl .dt,.sl .o,.sl .tang,.sl .the,.sl .dt-o{opacity:1!important;filter:none!important;clip-path:none!important}
+ .sl h1,.sl .phan,.sl .mo-ta,.sl .noi>*,.sl .dt,.sl .tang{transform:none!important}
+ /* chữ tiêu đề tô gradient (background-clip:text) in PDF ra vạch kẻ mảnh quanh khung: in màu đặc */
+ .o::before,.o::after{display:none!important}   /* viền sáng theo chuột và vệt sáng quét không có trong bản in */
+ h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--h1a)!important}
+ body{background:#1A100C}
+ .thanh,#dem,#loi,#tt,.nen,.tien-do,#xem,body::after{display:none!important}
+ #san{display:block;padding:0}
+ .khung{width:auto;height:auto;box-shadow:none;border-radius:0}
+ .sl{display:flex!important;position:relative;transform:none;border-radius:0;page-break-after:always;break-after:page}
+ /* in PDF không làm nhoè được: thay kính mờ bằng lớp phủ đặc hơn */
+ .o,.phan i{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .o{background:linear-gradient(160deg,rgba(255,248,240,.16),rgba(255,248,240,.09))}
+ .sl.sang .o{background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.55))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+.thanh input{max-width:8.5rem;padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:var(--chu);background:rgba(255,248,240,.08);color-scheme:dark}
+.thanh button:disabled{cursor:default;opacity:.5}
+.deck-nav{position:fixed;bottom:12px;left:50%;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--vien);border-radius:999px;background:rgba(40,24,18,.85)}
+.deck-nav button,.deck-nav select{border:0;border-radius:999px;color:var(--chu);background:rgba(255,248,240,.09);padding:6px 12px;font:inherit;color-scheme:dark}
+.deck-nav select{max-width:min(46vw,15rem)}
+.deck-nav button:disabled{opacity:.4;cursor:default}
+body.chieu .deck-nav{display:none}
+#tt{bottom:auto;top:57px;padding:2px 8px;max-width:94vw;text-align:center;white-space:normal}
+#san{padding:84px 0 58px}
+body.chieu #san{padding:0}
+.report-cover{margin:0 0 22px;height:190px;border:1px solid var(--vien);border-radius:18px;overflow:hidden}
+.report-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.report-shot{margin:0;flex:1;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:16px}
+.report-shot img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.report-list{margin:6px 0 0;padding-left:1.2em}
+.report-list li{margin-bottom:12px}
+.report-lead{font-size:20px;line-height:1.45}
+.report-note{margin-top:auto;color:var(--mute);font-size:13px}
+.report-stat{display:flex;justify-content:space-between;gap:1rem;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.report-stat:last-child{border-bottom:0}
+.report-stat b{color:var(--chu);text-align:right;overflow-wrap:anywhere}
+.report-bars{display:flex;align-items:flex-end;gap:2px;height:170px;margin:14px 0 2px;border-bottom:1px solid var(--line)}
+.report-bars i{flex:1;min-width:0;background:linear-gradient(#e3b686,#a26c48);border-radius:4px 4px 0 0}
+.report-bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.report-kpis{align-content:start}
+.report-kpis .o{min-height:114px}
+#xem[open]{display:grid;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0}
+#xem::backdrop{background:rgba(14,8,6,.8)}
+@media print{.deck-nav{display:none!important}.sl:last-of-type{page-break-after:auto;break-after:auto}}

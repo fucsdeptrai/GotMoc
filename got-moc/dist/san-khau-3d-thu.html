@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sân khấu 3D thử nghiệm | Gót Mộc</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="san-khau-3d-thu.js"></script>
+  <style>
+    body { background: #1f1713; color: #fbf2e3; }
+    main { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+    header img { width: 3rem; height: auto; }
+    header a { font-size: .92rem; }
+    h1 { font-size: clamp(2.25rem, 5.5vw, 4.6rem); margin: 1.2rem 0 .4rem; }
+    .intro { max-width: 62ch; color: #dcc7b4; }
+    .stage { position: relative; margin: 1.25rem 0 0; overflow: hidden; border: 1px solid #665043; border-radius: .4rem; background: #281d17; }
+    .stage-view { position: relative; }
+    canvas { display: block; width: 100%; height: clamp(24rem, 58vw, 38rem); }
+    canvas.is-orbiting { touch-action: none; cursor: grab; }
+    canvas.is-orbiting:active { cursor: grabbing; }
+    .inspect-model { position: absolute; padding: 0; border: 0; border-radius: .4rem; background: transparent; color: #fbf2e3; cursor: pointer; }
+    .inspect-model:hover { outline: 1px solid #f1d5a98c; outline-offset: 1px; }
+    .stage-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
+    .view-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .85rem 1rem; border-top: 1px solid #665043; }
+    .view-tools .outline { color: inherit; border-color: #af9275; }
+    .view-tools p { color: #dcc7b4; font-size: .92rem; }
+    .selectors { display: flex; justify-content: center; align-items: center; gap: clamp(.65rem, 3vw, 2rem); padding: 1.15rem .5rem 1.5rem; }
+    .selectors button { width: 3rem; height: 3rem; flex: 0 0 auto; border: 1px solid #af9275; border-radius: 50%; background: transparent; color: inherit; font: 1.8rem Georgia, serif; cursor: pointer; }
+    .selectors button:hover { background: #62432f; }
+    .selection { min-width: min(12rem, 45vw); text-align: center; }
+    .selection p { line-height: 1.3; }
+    #model-name { font: clamp(1.35rem, 4vw, 2rem)/1.2 Georgia, serif; }
+    #model-concept { margin-top: .3rem; color: #dcc7b4; font-size: .94rem; }
+    .model-link { display: block; text-align: center; margin-bottom: 1.8rem; color: #dcc7b4; }
+    @media (max-width: 550px) { canvas { height: 24rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/bieutuong.webp" width="240" height="240" alt="Gót Mộc">
+      <a href="index.html">Về trang Gót Mộc</a>
+    </header>
+    <h1>Bục xoay Gót Mộc</h1>
+    <p class="intro">Bấm mũi tên để xoay bục. Bấm vào đôi ở phía trước rồi kéo để xem 360°.</p>
+    <div class="stage">
+      <div class="stage-view">
+        <canvas id="stage" aria-label="Mâm xoay một tầng trưng bày năm đôi guốc 3D" aria-describedby="view-help"></canvas>
+        <button id="inspect-model" class="inspect-model" type="button" aria-label="Xem Wabi 360 độ" hidden></button>
+        <p id="stage-error" class="stage-error" role="status" hidden>Trình duyệt chưa bật WebGL. Hãy mở bản thử trong trình duyệt có hỗ trợ WebGL.</p>
+      </div>
+      <div class="view-tools">
+        <button class="outline" id="overview-view" type="button" hidden>Về bục xoay</button>
+        <p id="view-help">Phom 3D minh họa dựa trên ảnh sản phẩm.</p>
+      </div>
+    </div>
+    <div id="selectors" class="selectors" role="group" aria-label="Chọn đôi guốc">
+      <button type="button" id="previous" aria-label="Đôi trước">‹</button>
+      <div class="selection" aria-live="polite">
+        <p id="model-name">Wabi</p>
+        <p id="model-concept">Wabi-Sabi</p>
+      </div>
+      <button type="button" id="next" aria-label="Đôi sau">›</button>
+    </div>
+    <a id="model-link" class="model-link" href="index.html#/wabi">Xem ảnh Wabi</a>
+  </main>
+</body>
+</html>

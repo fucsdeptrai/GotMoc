@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Báo cáo cuối kỳ | Gót Mộc</title>
+  <link rel="icon" href="../assets/bieutuong.webp" type="image/webp">
+  <link rel="stylesheet" href="baocao.css">
+  <script defer src="../cau-hinh.js"></script>
+  <script defer src="../du-lieu.js"></script>
+  <script defer src="baocao.js"></script>
+</head>
+<body>
+  <div class="nen" aria-hidden="true"></div>
+  <nav class="thanh" aria-label="Chế độ báo cáo">
+    <b>Gót Mộc · Báo cáo</b>
+    <button id="n-mau" type="button" aria-pressed="true">Khung báo cáo</button>
+    <button id="n-chot" type="button" aria-pressed="false" hidden>Số đã chốt</button>
+    <button id="n-song" type="button" aria-pressed="false" hidden>Số trực tiếp</button>
+    <input id="tu-ngay" type="date" aria-label="Từ ngày" hidden>
+    <input id="den-ngay" type="date" aria-label="Đến ngày" hidden>
+    <button id="cap-nhat" type="button" hidden>Cập nhật</button>
+    <button id="n-luu" class="chinh" type="button" hidden>Chốt số liệu</button>
+    <button id="n-chieu" type="button">Trình chiếu</button>
+    <button id="n-in" type="button">In PDF</button>
+    <a href="index.html" id="admin-link">Đăng nhập quản trị</a>
+  </nav>
+  <p id="tt" role="status"></p>
+  <main id="san"><div class="khung" id="khung" aria-label="Bộ slide báo cáo Gót Mộc"></div></main>
+  <nav class="deck-nav" aria-label="Chuyển slide">
+    <button id="lui" type="button" aria-label="Slide trước">‹</button>
+    <select id="di-slide" aria-label="Chọn slide"></select>
+    <button id="tiep" type="button" aria-label="Slide tiếp">›</button>
+  </nav>
+  <div id="dem" aria-live="polite"></div>
+  <dialog id="xem" aria-label="Ảnh phóng to"><img alt=""></dialog>
+</body>
+</html>
