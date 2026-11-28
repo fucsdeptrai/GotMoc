@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { CLOG_MODELS, ClogStage3D, wrapClog } from "./components/ClogStage3D";
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const openedAsFile = window.location.protocol === "file:";
 
 function readProduct(slug: string) {
   const page = document.querySelector<HTMLElement>(`[data-product][data-page="${slug}"]`)!;
@@ -25,7 +26,7 @@ function Showcase({ container }: { container: HTMLElement }) {
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  const [unavailable, setUnavailable] = useState(openedAsFile);
   const active = wrapClog(step);
   const product = products[active];
 
@@ -88,14 +89,16 @@ function Showcase({ container }: { container: HTMLElement }) {
         {unavailable ? (
           <div className="spin-fallback">
             <img src={product.photo} alt={product.alt} />
-            <p role="status">Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu.</p>
+            <p role="status">{openedAsFile
+              ? "Mở website qua máy chủ HTTP cục bộ để xem mô hình 3D."
+              : "Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu."}</p>
           </div>
         ) : !ready && <p className="spin-loading" role="status">Đang tải sân khấu 3D…</p>}
       </div>
       <div className="spin-controls" id="spin-controls" role="group" aria-label="Điều khiển vòng xoay" onKeyDown={handleKeys}>
-        <button type="button" className="outline" id="spin-prev" onClick={() => move(-1)}>Mẫu trước</button>
+        <button type="button" className="outline" id="spin-prev" aria-label="Mẫu trước" onClick={() => move(-1)}>&lt;</button>
         <p><a id="spin-product" href={product.href}>{product.name}</a></p>
-        <button type="button" className="outline" id="spin-next" onClick={() => move(1)}>Mẫu sau</button>
+        <button type="button" className="outline" id="spin-next" aria-label="Mẫu sau" onClick={() => move(1)}>&gt;</button>
       </div>
       <p className="spin-summary" id="spin-summary">
         {products.map(({ name, description }, index) => (

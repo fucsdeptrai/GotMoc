@@ -50,7 +50,7 @@ function QuickNavigation() {
     { label: "Tự phối quai", icon: <Palette />, href: "#/thiet-ke", current: state.route === "thiet-ke" },
     { label: "Tìm kiếm", icon: <Search />, dialog: "search" },
     { label: "Đã lưu", icon: <Bookmark />, count: state.saved, dialog: "saved" },
-    { label: "Giỏ đặt thử", icon: <ShoppingCart />, count: state.cart, dialog: "cart-drawer" }
+    { label: "Giỏ hàng", icon: <ShoppingCart />, count: state.cart, dialog: "cart-drawer" }
   ];
 
   return <MagnificationDock items={items} panelHeight={60} baseItemSize={44} magnification={64} dockHeight={96} />;

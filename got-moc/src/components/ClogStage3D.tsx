@@ -1,13 +1,12 @@
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
-import { ContactShadows, Environment, OrbitControls, useGLTF } from "@react-three/drei";
+import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
-  Box3, CatmullRomCurve3, Color, Group, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, Vector3,
+  Box3, CatmullRomCurve3, Group, LatheGeometry, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, Vector2, Vector3,
   type Material, type Object3D
 } from "three";
 
 const ASSET_DIRECTORY = "assets/showcase/";
-export const STAGE_MODEL_PATH = ASSET_DIRECTORY + "carousel-stage.glb";
 const STUDIO_ENVIRONMENT_PATH = ASSET_DIRECTORY + "studio_small_03_1k.hdr";
 export const CLOG_MODELS = [
   { slug: "wabi", path: ASSET_DIRECTORY + "wabi.glb" },
@@ -16,13 +15,18 @@ export const CLOG_MODELS = [
   { slug: "uy-linh-moc", path: ASSET_DIRECTORY + "uy-linh-moc.glb" },
   { slug: "uyen-moc", path: ASSET_DIRECTORY + "uyen-moc.glb" }
 ];
-const MODEL_PATHS = [STAGE_MODEL_PATH, ...CLOG_MODELS.map(({ path }) => path)];
-
-const PEDESTALS = [
-  "Hero | Basalt upper body",
-  "Satellite 01 | Basalt disc", "Satellite 02 | Basalt disc",
-  "Satellite 03 | Basalt disc", "Satellite 04 | Basalt disc"
+const MODEL_PATHS = CLOG_MODELS.map(({ path }) => path);
+const FLOOR_Y = -.06;
+const PLINTHS = [
+  { x: 0, z: 0, top: .32, radius: .75, color: "#d3c4ab" },
+  { x: -1.57, z: -.69, top: .34, radius: .525, color: "#bdb9ad" },
+  { x: -.633, z: -1.72, top: .48, radius: .525, color: "#d4c4a4" },
+  { x: .633, z: -1.72, top: .48, radius: .525, color: "#c9b28c" },
+  { x: 1.57, z: -.69, top: .34, radius: .525, color: "#b69575" }
 ];
+const SLOTS = PLINTHS.map(({ x, top, z }) => new Vector3(x, top, z));
+const ORBIT = new CatmullRomCurve3(SLOTS, true);
+
 const HERO_LENGTH = 1.19;
 const HERO_ROTATION: [number, number, number] = [0, -Math.PI / 6, 0];
 const HERO_ANGLE = HERO_ROTATION[1];
@@ -30,7 +34,6 @@ const VIEW_TARGET = new Vector3(0, .54, 0);
 const OVERVIEW_POSITION: [number, number, number] = [0, .9, 3.05];
 const OVERVIEW_DISTANCE = new Vector3(...OVERVIEW_POSITION).distanceTo(VIEW_TARGET);
 const FOCUS_DISTANCE = 1.95;
-const AMBER = "#F5C77E";
 
 export function wrapClog(index: number) {
   return MathUtils.euclideanModulo(index, CLOG_MODELS.length);
@@ -38,33 +41,72 @@ export function wrapClog(index: number) {
 
 const glbName = (name: string) => name.replace(/[\s_|]/g, "").toLowerCase();
 
-function prepareStage(source: Object3D) {
-  const importedStage = source.getObjectByName("Carousel_Stage") ?? source;
-  const stage = importedStage.clone(true);
-  // The Blender cyclorama would add a hard edge when the user orbits the stage.
-  stage.getObjectByName("Curved_concrete_studio")?.removeFromParent();
-  stage.updateMatrixWorld(true);
-
-  const surfaces = PEDESTALS.map(name => {
-    let surface: Object3D | undefined;
-    stage.traverse(object => {
-      if (glbName(object.name) === glbName(name)) {
-        surface = object;
-      }
-    });
-    if (!surface) throw new Error("Missing showcase pedestal: " + name);
-    return surface;
-  });
-  const slots = surfaces.map(surface => {
-    const bounds = new Box3().setFromObject(surface, true);
-    const top = bounds.getCenter(new Vector3());
-    top.y = bounds.max.y;
-    return top;
-  });
-  return { stage, satellites: surfaces.slice(1), slots, orbit: new CatmullRomCurve3(slots, true) };
+function roundedStone(radius: number, height: number) {
+  const bevel = Math.min(.035, height / 4);
+  return new LatheGeometry([
+    [0, 0], [radius - bevel, 0], [radius - bevel * .3, bevel * .3],
+    [radius, bevel], [radius, height - bevel],
+    [radius - bevel * .3, height - bevel * .3], [radius - bevel, height], [0, height]
+  ].map(([x, y]) => new Vector2(x, y)), 64);
 }
 
-function centerClog(source: Object3D, config: typeof CLOG_MODELS[number]) {
+function stoneFinish(color: string) {
+  const material = new MeshStandardMaterial({ color, roughness: .98 });
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vStonePosition;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvStonePosition = position;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `
+        #include <common>
+        varying vec3 vStonePosition;
+        float stoneHash(vec3 p) {
+          return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+        }
+        float stoneGrain(vec3 p) {
+          vec3 i = floor(p);
+          vec3 t = fract(p);
+          t = t * t * (3. - 2. * t);
+          vec4 a = vec4(stoneHash(i), stoneHash(i + vec3(0., 1., 0.)),
+            stoneHash(i + vec3(0., 0., 1.)), stoneHash(i + vec3(0., 1., 1.)));
+          i.x += 1.;
+          vec4 b = vec4(stoneHash(i), stoneHash(i + vec3(0., 1., 0.)),
+            stoneHash(i + vec3(0., 0., 1.)), stoneHash(i + vec3(0., 1., 1.)));
+          vec4 grain = mix(a, b, t.x);
+          return mix(mix(grain.x, grain.y, t.y), mix(grain.z, grain.w, t.y), t.z);
+        }
+      `)
+      .replace("#include <color_fragment>", `
+        #include <color_fragment>
+        float mottling = stoneGrain(vStonePosition * 18.);
+        float pores = stoneGrain(vStonePosition * 115.);
+        diffuseColor.rgb *= .89 + mottling * .16 - smoothstep(.68, .91, pores) * .21;
+      `);
+  };
+  return material;
+}
+
+function createPlinths() {
+  return PLINTHS.map(({ x, z, top, radius, color }, index) => {
+    const stand = new Group();
+    stand.position.set(x, FLOOR_Y, z);
+    const finish = stoneFinish(color);
+    const cap = index === 0 ? top - FLOOR_Y : .085;
+    const surface = new Mesh(roundedStone(radius, cap), finish);
+    surface.position.y = top - FLOOR_Y - cap;
+    stand.add(surface);
+    if (index > 0) {
+      stand.add(new Mesh(roundedStone(radius * .58, surface.position.y + .012), finish));
+    }
+    for (const mesh of stand.children) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    }
+    return stand;
+  });
+}
+
+function centerClog(source: Object3D, config: typeof CLOG_MODELS[number], anisotropy: number) {
   const { slug, excludeNode } = config;
   const isUyenMoc = slug === "uyen-moc";
   const model = source.clone(true);
@@ -72,6 +114,8 @@ function centerClog(source: Object3D, config: typeof CLOG_MODELS[number]) {
   const finishes = new Map<MeshStandardMaterial, MeshStandardMaterial>();
   model.traverse(object => {
     if (!(object instanceof Mesh)) return;
+    object.castShadow = true;
+    object.receiveShadow = true;
     const tune = (material: Material) => {
       if (!(material instanceof MeshStandardMaterial) || (!material.metalnessMap && material.metalness >= .5)) return material;
       const existing = finishes.get(material);
@@ -84,10 +128,20 @@ function centerClog(source: Object3D, config: typeof CLOG_MODELS[number]) {
         finish.clearcoat *= .25;
         if (!finish.roughnessMap) finish.roughness = Math.max(finish.roughness, .68);
       }
+      const ivoryBrocade = material.name.startsWith("Gấm trắng");
+      if (ivoryBrocade || material.name.startsWith("Uyển Mộc · gấm")) {
+        for (const texture of [finish.map, finish.normalMap, finish.roughnessMap]) {
+          if (texture && texture.anisotropy !== anisotropy) {
+            texture.anisotropy = anisotropy;
+            texture.needsUpdate = true;
+          }
+        }
+        if (finish instanceof MeshPhysicalMaterial) finish.sheen *= .65;
+      }
       if (finish.map) {
         // Adjust the baked base color before lighting, leaving normal and roughness maps intact.
-        const pivot = isUyenMoc ? ".76" : ".48";
-        const gamma = isUyenMoc ? "1.6" : "1.22";
+        const pivot = isUyenMoc || ivoryBrocade ? ".76" : ".48";
+        const gamma = isUyenMoc ? "1.6" : ivoryBrocade ? "1.43" : "1.22";
         finish.customProgramCacheKey = () => `clog-contrast-${pivot}-${gamma}`;
         finish.onBeforeCompile = shader => {
           shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
@@ -118,37 +172,6 @@ function centerClog(source: Object3D, config: typeof CLOG_MODELS[number]) {
   return pivot;
 }
 
-function AmberHalo() {
-  const uniforms = useMemo(() => ({ amber: { value: new Color(AMBER) } }), []);
-  return (
-    <mesh position={[0, .161, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[2, 2]} />
-      <shaderMaterial
-        transparent
-        depthWrite={false}
-        uniforms={uniforms}
-        vertexShader={`
-          varying vec2 point;
-          void main() {
-            point = (uv - .5) * 2.;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-          }
-        `}
-        fragmentShader={`
-          varying vec2 point;
-          uniform vec3 amber;
-          void main() {
-            float distanceToRing = abs(length(point) - .736);
-            float glow = exp(-distanceToRing * 35.);
-            gl_FragColor = vec4(amber, glow * .32);
-            #include <colorspace_fragment>
-          }
-        `}
-      />
-    </mesh>
-  );
-}
-
 type SceneProps = {
   step: number;
   auto: boolean;
@@ -161,16 +184,16 @@ type SceneProps = {
 
 function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onReady }: SceneProps) {
   const models = useGLTF(MODEL_PATHS, false, true);
-  const { stage, satellites, slots, orbit } = useMemo(() => prepareStage(models[0].scene), [models]);
-  const clogs = useMemo(() => models.slice(1).map((model, index) => centerClog(model.scene, CLOG_MODELS[index])), [models]);
+  const plinths = useMemo(createPlinths, []);
+  const { camera, gl, size, invalidate } = useThree();
+  const anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
+  const clogs = useMemo(() => models.map((model, index) =>
+    centerClog(model.scene, CLOG_MODELS[index], anisotropy)), [models, anisotropy]);
   const groups = useRef<(Group | null)[]>([]);
   const dragging = useRef(false);
   const zoomTarget = useRef<number | null>(null);
   const cameraOffset = useMemo(() => new Vector3(), []);
   const phase = useRef(step);
-  const spotlightTarget = useMemo(() => new Group(), []);
-  const { camera, size, invalidate } = useThree();
-  const heroY = slots[0].y;
 
   useEffect(() => {
     if (!size.width || !size.height) return;
@@ -213,7 +236,7 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
     const active = wrapClog(step);
     const closeUp = focusRequest > 0 && (zoomTarget.current !== null ||
       camera.position.distanceTo(VIEW_TARGET) < OVERVIEW_DISTANCE - .025);
-    satellites.forEach(disc => { disc.visible = !closeUp; });
+    plinths.forEach((plinth, index) => { plinth.visible = index === 0 || !closeUp; });
 
     const moving = !reducedMotion && Math.abs(step - phase.current) > .002;
     phase.current = moving ? MathUtils.damp(phase.current, step, 8, delta) : step;
@@ -223,14 +246,14 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
       group.visible = !closeUp || index === active;
       const slot = wrapClog(index - phase.current);
       const settledSlot = Number.isInteger(slot);
-      if (settledSlot) group.position.copy(slots[slot]);
+      if (settledSlot) group.position.copy(SLOTS[slot]);
       else {
-        orbit.getPoint(slot / slots.length, group.position);
+        ORBIT.getPoint(slot / SLOTS.length, group.position);
         const progress = slot % 1;
         group.position.y += Math.sin(Math.PI * progress) * .15;
       }
 
-      const heroWeight = 1 - Math.min(1, Math.min(slot, slots.length - slot));
+      const heroWeight = 1 - Math.min(1, Math.min(slot, SLOTS.length - slot));
       group.scale.setScalar(.7 + .3 * heroWeight);
 
       if (!moving && index === active) {
@@ -254,16 +277,18 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
 
   return (
     <>
-      <primitive object={stage} />
-      <primitive object={spotlightTarget} position={[0, heroY, 0]} />
-      <spotLight
-        position={[.1, 3.4, .8]} target={spotlightTarget} color="#FFE0B2"
-        intensity={12} angle={.73} penumbra={.85}
+      {plinths.map((plinth, index) => <primitive key={index} object={plinth} />)}
+      <hemisphereLight color="#fff5e6" groundColor="#b9a58c" intensity={1.2} />
+      <directionalLight
+        castShadow position={[3.4, 5, 1.9]} color="#fff1d9" intensity={2.15}
+        shadow-mapSize={[1024, 1024]} shadow-camera-left={-3.7} shadow-camera-right={3.7}
+        shadow-camera-top={3.7} shadow-camera-bottom={-3.7} shadow-camera-far={13}
+        shadow-normalBias={.018}
       />
-      <hemisphereLight color="#FFF4E5" groundColor="#A7836E" intensity={1.12} />
-      <directionalLight color="#FFF4E8" position={[-2, 2.8, 1.4]} intensity={.65} />
-      <pointLight color={AMBER} position={[0, .16, .72]} intensity={.25} distance={.8} />
-      <AmberHalo />
+      <mesh receiveShadow position={[0, FLOOR_Y - .002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[16, 16]} />
+        <shadowMaterial opacity={.34} depthWrite={false} />
+      </mesh>
       {clogs.map((clog, index) => (
         <group
           key={CLOG_MODELS[index].slug}
@@ -274,10 +299,6 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
           <primitive object={clog} />
         </group>
       ))}
-      <ContactShadows
-        position={[0, heroY + .001, 0]} scale={1.38} resolution={128}
-        opacity={.48} blur={2.6} far={.65}
-      />
       {focusRequest > 0 && (
         <OrbitControls
           enablePan={false} enableDamping={!reducedMotion} target={VIEW_TARGET}
@@ -310,6 +331,7 @@ export function ClogStage3D({ onUnavailable, ...sceneProps }: SceneProps & { onU
   return (
     <StageBoundary onUnavailable={onUnavailable}>
       <Canvas
+        shadows
         camera={{ position: OVERVIEW_POSITION, fov: 32, near: .05, far: 30 }}
         dpr={[1, 1.6]}
         frameloop="demand"

@@ -143,6 +143,8 @@ def bake_object(obj):
 
     length = max(obj.dimensions)
     size = 1536 if length >= 12 else 768 if length >= 3 else 512
+    if obj.name.startswith(("02 · Quai gấm trắng", "02 · Quai gấm chuyển màu")):
+        size = 1536
     maps = {}
     for needed, name, kind in (
         (needs_base, "Base Color", "EMIT"),
@@ -187,6 +189,78 @@ def bake_object(obj):
         for layer in list(obj.data.uv_layers):
             if layer.name not in (BAKE_UV, existing_uv):
                 obj.data.uv_layers.remove(layer)
+
+
+def finish_surface(material):
+    name = material.name
+    if name.startswith("Gỗ"):
+        kind, contrast, relief, roughness = "wood", .18, .008, .7
+    elif name.startswith(("Quai hồng phấn", "Quai kem ·")):
+        kind, contrast, relief, roughness = "suede", .32, .016, .89
+    elif name.startswith(("Gấm trắng", "Uyển Mộc · gấm")):
+        kind, contrast, relief, roughness = "brocade", .13, .009, .76
+    elif name.startswith(("Da đen", "Da nâu", "Da lông")):
+        kind, contrast, relief, roughness = "leather", .22, .012, .72
+    else:
+        return
+
+    tree = material.node_tree
+    # Apply to the wood layer only on the Uyển Mộc sole, preserving its inlay.
+    shader = shader_layers(surface_for(material))[0]
+    coords = tree.nodes.new("ShaderNodeTexCoord").outputs["Object"]
+    if kind == "brocade":
+        # Interlaced warp and weft rather than a uniform gloss across the strap.
+        axes = []
+        for axis, scale in (("X", 1.7), ("Y", 1.45)):
+            band = tree.nodes.new("ShaderNodeTexWave")
+            band.bands_direction = axis
+            band.inputs["Scale"].default_value = scale
+            band.inputs["Distortion"].default_value = .55
+            tree.links.new(coords, band.inputs["Vector"])
+            axes.append(band.outputs["Fac"])
+        thread = tree.nodes.new("ShaderNodeMath")
+        thread.operation = "MULTIPLY"
+        for value, socket in zip(axes, thread.inputs):
+            tree.links.new(value, socket)
+        detail = thread.outputs[0]
+    else:
+        noise = tree.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 8 if kind != "wood" else 1
+        noise.inputs["Detail"].default_value = 2
+        grain = tree.nodes.new("ShaderNodeVectorMath")
+        grain.operation = "MULTIPLY"
+        grain.inputs[1].default_value = (.55, 9, 12) if kind == "wood" else (
+            (1.65, .65, 1) if kind == "suede" else (1, 1, 1)
+        )
+        tree.links.new(coords, grain.inputs[0])
+        tree.links.new(grain.outputs["Vector"], noise.inputs["Vector"])
+        detail = noise.outputs["Fac"]
+
+    value = tree.nodes.new("ShaderNodeMath")
+    value.operation = "MULTIPLY_ADD"
+    value.inputs[1].default_value = contrast
+    value.inputs[2].default_value = 1 - contrast * .55
+    tree.links.new(detail, value.inputs[0])
+    tint = tree.nodes.new("ShaderNodeMixRGB")
+    tint.blend_type = "MULTIPLY"
+    tint.inputs[0].default_value = 1
+    copy_input(tree, shader.inputs["Base Color"], tint.inputs[1])
+    tree.links.new(value.outputs[0], tint.inputs[2])
+    tree.links.new(tint.outputs[0], shader.inputs["Base Color"])
+
+    bump = tree.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .48
+    bump.inputs["Distance"].default_value = relief
+    copy_input(tree, shader.inputs["Normal"], bump.inputs["Normal"])
+    tree.links.new(detail, bump.inputs["Height"])
+    tree.links.new(bump.outputs[0], shader.inputs["Normal"])
+
+    if not shader.inputs["Roughness"].is_linked:
+        shader.inputs["Roughness"].default_value = max(roughness, shader.inputs["Roughness"].default_value)
+    shader.inputs["Specular IOR Level"].default_value *= .6
+    shader.inputs["Coat Weight"].default_value *= .35
+    shader.inputs["Sheen Tint"].default_value = (.29, .27, .25, 1)
+    shader.inputs["Sheen Roughness"].default_value = .85
 
 
 def finish_sabi_denim(band, fringe):
@@ -296,6 +370,10 @@ def main():
     if band and fringe:
         finish_sabi_denim(band, fringe)
 
+    surface_materials = {material for obj in objects if obj.type == "MESH"
+                         for material in obj.data.materials if material}
+    for material in surface_materials:
+        finish_surface(material)
     for obj in objects:
         if obj.type == "MESH" and obj.data.materials:
             bake_object(obj)

@@ -29,8 +29,10 @@ function route() {
   const [area, detail, ...rest] = path.split("/");
   const sectionTarget = sectionRoutes.get(path);
   const contactRoute = area === "lien-he" && !rest.length && Object.hasOwn(contactRoutes, detail);
-  const nextPage = pageByRoute.get(article || sectionTarget || contactRoute ? area : path) || pageByRoute.get("");
-  const nextRoute = article || sectionTarget || contactRoute ? path : nextPage.dataset.page;
+  const productOrder = area === "dat-thu" && !rest.length && pageByRoute.get(detail)?.hasAttribute("data-product");
+  const subroute = article || sectionTarget || contactRoute || productOrder;
+  const nextPage = pageByRoute.get(subroute ? area : path) || pageByRoute.get("");
+  const nextRoute = subroute ? path : nextPage.dataset.page;
 
   if (nextRoute === activeRoute) return;
   if (cartDrawer.open) cartDrawer.close();

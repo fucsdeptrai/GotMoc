@@ -3,101 +3,168 @@
 (() => {
   const api = window.GotMocAPI;
   const byId = id => document.getElementById(id);
-  const products = new Map(productPages.map(page => [page.dataset.page, page.querySelector("h1").textContent]));
+  const prices = { "re-play": 390000, "uy-linh-moc": 450000, "uyen-moc": 450000, wabi: 350000, sabi: 350000 };
+  const products = new Map(productPages.map(page => [page.dataset.page, {
+    name: page.querySelector("h1").textContent,
+    image: page.querySelector(".photo-frame img").getAttribute("src"),
+    price: prices[page.dataset.page]
+  }]));
+  const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
   const order = byId("order-form");
   const picker = byId("pick-product");
+  const addButton = picker.querySelector("button");
+  const submitOrder = order.querySelector("button[type=submit]");
+  const cartCount = byId("cart-count");
+  const cartList = byId("service-cart");
+  const cartEmpty = byId("cart-empty");
+  const cartTotal = byId("cart-total");
+  const cartStatus = byId("cart-status");
+  const itemTemplate = byId("cart-item-template");
+  const checkout = byId("checkout");
+  const confirmation = byId("order-confirmation");
   const contact = byId("contact-form");
   const contactHints = contact.querySelectorAll("[data-contact-context]");
   const cartKey = "gm_cart";
   let cart = [];
-  let orderPending = false;
 
   try {
     const stored = JSON.parse(readLocal(cartKey) || "[]");
     if (Array.isArray(stored)) cart = stored.slice(0, 30).filter(item =>
       item && products.has(item.ma) && Number.isInteger(item.size) && item.size >= 34 && item.size <= 45 &&
-      Number.isInteger(item.sl) && item.sl >= 1 && item.sl <= 20);
+      Number.isInteger(item.sl) && item.sl >= 1 && item.sl <= 20).map(({ ma, size, sl }) => ({ ma, size, sl }));
   } catch { /* Bỏ giỏ đã lưu nếu dữ liệu không đọc được. */ }
 
-  for (const [slug, name] of products) picker.elements.ma.add(new Option(name, slug));
+  for (const [slug, product] of products) picker.elements.ma.add(new Option(product.name, slug));
   for (let size = 34; size <= 45; size++) picker.elements.size.add(new Option(String(size), String(size)));
-  picker.elements.size.value = "37";
-  document.querySelectorAll("[data-order-product]").forEach(link => {
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      picker.elements.ma.value = link.dataset.orderProduct;
-    });
-  });
+  addButton.disabled = false;
+
+  function total() {
+    return cart.reduce((sum, item) => sum + products.get(item.ma).price * item.sl, 0);
+  }
+
+  function renderTotals() {
+    const count = cart.reduce((sum, item) => sum + item.sl, 0);
+    cartCount.textContent = String(count);
+    cartCount.hidden = !count;
+    cartTotal.textContent = money.format(total());
+    cartEmpty.hidden = Boolean(count);
+    cartList.hidden = !count;
+    submitOrder.disabled = !count;
+  }
 
   function renderCart() {
-    const count = cart.reduce((sum, item) => sum + item.sl, 0);
-    byId("cart-count").textContent = String(count);
-    byId("cart-count").hidden = !count;
-    const holder = byId("service-cart");
-    holder.replaceChildren();
-    picker.querySelector("button").disabled = orderPending;
-    order.querySelector("button[type=submit]").disabled = !count || orderPending;
-    if (!count) {
-      holder.textContent = "Giỏ đang trống.";
-      return;
-    }
+    cartList.replaceChildren();
     for (const item of cart) {
-      const row = document.createElement("div");
-      row.className = "cart-item";
-      const name = document.createElement("span");
-      name.textContent = products.get(item.ma) + " · Size " + item.size + " · " + item.sl + " đôi";
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "outline";
-      remove.textContent = "Bỏ";
-      remove.disabled = orderPending;
-      remove.setAttribute("aria-label", "Bỏ " + name.textContent);
-      remove.addEventListener("click", () => {
-        cart = cart.filter(entry => entry !== item);
-        updateCart();
-        picker.querySelector("button").focus();
+      const product = products.get(item.ma);
+      const itemLabel = product.name + " · Size " + item.size;
+      const row = itemTemplate.content.firstElementChild.cloneNode(true);
+      row.querySelector("img").src = product.image;
+      row.querySelector(".cart-item-info strong").textContent = product.name;
+      row.querySelector(".cart-item-info p").textContent = "Size " + item.size + " · " + money.format(product.price) + "/đôi";
+
+      const amount = row.querySelector(".cart-item-actions strong");
+      amount.textContent = money.format(product.price * item.sl);
+      const quantity = row.querySelector("select");
+      for (let pairs = 1; pairs <= 20; pairs++) quantity.add(new Option(String(pairs), String(pairs)));
+      quantity.value = String(item.sl);
+      quantity.setAttribute("aria-label", "Số đôi " + itemLabel);
+      quantity.addEventListener("change", () => {
+        item.sl = Number(quantity.value);
+        amount.textContent = money.format(product.price * item.sl);
+        saveCart();
       });
-      row.append(name, remove);
-      holder.append(row);
+
+      const remove = row.querySelector("button");
+      remove.setAttribute("aria-label", "Bỏ " + itemLabel);
+      remove.addEventListener("click", () => {
+        const nextFocus = (row.nextElementSibling || row.previousElementSibling)?.querySelector("button");
+        cart = cart.filter(entry => entry !== item);
+        row.remove();
+        saveCart();
+        cartStatus.textContent = "Đã bỏ " + itemLabel + " khỏi giỏ.";
+        (nextFocus || addButton).focus();
+      });
+      cartList.append(row);
     }
   }
 
-  function updateCart() {
-    writeLocal(cartKey, JSON.stringify(cart));
-    renderCart();
+  function saveCart() {
+    writeLocal(cartKey, cart.length ? JSON.stringify(cart) : null);
+    renderTotals();
   }
 
   picker.addEventListener("submit", event => {
     event.preventDefault();
-    if (orderPending) return;
     const item = { ma: picker.elements.ma.value, size: Number(picker.elements.size.value), sl: Number(picker.elements.sl.value) };
     const existing = cart.find(entry => entry.ma === item.ma && entry.size === item.size);
-    const status = byId("cart-status");
     if ((!existing && cart.length >= 30) || ((existing?.sl || 0) + item.sl > 20)) {
-      status.textContent = "Giỏ tối đa 30 dòng và mỗi mẫu/size tối đa 20 đôi.";
+      cartStatus.textContent = "Giỏ tối đa 30 dòng và mỗi mẫu/size tối đa 20 đôi.";
       return;
     }
     if (existing) existing.sl += item.sl;
     else cart.push(item);
-    status.textContent = "Đã thêm " + products.get(item.ma) + " vào giỏ.";
-    updateCart();
+    cartStatus.textContent = "Đã thêm " + products.get(item.ma).name + " · Size " + item.size + " vào giỏ.";
+    renderCart();
+    saveCart();
+  });
+
+  function openCheckout() {
+    confirmation.hidden = true;
+    checkout.hidden = false;
+  }
+
+  for (const field of [order.elements.ten, order.elements.diaChi]) {
+    field.addEventListener("input", () => field.setCustomValidity(""));
+  }
+
+  order.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!cart.length || checkout.hidden) return;
+    for (const field of [order.elements.ten, order.elements.diaChi]) {
+      field.setCustomValidity(field.value.trim() ? "" : "Vui lòng điền thông tin này.");
+    }
+    if (!order.reportValidity()) return;
+
+    byId("order-code").textContent = "GM-DEMO-" + id().slice(0, 8).toUpperCase();
+    byId("order-total").textContent = money.format(total());
+    byId("order-items").replaceChildren(...cart.map(item => {
+      const product = products.get(item.ma);
+      const line = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = product.name + " · Size " + item.size + " × " + item.sl;
+      const amount = document.createElement("strong");
+      amount.textContent = money.format(product.price * item.sl);
+      line.append(label, amount);
+      return line;
+    }));
+
+    checkout.hidden = true;
+    confirmation.hidden = false;
+    order.reset();
+    cartStatus.textContent = "";
+    cart = [];
+    renderCart();
+    saveCart();
+    byId("order-confirmation-title").focus();
+  });
+  byId("order-continue").addEventListener("click", event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) openCheckout();
   });
 
   function id() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,"0")).join("");
   }
 
-  function connectForm(form, group) {
+  function connectContactForm(form) {
     const submit = form.querySelector("button[type=submit]");
     const feedback = form.querySelector("[data-feedback]");
     let signature, requestId, sending = false;
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (sending || (group === "don" && !cart.length)) return;
+      if (sending) return;
       const data = Object.fromEntries(new FormData(form));
       data.dongY = form.elements.dongY.checked;
-      data.nhom = group;
-      if (group === "don") data.items = cart.map(item => ({ ...item }));
+      data.nhom = "lien-he";
       const current = JSON.stringify(data);
       if (current !== signature) {
         signature = current;
@@ -106,7 +173,6 @@
       sending = true;
       submit.disabled = true;
       form.setAttribute("aria-busy", "true");
-      if (group === "don") { orderPending = true; renderCart(); }
       feedback.textContent = "Đang gửi…";
       try {
         const result = await api.call({ ...data, requestId });
@@ -116,15 +182,13 @@
         feedback.textContent = "Đã ghi nhận. Mã " + result.ma + "." + email;
         form.reset();
         signature = undefined;
-        if (group === "don") { cart = []; updateCart(); }
-        else updateContactForm();
+        updateContactForm();
       } catch (error) {
         feedback.textContent = error.message || "Chưa gửi được. Bạn có thể thử lại.";
       } finally {
         sending = false;
         form.removeAttribute("aria-busy");
-        if (group === "don") { orderPending = false; renderCart(); }
-        else submit.disabled = false;
+        submit.disabled = false;
       }
     });
   }
@@ -146,9 +210,9 @@
       contact.elements.noiDung.focus({ preventScroll: true });
     });
   });
-  connectForm(order, "don");
-  connectForm(contact, "lien-he");
+  connectContactForm(contact);
   renderCart();
+  renderTotals();
 
   const { escape, markup, cover } = window.GotMocArticles;
   let articleRequest = 0;
@@ -230,6 +294,13 @@
   }
 
   function onRoute(path) {
+    if (path.startsWith("dat-thu/")) {
+      picker.elements.ma.value = path.split("/")[1];
+      picker.elements.size.value = "";
+      picker.elements.sl.value = "1";
+      cartStatus.textContent = "";
+      openCheckout();
+    }
     if (path.startsWith("lien-he/")) {
       contact.elements.loai.value = contactRoutes[path.split("/")[1]];
       updateContactForm();
