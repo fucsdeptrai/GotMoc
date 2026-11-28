@@ -16,15 +16,33 @@ const contactRoutes = {
   "qua-tang": "Quà tặng doanh nghiệp và cá nhân",
   "thiet-ke": "Yêu cầu thiết kế riêng",
   "quai": "Quai Module",
-  "pop-up": "Trạm trải nghiệm",
+  "pop-up": "Workshop DIY",
   workshop: "Workshop DIY"
 };
 let activePage;
 let activeRoute;
 let atelierRequested = false;
+let localShowcaseAssets;
+
+function loadLocalShowcaseAssets() {
+  if (location.protocol !== "file:" || window.gotMocShowcaseAssets) return Promise.resolve();
+  localShowcaseAssets ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "assets/showcase/du-lieu-cuc-bo.js";
+    script.addEventListener("load", resolve, { once: true });
+    script.addEventListener("error", () => {
+      localShowcaseAssets = undefined;
+      script.remove();
+      reject(new Error("Không thể đọc dữ liệu 3D cục bộ."));
+    }, { once: true });
+    document.head.append(script);
+  });
+  return localShowcaseAssets;
+}
 
 function route() {
-  const path = location.hash.startsWith("#/") ? location.hash.slice(2) : "";
+  const requestedPath = location.hash.startsWith("#/") ? location.hash.slice(2) : "";
+  const path = requestedPath === "workshop" ? "tram-trai-nghiem" : requestedPath;
   const article = /^tap-chi\/[a-z0-9-]{1,80}$/.test(path);
   const [area, detail, ...rest] = path.split("/");
   const sectionTarget = sectionRoutes.get(path);
@@ -245,7 +263,7 @@ const searchTerms = {
   "uyen-moc": "nam phương tứ quý xà cừ",
   "wabi": "wabi-sabi hoa sen da lộn",
   "sabi": "wabi-sabi the rebel denim kintsugi",
-  "thiet-ke": "tùy chỉnh thiết kế xưởng màu gỗ quai khắc tên",
+  "thiet-ke": "tùy chỉnh thiết kế xưởng gỗ phối quai chất liệu",
   "phoi-do": "outfit y2k cách mặc thời trang",
   "cau-chuyen": "về chúng tôi FLEXUAL guốc mộc",
   "lien-he": "hỏi hỗ trợ facebook instagram tiktok",
@@ -254,8 +272,7 @@ const searchTerms = {
   "bao-mat": "chính sách quyền riêng tư dữ liệu",
   "daily": "dòng ứng dụng casual đi làm đi học",
   "quai-module": "strap module quai tháo rời",
-  "workshop": "diy tự vẽ guốc",
-  "tram-trai-nghiem": "pop up cửa hàng trải nghiệm",
+  "tram-trai-nghiem": "pop-up pop up cửa hàng trải nghiệm tự vẽ guốc phối quai",
   "ho-tro": "faq đo size bảo quản",
   "bao-hanh": "đổi trả bảo hành",
   "dieu-khoan": "điều khoản dịch vụ"

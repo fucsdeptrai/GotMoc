@@ -15,7 +15,7 @@ Gót Mộc không tạo ra đôi guốc chỉ để hoài niệm, mà đưa phom
 - **Uy Linh Mộc:** Dáng hình của "Uy" (quyền lực, tự chủ) qua hình tượng Tứ Linh (Long – Lân – Quy – Phụng) khắc laser kết hợp mài nổi trên gỗ tự nhiên, phối quai gấm trắng hoặc kem ngà.
 - **Uyển Mộc:** Dáng hình của "Uyển" (thanh nhã, khí chất) với họa tiết Tứ Quý Mai – Lan – Cúc – Trúc trên gỗ sáng/trắng, quai gấm phối polyester cùng điểm nhấn khảm xà cừ, mạ bạc, đính kết và kim sa tiết chế.
 - **Wabi:** Đại diện cho sự tĩnh tại và tối giản — đế gỗ giữ vân tự nhiên không đánh bóng quá mức, quai da lộn mịn lì cắt rỗng/khắc laser hoa sen cách điệu.
-- **Sabi (The Rebel Denim):** Đại diện cho dấu ấn thời gian và chất đường phố bụi bặm - gỗ sáng/trắng hoàn thiện mờ hoặc bán mờ kết hợp quai denim phối sắc độ, đường nối kiểu Kintsugi ánh kim và phụ kiện kim loại đồng trầm.
+- **Sabi (The Rebel Denim):** Đại diện cho dấu ấn thời gian và chất đường phố bụi bặm - gỗ sáng/trắng hoàn thiện mờ hoặc bán mờ kết hợp quai denim phối sắc độ, đường ghép xám xanh lấy cảm hứng từ Kintsugi và phụ kiện kim loại đồng trầm.
 - **Re:Play:** Mẫu signature/limited mang tinh thần nổi loạn và di sản — đế xuồng gỗ nguyên khối khoảng 6–7 cm có vẽ trang trí trực tiếp, quai kiểu dây nịt phối da tổng hợp/giả da, ren lưới, viền lông giả, đính đá/bi sắt và chi tiết kim loại Y2K – Gothic.
 
 Ảnh sản phẩm trên Drive: [\[GÓT MỘC\] 5 mẫu guốc](https://drive.google.com/drive/folders/1iEf8ccyMihtgKIEZ8hC2bCegVe6f6Fuw?usp=share_link)
@@ -27,7 +27,7 @@ Gót Mộc không tạo ra đôi guốc chỉ để hoài niệm, mà đưa phom
 #### Cửa hàng
 
 - **Mua hàng:** Dòng Ứng Dụng (Daily), Bộ Sưu Tập (Collection), Quai Tháo Rời (Strap Module), Custom Độc Bản.
-- **Liên kết nhanh:** Tra cứu đơn hàng, Cẩm nang phối đồ (Styling Guide), Trạm trải nghiệm (Pop-up Store), Workshop DIY.
+- **Liên kết nhanh:** Tra cứu đơn hàng, Cẩm nang phối đồ (Styling Guide), Trạm trải nghiệm & Workshop DIY.
 
 #### Collection (3 Lookbook)
 
@@ -106,7 +106,7 @@ Guốc gỗ, nhưng không như bạn nghĩ — Gỡ bỏ mác "di sản đóng 
 
 - **Mộc Re:Play (Limited Edition):** Đế xuồng 6–7cm vẽ họa tiết Gothic kết hợp quai dây nịt đa tầng viền lông xù, đinh tán và khoen kim loại đậm chất Y2K Maximalism.
 - **Wabi (Dáng hình của Sự Tĩnh Tại):** Đế gỗ tự nhiên giữ nguyên vân bất đối xứng, quai da lộn thô mộc cắt rỗng (cut-out) laser họa tiết hoa sen tối giản.
-- **Sabi (Dấu ấn của Thời Gian):** Đế gỗ sáng bề mặt mờ, quai denim phai màu chắp vá viền tưa theo nghệ thuật dát vàng Kintsugi cùng đinh tán đồng patina.
+- **Sabi (Dấu ấn của Thời Gian):** Đế gỗ sáng bề mặt mờ, quai denim phai màu chắp vá viền tưa với đường ghép lấy cảm hứng từ Kintsugi cùng đinh tán đồng patina.
 - **Uy Linh Mộc (Khí chất "Uy"):** Lấy cảm hứng từ Nam Phương Hoàng Hậu; đế gỗ tự nhiên khắc laser họa tiết Tứ Linh (Long – Lân – Quy – Phụng) phối quai vải gấm kem sang trọng.
 - **Uyển Mộc (Khí chất "Uyển"):** Đế gỗ sáng mịn khảm xà cừ họa tiết Tứ Quý (Mai – Lan – Cúc – Trúc) kết hợp quai gấm đính kim sa thanh nhã.
 
@@ -115,8 +115,7 @@ Guốc gỗ, nhưng không như bạn nghĩ — Gỡ bỏ mác "di sản đóng 
 Trình mô phỏng trực quan cho phép người dùng tự chọn:
 
 - **Tông & Dáng đế gỗ:** Gỗ sáng bề mặt mờ, Gỗ nâu tự nhiên giữ vân, hoặc Đế xuồng 6–7cm.
-- **Chất liệu quai tháo rời (thay trong 30s):** Quai gấm hoàng gia, Denim tái chế viền tưa, Da lộn cut-out, Dây nịt Y2K.
-- **Dấu ấn cá nhân hóa:** Khắc laser họa tiết/tên riêng lên thân gỗ hoặc chọn chi tiết dát vàng/khảm xà cừ.
+- **Quai tháo rời (thay trong 30s):** Gấm hoàng gia, denim tái chế viền tưa, da lộn cut-out, dây nịt Y2K, vải lanh, canvas cotton, da trơn và vải thổ cẩm.
 
 #### Hỏi nhanh, đáp gọn (Mini FAQ)
 

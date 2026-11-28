@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { CLOG_MODELS, ClogStage3D, wrapClog } from "./components/ClogStage3D";
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const openedAsFile = window.location.protocol === "file:";
 
 function readProduct(slug: string) {
   const page = document.querySelector<HTMLElement>(`[data-product][data-page="${slug}"]`)!;
@@ -12,6 +11,7 @@ function readProduct(slug: string) {
     name: page.querySelector("h1")!.textContent!,
     description: page.querySelector(".product-summary")!.textContent!,
     href: "#/" + slug,
+    orderHref: "#/dat-thu/" + slug,
     photo: photo.getAttribute("src")!,
     alt: photo.alt
   };
@@ -26,7 +26,7 @@ function Showcase({ container }: { container: HTMLElement }) {
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
-  const [unavailable, setUnavailable] = useState(openedAsFile);
+  const [unavailable, setUnavailable] = useState(false);
   const active = wrapClog(step);
   const product = products[active];
 
@@ -55,6 +55,7 @@ function Showcase({ container }: { container: HTMLElement }) {
 
   const onReady = useCallback(() => setReady(true), []);
   const onUnavailable = useCallback(() => setUnavailable(true), []);
+  const onResetFocus = useCallback(() => setFocusRequest(0), []);
   const pick = useCallback((index: number) => {
     setFocusRequest(request => request + 1);
     const half = Math.floor(products.length / 2);
@@ -82,6 +83,7 @@ function Showcase({ container }: { container: HTMLElement }) {
             visible={visible}
             reducedMotion={reducedMotion}
             onPick={pick}
+            onResetFocus={onResetFocus}
             onReady={onReady}
             onUnavailable={onUnavailable}
           />
@@ -89,9 +91,7 @@ function Showcase({ container }: { container: HTMLElement }) {
         {unavailable ? (
           <div className="spin-fallback">
             <img src={product.photo} alt={product.alt} />
-            <p role="status">{openedAsFile
-              ? "Mở website qua máy chủ HTTP cục bộ để xem mô hình 3D."
-              : "Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu."}</p>
+            <p role="status">Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu.</p>
           </div>
         ) : !ready && <p className="spin-loading" role="status">Đang tải sân khấu 3D…</p>}
       </div>
@@ -105,16 +105,21 @@ function Showcase({ container }: { container: HTMLElement }) {
           <span key={name} className={index === active ? "is-active" : undefined}>{description}</span>
         ))}
       </p>
-      <button
-        type="button"
-        id="spin-auto"
-        className="spin-auto"
-        hidden={unavailable}
-        disabled={!ready}
-        onClick={() => setAuto(value => !value)}
-      >
-        {auto ? "Dừng tự xoay" : "Tự động xoay"}
-      </button>
+      <div className="actions spin-actions">
+        <a className="button" href={product.orderHref} aria-label={`Chọn size & đặt hàng ${product.name}`}>
+          Chọn size &amp; đặt hàng
+        </a>
+        <button
+          type="button"
+          id="spin-auto"
+          className="spin-auto"
+          hidden={unavailable}
+          disabled={!ready}
+          onClick={() => setAuto(value => !value)}
+        >
+          {auto ? "Dừng tự xoay" : "Tự động xoay"}
+        </button>
+      </div>
       <p id="spin-status" className="visually-hidden" aria-live="polite">Đang chọn {product.name}</p>
     </>
   );

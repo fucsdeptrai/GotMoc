@@ -2,6 +2,8 @@
 
 blender -b input.blend -t 4 -P scripts/bake-showcase.py -- output.glb [preview-dir]
 """
+from bisect import bisect_right
+from itertools import accumulate
 import math
 from pathlib import Path
 from random import Random
@@ -9,6 +11,8 @@ import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
 
 
 BAKE_UV = "Showcase bake"
@@ -205,6 +209,21 @@ def finish_surface(material):
         return
 
     tree = material.node_tree
+    if name.startswith("Gấm trắng · hoa chìm"):
+        # The top of the scanned fabric contains stretched pixels. Use the
+        # intact part of the scan for both color and relief before baking.
+        scans = [node for node in tree.nodes if node.type == "TEX_IMAGE" and node.image
+                 and node.image.name in {"uy-linh-moc-band", "uy-linh-moc-band-relief"}]
+        if scans:
+            uv = scans[0].inputs["Vector"].links[0].from_socket
+            crop = tree.nodes.new("ShaderNodeVectorMath")
+            crop.operation = "MULTIPLY_ADD"
+            crop.inputs[1].default_value = (1, .72, 1)
+            crop.inputs[2].default_value = (0, .045, 0)
+            tree.links.new(uv, crop.inputs[0])
+            for scan in scans:
+                tree.links.new(crop.outputs[0], scan.inputs["Vector"])
+
     # Apply to the wood layer only on the Uyển Mộc sole, preserving its inlay.
     shader = shader_layers(surface_for(material))[0]
     coords = tree.nodes.new("ShaderNodeTexCoord").outputs["Object"]
@@ -277,7 +296,32 @@ def finish_sabi_denim(band, fringe):
     weave.inputs["Distortion"].default_value = 1.6
     tree.links.new(uv.outputs[0], weave.inputs["Vector"])
 
-    # The existing color map carries the patchwork, seam and stitch colors.
+    # Recolor the warm stripe in the scan to a subdued blue-gray seam.
+    scan = shader.inputs["Base Color"].links[0].from_socket
+    channels = tree.nodes.new("ShaderNodeSeparateColor")
+    tree.links.new(scan, channels.inputs[0])
+    warmth = tree.nodes.new("ShaderNodeMath")
+    warmth.operation = "SUBTRACT"
+    tree.links.new(channels.outputs["Red"], warmth.inputs[0])
+    tree.links.new(channels.outputs["Blue"], warmth.inputs[1])
+    stripe = tree.nodes.new("ShaderNodeMapRange")
+    stripe.interpolation_type = "SMOOTHSTEP"
+    stripe.inputs["From Min"].default_value = .006
+    stripe.inputs["From Max"].default_value = .045
+    tree.links.new(warmth.outputs[0], stripe.inputs["Value"])
+
+    luminance = tree.nodes.new("ShaderNodeRGBToBW")
+    tree.links.new(scan, luminance.inputs[0])
+    tint = tree.nodes.new("ShaderNodeMixRGB")
+    tint.blend_type = "MULTIPLY"
+    tint.inputs[0].default_value = 1
+    tint.inputs[2].default_value = (.33, .42, .51, 1)
+    tree.links.new(luminance.outputs[0], tint.inputs[1])
+    denim_color = tree.nodes.new("ShaderNodeMixRGB")
+    tree.links.new(stripe.outputs["Result"], denim_color.inputs[0])
+    tree.links.new(scan, denim_color.inputs[1])
+    tree.links.new(tint.outputs[0], denim_color.inputs[2])
+
     thread_value = tree.nodes.new("ShaderNodeMath")
     thread_value.operation = "MULTIPLY_ADD"
     thread_value.inputs[1].default_value = .29
@@ -286,7 +330,7 @@ def finish_sabi_denim(band, fringe):
     cloth = tree.nodes.new("ShaderNodeMixRGB")
     cloth.blend_type = "MULTIPLY"
     cloth.inputs[0].default_value = 1
-    copy_input(tree, shader.inputs["Base Color"], cloth.inputs[1])
+    tree.links.new(denim_color.outputs[0], cloth.inputs[1])
     tree.links.new(thread_value.outputs[0], cloth.inputs[2])
     tree.links.new(cloth.outputs[0], shader.inputs["Base Color"])
 
@@ -297,11 +341,9 @@ def finish_sabi_denim(band, fringe):
     tree.links.new(weave.outputs["Fac"], fibers.inputs["Height"])
     tree.links.new(fibers.outputs[0], shader.inputs["Normal"])
 
-    metallic = tree.nodes.new("ShaderNodeMath")
-    metallic.operation = "MULTIPLY"
-    metallic.inputs[1].default_value = .3
-    copy_input(tree, shader.inputs["Metallic"], metallic.inputs[0])
-    tree.links.new(metallic.outputs[0], shader.inputs["Metallic"])
+    for link in list(shader.inputs["Metallic"].links):
+        tree.links.remove(link)
+    shader.inputs["Metallic"].default_value = 0
     shader.inputs["Roughness"].default_value = .88
     shader.inputs["Specular IOR Level"].default_value = .18
     shader.inputs["Sheen Tint"].default_value = (.22, .30, .4, 1)
@@ -322,6 +364,74 @@ def finish_sabi_denim(band, fringe):
             location += Vector((0, sideways * t, lift * t * t))
             point.co = (*location, 1)
             point.radius = (1 - .83 * t) * random.uniform(.8, 1.2)
+
+
+def make_sabi_patch_stitches(band, edge_material):
+    # Follow the denim side of each join in the 690 × 940 source scan.
+    paths = [
+        [(188, 12), (217, 94), (239, 177), (259, 253), (285, 314), (321, 346),
+         (372, 355), (430, 359), (490, 360), (535, 367)],
+        [(548, 12), (525, 65), (517, 115), (519, 166), (506, 210), (507, 225),
+         (532, 245), (558, 270), (565, 304), (565, 342), (580, 380)],
+        [(8, 429), (60, 432), (119, 431), (185, 440), (246, 450), (312, 457),
+         (370, 461), (417, 445), (461, 425), (517, 407)],
+        [(17, 604), (63, 615), (112, 631), (162, 649), (199, 669), (215, 697),
+         (221, 732), (220, 770), (228, 811), (246, 863), (267, 919)],
+        [(477, 448), (484, 482), (497, 517), (501, 550), (502, 580), (516, 613),
+         (538, 641), (573, 667), (609, 685), (652, 713), (682, 727)],
+        [(245, 751), (274, 747), (308, 747), (334, 737), (350, 705), (360, 671),
+         (380, 638), (411, 621), (440, 599), (460, 577)],
+    ]
+    mesh = band.data
+    mesh.calc_loop_triangles()
+    uv = mesh.uv_layers.active.uv
+    triangles = [triangle for triangle in mesh.loop_triangles if triangle.material_index == 0]
+    points = [Vector((*uv[index].vector, 0)) for triangle in triangles for index in triangle.loops]
+    faces = [(index, index + 1, index + 2) for index in range(0, len(points), 3)]
+    lookup = BVHTree.FromPolygons(points, faces, all_triangles=True)
+
+    def on_denim(pixel, lift):
+        x, y = pixel
+        hit, _, index, _ = lookup.ray_cast(Vector((x / 689, 1 - y / 939, 1)), Vector((0, 0, -1)))
+        if index is None:
+            return None
+        triangle = triangles[index]
+        vertices = [mesh.vertices[vertex].co for vertex in triangle.vertices]
+        return barycentric_transform(hit, *points[index * 3:index * 3 + 3], *vertices) + triangle.normal * lift
+
+    thread = edge_material.copy()
+    thread.name = "Chỉ xanh xám ghép denim"
+    shader = shader_layers(surface_for(thread))[0]
+    shader.inputs["Base Color"].default_value = (.27, .34, .41, 1)
+    shader.inputs["Roughness"].default_value = .92
+    curve = bpy.data.curves.new(thread.name, "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = .023
+    curve.bevel_resolution = 2
+    curve.materials.append(thread)
+
+    for path in paths:
+        pixels = [Vector(pixel) for pixel in path]
+        lengths = list(accumulate(((b - a).length for a, b in zip(pixels, pixels[1:])), initial=0))
+        for distance in range(5, int(lengths[-1]) - 8, 14):
+            samples = []
+            for offset, lift in ((0, .005), (4, .024), (8, .005)):
+                position = distance + offset
+                segment = bisect_right(lengths, position) - 1
+                fraction = (position - lengths[segment]) / (lengths[segment + 1] - lengths[segment])
+                samples.append(on_denim(pixels[segment].lerp(pixels[segment + 1], fraction), lift))
+            if any(sample is None for sample in samples):
+                continue
+            stitch = curve.splines.new("POLY")
+            stitch.points.add(2)
+            for point, sample, radius in zip(stitch.points, samples, (.55, 1, .55)):
+                point.co = (*sample, 1)
+                point.radius = radius
+
+    stitches = bpy.data.objects.new("Đường chỉ ghép mảng denim", curve)
+    band.users_collection[0].objects.link(stitches)
+    stitches.matrix_world = band.matrix_world
+    return stitches
 
 
 def preview(objects, path):
@@ -369,6 +479,13 @@ def main():
     fringe = scene.objects.get("06 · Sợi tưa mép denim")
     if band and fringe:
         finish_sabi_denim(band, fringe)
+    edge_stitches = scene.objects.get("03 · Đường may mép quai")
+    if band and edge_stitches:
+        edge_stitches.data.bevel_depth = .019
+        edge_material = edge_stitches.data.materials[0]
+        edge_shader = shader_layers(surface_for(edge_material))[0]
+        edge_shader.inputs["Base Color"].default_value = (.68, .60, .46, 1)
+        objects.append(make_sabi_patch_stitches(band, edge_material))
 
     surface_materials = {material for obj in objects if obj.type == "MESH"
                          for material in obj.data.materials if material}

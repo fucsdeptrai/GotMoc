@@ -2,20 +2,25 @@ import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type 
 import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
-  Box3, CatmullRomCurve3, Group, LatheGeometry, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, Vector2, Vector3,
+  Box3, CatmullRomCurve3, Group, LatheGeometry, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, ShaderChunk, Spherical, Vector2, Vector3,
   type Material, type Object3D
 } from "three";
 
-const ASSET_DIRECTORY = "assets/showcase/";
-const STUDIO_ENVIRONMENT_PATH = ASSET_DIRECTORY + "studio_small_03_1k.hdr";
+const localAssets = (window as Window & { gotMocShowcaseAssets?: Record<string, string> }).gotMocShowcaseAssets;
+
+function showcaseAsset(name: string) {
+  return localAssets?.[name] ?? "assets/showcase/" + name;
+}
+
+const STUDIO_ENVIRONMENT_PATH = showcaseAsset("studio_small_03_1k.hdr");
 export const CLOG_MODELS = [
-  { slug: "wabi", path: ASSET_DIRECTORY + "wabi.glb" },
-  { slug: "re-play", path: ASSET_DIRECTORY + "re-play.glb", excludeNode: "Chiếc trái · trục di chuyển" },
-  { slug: "sabi", path: ASSET_DIRECTORY + "sabi.glb" },
-  { slug: "uy-linh-moc", path: ASSET_DIRECTORY + "uy-linh-moc.glb" },
-  { slug: "uyen-moc", path: ASSET_DIRECTORY + "uyen-moc.glb" }
+  { slug: "wabi" },
+  { slug: "re-play", excludeNode: "Chiếc trái · trục di chuyển" },
+  { slug: "sabi" },
+  { slug: "uy-linh-moc" },
+  { slug: "uyen-moc" }
 ];
-const MODEL_PATHS = CLOG_MODELS.map(({ path }) => path);
+const MODEL_PATHS = CLOG_MODELS.map(({ slug }) => showcaseAsset(slug + ".glb"));
 const FLOOR_Y = -.06;
 const PLINTHS = [
   { x: 0, z: 0, top: .32, radius: .75, color: "#d3c4ab" },
@@ -31,8 +36,10 @@ const HERO_LENGTH = 1.19;
 const HERO_ROTATION: [number, number, number] = [0, -Math.PI / 6, 0];
 const HERO_ANGLE = HERO_ROTATION[1];
 const VIEW_TARGET = new Vector3(0, .54, 0);
-const OVERVIEW_POSITION: [number, number, number] = [0, .9, 3.05];
-const OVERVIEW_DISTANCE = new Vector3(...OVERVIEW_POSITION).distanceTo(VIEW_TARGET);
+const OVERVIEW_POSITION = new Vector3(0, .9, 3.05);
+const OVERVIEW_ORBIT = new Spherical().setFromVector3(OVERVIEW_POSITION.clone().sub(VIEW_TARGET));
+const OVERVIEW_DISTANCE = OVERVIEW_ORBIT.radius;
+const OVERVIEW_THRESHOLD = OVERVIEW_DISTANCE - .025;
 const FOCUS_DISTANCE = 1.95;
 
 export function wrapClog(index: number) {
@@ -129,6 +136,7 @@ function centerClog(source: Object3D, config: typeof CLOG_MODELS[number], anisot
         if (!finish.roughnessMap) finish.roughness = Math.max(finish.roughness, .68);
       }
       const ivoryBrocade = material.name.startsWith("Gấm trắng");
+      const sharpenBrocade = slug === "uy-linh-moc" && ivoryBrocade;
       if (ivoryBrocade || material.name.startsWith("Uyển Mộc · gấm")) {
         for (const texture of [finish.map, finish.normalMap, finish.roughnessMap]) {
           if (texture && texture.anisotropy !== anisotropy) {
@@ -141,11 +149,15 @@ function centerClog(source: Object3D, config: typeof CLOG_MODELS[number], anisot
       if (finish.map) {
         // Adjust the baked base color before lighting, leaving normal and roughness maps intact.
         const pivot = isUyenMoc || ivoryBrocade ? ".76" : ".48";
-        const gamma = isUyenMoc ? "1.6" : ivoryBrocade ? "1.43" : "1.22";
-        finish.customProgramCacheKey = () => `clog-contrast-${pivot}-${gamma}`;
+        const gamma = isUyenMoc || sharpenBrocade ? "1.6" : ivoryBrocade ? "1.43" : "1.22";
+        // Sample a slightly finer mip level to retain the woven motif at an angle.
+        const colorMap = sharpenBrocade
+          ? ShaderChunk.map_fragment.replace("texture2D( map, vMapUv )", "texture2D( map, vMapUv, -0.45 )")
+          : "#include <map_fragment>";
+        finish.customProgramCacheKey = () => `clog-contrast-${pivot}-${gamma}-${sharpenBrocade}`;
         finish.onBeforeCompile = shader => {
           shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
-            #include <map_fragment>
+            ${colorMap}
             float luma = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
             float value = sqrt(clamp(luma, 0., 1.));
             float adjusted = value < ${pivot}
@@ -179,10 +191,11 @@ type SceneProps = {
   visible: boolean;
   reducedMotion: boolean;
   onPick: (index: number) => void;
+  onResetFocus: () => void;
   onReady: () => void;
 };
 
-function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onReady }: SceneProps) {
+function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onResetFocus, onReady }: SceneProps) {
   const models = useGLTF(MODEL_PATHS, false, true);
   const plinths = useMemo(createPlinths, []);
   const { camera, gl, size, invalidate } = useThree();
@@ -190,9 +203,10 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
   const clogs = useMemo(() => models.map((model, index) =>
     centerClog(model.scene, CLOG_MODELS[index], anisotropy)), [models, anisotropy]);
   const groups = useRef<(Group | null)[]>([]);
-  const dragging = useRef(false);
+  const gestureStartDistance = useRef<number | null>(null);
   const zoomTarget = useRef<number | null>(null);
   const cameraOffset = useMemo(() => new Vector3(), []);
+  const cameraOrbit = useMemo(() => new Spherical(), []);
   const phase = useRef(step);
 
   useEffect(() => {
@@ -210,8 +224,7 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
   }, [camera]);
 
   useEffect(() => {
-    if (!focusRequest) return;
-    zoomTarget.current = Math.min(camera.position.distanceTo(VIEW_TARGET), FOCUS_DISTANCE);
+    if (focusRequest) zoomTarget.current = Math.min(camera.position.distanceTo(VIEW_TARGET), FOCUS_DISTANCE);
     invalidate();
   }, [camera, focusRequest, invalidate]);
 
@@ -226,7 +239,21 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
   useFrame((_, elapsed) => {
     const delta = Math.min(elapsed, .05);
     const target = zoomTarget.current;
-    if (target !== null) {
+    const returning = !focusRequest && !camera.position.equals(OVERVIEW_POSITION);
+    if (returning) {
+      cameraOrbit.setFromVector3(cameraOffset.copy(camera.position).sub(VIEW_TARGET));
+      const turn = cameraOrbit.theta - OVERVIEW_ORBIT.theta;
+      const remainingTurn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      if (reducedMotion || (Math.abs(remainingTurn) < .005 && Math.abs(cameraOrbit.phi - OVERVIEW_ORBIT.phi) < .005)) {
+        camera.position.copy(OVERVIEW_POSITION);
+      } else {
+        cameraOrbit.theta = OVERVIEW_ORBIT.theta + MathUtils.damp(remainingTurn, 0, 9, delta);
+        cameraOrbit.phi = MathUtils.damp(cameraOrbit.phi, OVERVIEW_ORBIT.phi, 9, delta);
+        cameraOrbit.radius = MathUtils.damp(cameraOrbit.radius, OVERVIEW_DISTANCE, 9, delta);
+        camera.position.copy(cameraOffset.setFromSpherical(cameraOrbit).add(VIEW_TARGET));
+      }
+      camera.lookAt(VIEW_TARGET);
+    } else if (target !== null) {
       const distance = cameraOffset.copy(camera.position).sub(VIEW_TARGET).length();
       const done = reducedMotion || Math.abs(distance - target) < .005;
       const next = done ? target : MathUtils.damp(distance, target, 9, delta);
@@ -235,7 +262,8 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
     }
     const active = wrapClog(step);
     const closeUp = focusRequest > 0 && (zoomTarget.current !== null ||
-      camera.position.distanceTo(VIEW_TARGET) < OVERVIEW_DISTANCE - .025);
+      camera.position.distanceTo(VIEW_TARGET) < OVERVIEW_THRESHOLD);
+    const spinning = auto && gestureStartDistance.current === null;
     plinths.forEach((plinth, index) => { plinth.visible = index === 0 || !closeUp; });
 
     const moving = !reducedMotion && Math.abs(step - phase.current) > .002;
@@ -257,14 +285,14 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
       group.scale.setScalar(.7 + .3 * heroWeight);
 
       if (!moving && index === active) {
-        if (visible && auto && !dragging.current) group.rotation.y = (group.rotation.y + delta * .38) % (Math.PI * 2);
+        if (visible && spinning) group.rotation.y = (group.rotation.y + delta * .38) % (Math.PI * 2);
       } else {
         const angle = Math.atan2(Math.sin(HERO_ANGLE - group.rotation.y), Math.cos(HERO_ANGLE - group.rotation.y));
         group.rotation.y += angle * (reducedMotion ? 1 : 1 - Math.exp(-9 * delta));
       }
     });
 
-    if (visible && (zoomTarget.current !== null || moving || (auto && !dragging.current) || groups.current.some((group, index) =>
+    if (visible && (returning || zoomTarget.current !== null || moving || spinning || groups.current.some((group, index) =>
       group && index !== active &&
       Math.abs(Math.sin((HERO_ANGLE - group.rotation.y) / 2)) > .002))) invalidate();
   });
@@ -273,6 +301,19 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
     if (!groups.current[index]?.visible || event.delta > 5 || event.nativeEvent.detail > 1) return;
     event.stopPropagation();
     onPick(index);
+  }
+
+  function startOrbit() {
+    gestureStartDistance.current = camera.position.distanceTo(VIEW_TARGET);
+    zoomTarget.current = null;
+  }
+
+  function endOrbit() {
+    const start = gestureStartDistance.current;
+    const distance = camera.position.distanceTo(VIEW_TARGET);
+    gestureStartDistance.current = null;
+    if (start !== null && distance >= OVERVIEW_THRESHOLD && distance - start > .001) onResetFocus();
+    invalidate();
   }
 
   return (
@@ -303,8 +344,8 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRea
         <OrbitControls
           enablePan={false} enableDamping={!reducedMotion} target={VIEW_TARGET}
           minPolarAngle={.24} maxPolarAngle={1.49} minDistance={1.3} maxDistance={OVERVIEW_DISTANCE}
-          onStart={() => { dragging.current = true; zoomTarget.current = null; }}
-          onEnd={() => { dragging.current = false; invalidate(); }}
+          onStart={startOrbit}
+          onEnd={endOrbit}
         />
       )}
     </>

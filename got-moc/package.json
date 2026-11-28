@@ -4,7 +4,8 @@
   "scripts": {
     "build:dock": "esbuild src/dock.tsx --bundle --minify --jsx=automatic --format=iife --legal-comments=eof --outfile=dist/dock.js",
     "check:dock": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler --jsx react-jsx src/dock.tsx",
-    "build:showcase": "esbuild src/showcase.tsx --bundle --minify --supported:template-literal=false --jsx=automatic --format=iife --legal-comments=eof --outfile=dist/vong-xoay.js",
+    "build:atelier": "esbuild src/atelier.js --bundle --minify --supported:template-literal=false --format=iife --legal-comments=eof --outfile=dist/atelier.js",
+    "build:showcase": "esbuild src/showcase.tsx --bundle --minify --supported:template-literal=false --jsx=automatic --format=iife --legal-comments=eof --outfile=dist/vong-xoay.js && node scripts/pack-showcase-local.mjs",
     "check:showcase": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler --jsx react-jsx src/showcase.tsx"
   },
   "dependencies": {

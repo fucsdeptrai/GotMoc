@@ -4,18 +4,22 @@
   const showcase = document.getElementById("spin-showcase");
   if (!showcase) return;
 
+  function showLoadError() {
+    const status = showcase.querySelector(".spin-loading");
+    status.textContent = "Không thể tải sân khấu 3D.";
+    const link = document.createElement("a");
+    link.href = "#/bo-suu-tap";
+    link.textContent = "Xem các mẫu guốc";
+    status.append(link);
+  }
+
   function loadShowcase() {
-    const script = document.createElement("script");
-    script.src = "vong-xoay.js";
-    script.addEventListener("error", () => {
-      const status = showcase.querySelector(".spin-loading");
-      status.textContent = "Không thể tải sân khấu 3D.";
-      const link = document.createElement("a");
-      link.href = "#/bo-suu-tap";
-      link.textContent = "Xem các mẫu guốc";
-      status.append(link);
-    }, { once: true });
-    document.head.append(script);
+    loadLocalShowcaseAssets().then(() => {
+      const script = document.createElement("script");
+      script.src = "vong-xoay.js";
+      script.addEventListener("error", showLoadError, { once: true });
+      document.head.append(script);
+    }, showLoadError);
   }
 
   if (!("IntersectionObserver" in window)) {
