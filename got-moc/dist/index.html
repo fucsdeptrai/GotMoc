@@ -31,24 +31,14 @@
           <summary>Cửa hàng</summary>
           <div class="nav-panel nav-panel-wide">
             <div><p>Mua hàng</p>
-              <a href="#/daily">Dòng Ứng Dụng</a>
               <a href="#/bo-suu-tap">Bộ sưu tập</a>
               <a href="#/quai-module">Quai tháo rời</a>
-              <a href="#/thiet-ke">Custom Độc Bản</a>
             </div>
             <div><p>Liên kết nhanh</p>
               <a href="#/lien-he/tra-cuu">Tra cứu đơn hàng</a>
               <a href="#/phoi-do">Cẩm nang phối đồ</a>
               <a href="#/tram-trai-nghiem">Trạm trải nghiệm &amp; Workshop DIY</a>
             </div>
-          </div>
-        </details>
-        <details class="nav-menu">
-          <summary>Collection</summary>
-          <div class="nav-panel">
-            <a href="#/bo-suu-tap/moc-re-play">Mộc Re:Play <span class="nav-subtitle">Y2K &amp; Cyber-Goth · Bản giới hạn</span></a>
-            <a href="#/bo-suu-tap/wabi-sabi">Wabi-Sabi <span class="nav-subtitle">Hoa sen cut-out · Denim tưa và nghệ thuật Kintsugi</span></a>
-            <a href="#/bo-suu-tap/nam-phuong">Dấu Ấn Nam Phương <span class="nav-subtitle">Uy Linh Mộc khắc Tứ Linh · Uyển Mộc khảm Tứ Quý</span></a>
           </div>
         </details>
         <details class="nav-menu">
@@ -129,26 +119,28 @@
               </div>
               <span>Re:Play</span>
             </a>
-            <a class="hero-print hero-print-light" href="#/wabi" data-depth="51">
+            <a class="hero-print hero-print-light" href="#/bo-suu-tap/wabi-sabi" data-depth="51">
               <div class="hero-print-photo">
                 <img src="assets/lookbook/wabi-sabi/37.webp" width="640" height="905" alt="">
               </div>
-              <span>Wabi</span>
+              <span>Wabi-Sabi</span>
             </a>
-            <a class="hero-print hero-print-denim" href="#/sabi" data-depth="42">
+            <a class="hero-print hero-print-nam-phuong" href="#/bo-suu-tap/nam-phuong" data-depth="42">
               <div class="hero-print-photo">
-                <img src="assets/lookbook/wabi-sabi/27.webp" width="640" height="905" alt="">
+                <img src="assets/lookbook/nam-phuong/4.webp" width="640" height="906" alt="">
               </div>
-              <span>Sabi</span>
+              <span>Dấu Ấn Nam Phương</span>
             </a>
           </div>
         </div>
       </div>
 
       <div class="home-tape" aria-hidden="true">
-        <div class="home-tape-track">
-          <span>Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b> Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b></span>
-          <span>Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b> Mộc Re:Play <b>✦</b> Wabi-Sabi <b>✦</b> Dấu Ấn Nam Phương <b>✦</b></span>
+        <div class="home-tape-window">
+          <div class="home-tape-track">
+            <div class="home-tape-group"><span>Mộc Re:Play</span><span>Wabi-Sabi</span><span>Dấu Ấn Nam Phương</span></div>
+            <div class="home-tape-group"><span>Mộc Re:Play</span><span>Wabi-Sabi</span><span>Dấu Ấn Nam Phương</span></div>
+          </div>
         </div>
       </div>
 
@@ -188,6 +180,7 @@
 
       <section class="wrap feature" aria-labelledby="feature-title">
         <div class="feature-copy">
+          <div id="gm-feature-silk" class="silk-accent" aria-hidden="true"></div>
           <p class="eyebrow">Mộc Re:Play</p>
           <h2 id="feature-title">Re:Play</h2>
           <p class="lead">Chạm chất mộc xưa. Bật gu chẳng trừa.</p>
@@ -252,6 +245,11 @@
     <section class="wrap page subpage" data-page="bo-suu-tap" hidden aria-labelledby="catalog-title">
       <p class="eyebrow">Gót Mộc</p>
       <h1 id="catalog-title">Bộ sưu tập</h1>
+      <nav class="catalog-nav" aria-label="Chuyển nhanh giữa các bộ sưu tập">
+        <a href="#/bo-suu-tap/nam-phuong">Dấu Ấn Nam Phương</a>
+        <a href="#/bo-suu-tap/wabi-sabi">Wabi-Sabi</a>
+        <a href="#/bo-suu-tap/moc-re-play">Mộc Re:Play</a>
+      </nav>
       <section class="catalog-group" aria-labelledby="nam-phuong-title" data-section-route="bo-suu-tap/nam-phuong" tabindex="-1">
         <h2 id="nam-phuong-title">Dấu Ấn Nam Phương</h2>
         <p class="page-intro">Lấy cảm hứng từ Hoàng hậu Nam Phương, Uy và Uyển kết hợp tư duy hiện đại và cốt cách Á Đông. Hình ảnh hướng đến là người phụ nữ Gen Z vừa tự chủ, bản lĩnh, vừa thanh tao và tĩnh tại.</p>
@@ -261,6 +259,7 @@
               <img src="assets/san-pham/uy-linh-moc.webp" width="1050" height="742" alt="Guốc Uy Linh Mộc có đế gỗ khắc họa tiết và quai sáng màu" loading="lazy">
               <h3>Uy Linh Mộc</h3>
             </a>
+            <p class="catalog-price" data-catalog-price="uy-linh-moc"></p>
             <a class="outline" href="#/dat-thu/uy-linh-moc" aria-label="Chọn size Uy Linh Mộc">Chọn size</a>
           </div>
           <div class="catalog-card">
@@ -268,19 +267,47 @@
               <img src="assets/san-pham/uyen-moc.webp" width="744" height="1050" alt="Guốc Uyển Mộc với đế sáng và quai gấm đính họa tiết" loading="lazy">
               <h3>Uyển Mộc</h3>
             </a>
+            <p class="catalog-price" data-catalog-price="uyen-moc"></p>
             <a class="outline" href="#/dat-thu/uyen-moc" aria-label="Chọn size Uyển Mộc">Chọn size</a>
           </div>
+        </div>
+        <div class="lookbook">
+          <h3>Lookbook</h3>
+          <ul class="lookbook-grid">
+            <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/51.webp" width="640" height="906" alt="Mẫu Uy Linh Mộc phối cùng váy trắng xếp tầng" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="right"><img src="assets/lookbook/nam-phuong/58.webp" width="640" height="906" alt="Đôi Uy Linh Mộc với họa tiết khắc trên đế gỗ nâu" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/3.webp" width="640" height="906" alt="Mẫu Uyển Mộc phối cùng váy hồng và áo màu kem" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="right"><img src="assets/lookbook/nam-phuong/8.webp" width="640" height="906" alt="Cận đôi Uyển Mộc với đế gỗ sáng và quai hoa văn" loading="lazy" decoding="async"></li>
+          </ul>
+          <details class="lookbook-more">
+            <summary>Xem thêm 12 ảnh</summary>
+            <ul class="lookbook-grid">
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/52.webp" width="640" height="906" alt="Mẫu Uy Linh Mộc nhìn nghiêng cùng váy trắng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/53.webp" width="640" height="906" alt="Người mẫu nhấc chân để lộ dáng đế Uy Linh Mộc" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/54.webp" width="640" height="906" alt="Người mẫu ngồi thấp khi mang đôi Uy Linh Mộc" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="right"><img src="assets/lookbook/nam-phuong/55.webp" width="640" height="906" alt="Cận đế gỗ nâu và quai trắng của đôi Uy Linh Mộc" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/56.webp" width="640" height="906" alt="Đôi Uy Linh Mộc dưới gấu váy trắng khi bước đi" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/57.webp" width="640" height="906" alt="Mẫu Uy Linh Mộc phối váy trắng khi đứng tựa tường" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/1.webp" width="640" height="906" alt="Người mẫu mang Uyển Mộc ngồi cạnh bình hoa hồng phấn" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/2.webp" width="640" height="906" alt="Mẫu Uyển Mộc nhìn nghiêng khi người mẫu nhấc chân" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="right"><img src="assets/lookbook/nam-phuong/4.webp" width="640" height="906" alt="Cận đôi Uyển Mộc khi mang với váy hồng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/5.webp" width="640" height="906" alt="Mẫu Uyển Mộc khi người mẫu ngồi cạnh bục hồng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/6.webp" width="640" height="906" alt="Người mẫu mang Uyển Mộc ngồi trên bục sáng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/nam-phuong/7.webp" width="640" height="906" alt="Mẫu Uyển Mộc với váy hồng xếp tầng khi đứng" loading="lazy" decoding="async"></li>
+            </ul>
+          </details>
         </div>
       </section>
       <section class="catalog-group" aria-labelledby="wabi-sabi-title" data-section-route="bo-suu-tap/wabi-sabi" tabindex="-1">
         <h2 id="wabi-sabi-title">Wabi-Sabi</h2>
-        <p class="page-intro">Thay cho áp lực hoàn hảo trên mạng xã hội, Wabi-Sabi tôn vinh vân gỗ mộc, nét bất đối xứng và dấu vết thời gian. Hai mẫu khai thác quai hoa sen cut-out và denim theo tinh thần Kintsugi.</p>
+        <p class="page-intro">Thay cho áp lực hoàn hảo trên mạng xã hội, Wabi-Sabi tôn vinh vân gỗ mộc, nét bất đối xứng và dấu vết thời gian. Hai mẫu khai thác quai hoa sen cut-out và denim theo tinh thần Kintsugi. Wabi tối giản và Sabi denim đều dễ phối để đi học, đi làm hoặc dạo phố.</p>
         <div class="catalog-grid">
           <div class="catalog-card">
             <a class="catalog-detail" href="#/wabi">
               <img src="assets/san-pham/wabi.webp" width="1050" height="742" alt="Guốc Wabi có vân gỗ tự nhiên và quai hoa sen cắt rỗng" loading="lazy">
               <h3>Wabi</h3>
             </a>
+            <p class="catalog-price" data-catalog-price="wabi"></p>
             <a class="outline" href="#/dat-thu/wabi" aria-label="Chọn size Wabi">Chọn size</a>
           </div>
           <div class="catalog-card">
@@ -288,30 +315,31 @@
               <img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="Guốc Sabi với đế gỗ sáng và quai denim phối nhiều sắc độ" loading="lazy">
               <h3>Sabi</h3>
             </a>
+            <p class="catalog-price" data-catalog-price="sabi"></p>
             <a class="outline" href="#/dat-thu/sabi" aria-label="Chọn size Sabi">Chọn size</a>
           </div>
         </div>
         <div class="lookbook">
           <h3>Lookbook</h3>
           <ul class="lookbook-grid">
-            <li><img src="assets/lookbook/wabi-sabi/35.webp" width="640" height="905" alt="Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp" loading="lazy" decoding="async"></li>
-            <li><img src="assets/lookbook/wabi-sabi/37.webp" width="640" height="905" alt="Cận cảnh mẫu Wabi với quai hoa sen màu kem" loading="lazy" decoding="async"></li>
-            <li><img src="assets/lookbook/wabi-sabi/24.webp" width="640" height="905" alt="Phối mẫu Sabi với áo khoác denim và túi nâu" loading="lazy" decoding="async"></li>
-            <li><img src="assets/lookbook/wabi-sabi/25.webp" width="640" height="905" alt="Cận cảnh mẫu Sabi khi mang với quần short denim" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/35.webp" width="640" height="905" alt="Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="right"><img src="assets/lookbook/wabi-sabi/37.webp" width="640" height="905" alt="Cận cảnh mẫu Wabi với quai hoa sen màu kem" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/24.webp" width="640" height="905" alt="Phối mẫu Sabi với áo khoác denim và túi nâu" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/25.webp" width="640" height="905" alt="Cận cảnh mẫu Sabi khi mang với quần short denim" loading="lazy" decoding="async"></li>
           </ul>
           <details class="lookbook-more">
             <summary>Xem thêm 10 ảnh</summary>
             <ul class="lookbook-grid">
-              <li><img src="assets/lookbook/wabi-sabi/36.webp" width="640" height="905" alt="Mẫu Wabi với váy vàng nhạt, chụp ở tư thế ngồi" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/38.webp" width="640" height="905" alt="Mẫu Wabi trong bộ váy vàng nhìn chính diện" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/39.webp" width="640" height="905" alt="Cận hai chiếc guốc Wabi khi người mẫu ngồi bắt chéo chân" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/40.webp" width="640" height="905" alt="Mẫu Wabi phối váy vàng nhạt nhìn nghiêng" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/41.webp" width="640" height="905" alt="Cận dáng đế gỗ và gấu váy khi mang Wabi" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/26.webp" width="640" height="905" alt="Phối mẫu Sabi với bộ denim và túi xách nâu" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/27-b.webp" width="640" height="905" alt="Phối mẫu Sabi với kính râm và áo denim đồng bộ" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/27.webp" width="640" height="905" alt="Hai chiếc guốc Sabi nhìn từ trên khi đang mang" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/30.webp" width="640" height="905" alt="Mẫu Sabi với trang phục denim, chụp ở góc nghiêng" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/wabi-sabi/34.webp" width="640" height="905" alt="Đôi guốc Sabi với quai denim trên bục sáng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/36.webp" width="640" height="905" alt="Mẫu Wabi với váy vàng nhạt, chụp ở tư thế ngồi" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/38.webp" width="640" height="905" alt="Mẫu Wabi trong bộ váy vàng nhìn chính diện" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="right"><img src="assets/lookbook/wabi-sabi/39.webp" width="640" height="905" alt="Cận hai chiếc guốc Wabi khi người mẫu ngồi bắt chéo chân" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/40.webp" width="640" height="905" alt="Mẫu Wabi phối váy vàng nhạt nhìn nghiêng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/41.webp" width="640" height="905" alt="Cận dáng đế gỗ và gấu váy khi mang Wabi" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/26.webp" width="640" height="905" alt="Phối mẫu Sabi với bộ denim và túi xách nâu" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/27-b.webp" width="640" height="905" alt="Phối mẫu Sabi với kính râm và áo denim đồng bộ" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="right"><img src="assets/lookbook/wabi-sabi/27.webp" width="640" height="905" alt="Hai chiếc guốc Sabi nhìn từ trên khi đang mang" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/wabi-sabi/30.webp" width="640" height="905" alt="Mẫu Sabi với trang phục denim, chụp ở góc nghiêng" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="right"><img src="assets/lookbook/wabi-sabi/34.webp" width="640" height="905" alt="Đôi guốc Sabi với quai denim trên bục sáng" loading="lazy" decoding="async"></li>
             </ul>
           </details>
         </div>
@@ -319,29 +347,31 @@
       <section class="catalog-group" aria-labelledby="moc-re-play-title" data-section-route="bo-suu-tap/moc-re-play" tabindex="-1">
         <h2 id="moc-re-play-title">Mộc Re:Play</h2>
         <p class="page-intro">Dòng giới hạn đặt gỗ truyền thống cạnh Y2K, Cyber-Goth và Maximalism. Đế xuồng vẽ họa tiết và quai nhiều lớp tạo điểm nhấn cho những dịp nổi bật.</p>
-        <div class="catalog-grid">
-          <div class="catalog-card">
-            <a class="catalog-detail" href="#/re-play">
-              <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt" loading="lazy">
-              <h3>Re:Play</h3>
-            </a>
-            <a class="outline" href="#/dat-thu/re-play" aria-label="Chọn size Re:Play">Chọn size</a>
+        <div class="catalog-card catalog-card-wide">
+          <a class="catalog-detail" href="#/re-play" aria-label="Xem chi tiết Re:Play">
+            <img src="assets/san-pham/re-play.webp" width="1050" height="742" alt="Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt" loading="lazy">
+          </a>
+          <div class="catalog-card-copy">
+            <h3><a href="#/re-play">Re:Play</a></h3>
+            <p>Đế xuồng gỗ nguyên khối 6–7 cm vẽ họa tiết Gothic, phối quai dây nịt nhiều lớp và phụ kiện kim loại.</p>
+            <p class="catalog-price" data-catalog-price="re-play"></p>
+            <a class="button" href="#/dat-thu/re-play" aria-label="Chọn size và đặt hàng Re:Play">Chọn size &amp; đặt hàng</a>
           </div>
         </div>
         <div class="lookbook">
           <h3>Lookbook</h3>
           <ul class="lookbook-grid lookbook-grid-three">
-            <li><img src="assets/lookbook/re-play/1.webp" width="640" height="905" alt="Phối guốc Re:Play với áo khoác đen và ống chân cao" loading="lazy" decoding="async"></li>
-            <li><img src="assets/lookbook/re-play/2.webp" width="640" height="905" alt="Cận đế xuồng Re:Play có hình vẽ trên gỗ" loading="lazy" decoding="async"></li>
-            <li><img src="assets/lookbook/re-play/5.webp" width="640" height="905" alt="Phối Re:Play với áo yếm đen và phụ kiện kim loại" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/re-play/1.webp" width="640" height="905" alt="Phối guốc Re:Play với áo khoác đen và ống chân cao" loading="lazy" decoding="async"></li>
+            <li class="lookbook-replay-closeup" data-logo-corner="left"><img src="assets/lookbook/re-play/2.webp" width="640" height="905" alt="Cận đế xuồng Re:Play có hình vẽ trên gỗ" loading="lazy" decoding="async"></li>
+            <li data-logo-corner="left"><img src="assets/lookbook/re-play/5.webp" width="640" height="905" alt="Phối Re:Play với áo yếm đen và phụ kiện kim loại" loading="lazy" decoding="async"></li>
           </ul>
           <details class="lookbook-more">
             <summary>Xem thêm 4 ảnh</summary>
             <ul class="lookbook-grid">
-              <li><img src="assets/lookbook/re-play/3.webp" width="640" height="905" alt="Phối Re:Play với áo lưới đen và túi nhỏ" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/re-play/4.webp" width="640" height="905" alt="Cận cảnh guốc Re:Play và ống chân đen" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/re-play/9.webp" width="640" height="905" alt="Mẫu Re:Play trong trang phục Cyber-Goth góc ba phần tư" loading="lazy" decoding="async"></li>
-              <li><img src="assets/lookbook/re-play/10.webp" width="640" height="905" alt="Cận cạnh ngoài của đế guốc Re:Play khi người mẫu nhấc chân" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/re-play/3.webp" width="640" height="905" alt="Phối Re:Play với áo lưới đen và túi nhỏ" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/re-play/4.webp" width="640" height="905" alt="Cận cảnh guốc Re:Play và ống chân đen" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/re-play/9.webp" width="640" height="905" alt="Mẫu Re:Play trong trang phục Cyber-Goth góc ba phần tư" loading="lazy" decoding="async"></li>
+              <li data-logo-corner="left"><img src="assets/lookbook/re-play/10.webp" width="640" height="905" alt="Cận cạnh ngoài của đế guốc Re:Play khi người mẫu nhấc chân" loading="lazy" decoding="async"></li>
             </ul>
           </details>
         </div>
@@ -474,17 +504,20 @@
         <article><h2>Smart-casual</h2><p>Phối Uy Linh Mộc hoặc Uyển Mộc với blazer, quần suông và bảng màu trung tính.</p><a class="text-link" href="#/bo-suu-tap/nam-phuong">Xem Nam Phương</a></article>
       </div>
       <ul class="lookbook-grid lookbook-grid-three" aria-label="Ảnh phối đồ từ lookbook">
-        <li><a href="#/re-play"><img src="assets/lookbook/re-play/5.webp" width="640" height="905" alt="Phối Re:Play với áo yếm đen và phụ kiện kim loại" loading="lazy" decoding="async"></a></li>
-        <li><a href="#/sabi"><img src="assets/lookbook/wabi-sabi/24.webp" width="640" height="905" alt="Phối mẫu Sabi với áo khoác denim và túi nâu" loading="lazy" decoding="async"></a></li>
-        <li><a href="#/wabi"><img src="assets/lookbook/wabi-sabi/35.webp" width="640" height="905" alt="Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp" loading="lazy" decoding="async"></a></li>
+        <li data-logo-corner="left"><a href="#/re-play"><img src="assets/lookbook/re-play/5.webp" width="640" height="905" alt="Phối Re:Play với áo yếm đen và phụ kiện kim loại" loading="lazy" decoding="async"></a></li>
+        <li data-logo-corner="left"><a href="#/sabi"><img src="assets/lookbook/wabi-sabi/24.webp" width="640" height="905" alt="Phối mẫu Sabi với áo khoác denim và túi nâu" loading="lazy" decoding="async"></a></li>
+        <li data-logo-corner="left"><a href="#/wabi"><img src="assets/lookbook/wabi-sabi/35.webp" width="640" height="905" alt="Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp" loading="lazy" decoding="async"></a></li>
       </ul>
       <a class="text-link" href="https://www.instagram.com/got_moc/">Xem ảnh phối đồ trên Instagram</a>
     </section>
 
     <section class="wrap page subpage story-page" data-page="cau-chuyen" hidden aria-labelledby="story-title">
-      <p class="eyebrow">Về Gót Mộc</p>
-      <h1 id="story-title">Khi di sản bước vào nhịp sống hôm nay</h1>
-      <p class="lead">Thoát khuôn Mộc, Bật Gu độc.</p>
+      <header class="story-intro">
+        <div id="gm-story-silk" class="silk-accent" aria-hidden="true"></div>
+        <p class="eyebrow">Về Gót Mộc</p>
+        <h1 id="story-title">Khi di sản bước vào nhịp sống hôm nay</h1>
+        <p class="lead">Thoát khuôn Mộc, Bật Gu độc.</p>
+      </header>
       <section class="story-mission" aria-labelledby="mission-title">
         <div class="story-copy">
           <h2 id="mission-title">Câu chuyện thương hiệu &amp; Sứ mệnh</h2>
@@ -510,21 +543,21 @@
         <h2 id="process-title">Từ khối gỗ đến đôi guốc</h2>
         <div class="story-process">
           <article>
-            <div class="story-landscape" aria-hidden="true"></div>
+            <img class="story-landscape story-workshop-photo" src="assets/cau-chuyen/sau-deo.webp" width="1120" height="1493" alt="Nghệ nhân Sáu Dẻo tạo dáng đế guốc tại xưởng gỗ" loading="lazy" decoding="async">
             <div class="story-process-copy">
               <h3>Tạo phom &amp; Cải tiến</h3>
               <p>Chọn gỗ, tạo dáng ôm chân và tối ưu độ êm, độ bám cho việc di chuyển hằng ngày.</p>
             </div>
           </article>
           <article>
-            <div class="story-landscape" aria-hidden="true"></div>
+            <img class="story-landscape" src="assets/cau-chuyen/che-tac.webp" width="545" height="310" alt="Cận cảnh bàn tay khắc họa tiết lên đế guốc gỗ" loading="lazy" decoding="async">
             <div class="story-process-copy">
               <h3>Chế tác &amp; Hoàn thiện</h3>
               <p>Xử lý bề mặt gỗ bằng tay, chạm khắc họa tiết, rồi hoàn thiện quai và các chi tiết điểm nhấn.</p>
             </div>
           </article>
           <article>
-            <div class="story-landscape" aria-hidden="true"></div>
+            <img class="story-landscape" src="assets/cau-chuyen/thu-guoc.webp" width="1120" height="630" alt="Hai người cùng thao tác trên đôi guốc tại bàn workshop" loading="lazy" decoding="async">
             <div class="story-process-copy">
               <h3>Biến hóa &amp; Kiểm tra</h3>
               <p>Tích hợp hệ phối và thay quai linh hoạt, kiểm tra từng chi tiết trước khi đôi guốc đến tay người dùng.</p>
@@ -545,12 +578,12 @@
         <h2 id="team-title">Nghệ nhân &amp; Đội ngũ</h2>
         <div class="story-team">
           <article>
-            <div class="story-landscape" aria-hidden="true"></div>
+            <img class="story-landscape story-workshop-photo" src="assets/cau-chuyen/sau-deo.webp" width="1120" height="1493" alt="Nghệ nhân làm việc giữa các phôi guốc tại xưởng Sáu Dẻo" loading="lazy" decoding="async">
             <h3>Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo</h3>
             <p>Gót Mộc đồng hành cùng Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo, xưởng thủ công hơn 100 năm tuổi tại khu vực Xóm Guốc xưa, nay thuộc phường Thủ Dầu Một, TP.HCM. Từ chọn gỗ, đẽo gót và chà nhám đến khắc laser, dát vàng hay khảm xà cừ, mỗi công đoạn làm nên một phần bản sắc của đôi guốc.</p>
           </article>
           <article>
-            <div class="story-landscape" aria-hidden="true"></div>
+            <img class="story-landscape" src="assets/cau-chuyen/flexual.webp" width="1120" height="630" alt="Các thành viên nhóm FLEXUAL cùng thử làm guốc quanh bàn" loading="lazy" decoding="async">
             <h3>Nhóm FLEXUAL</h3>
             <p>Tập thể sinh viên học phần Chiến lược Quảng cáo, Khoa Quan hệ Công chúng, Trường Đại học Văn Lang. Nhóm mang góc nhìn Gen Z để kết nối thủ công truyền thống với thời trang và trải nghiệm hiện đại.</p>
           </article>
@@ -561,23 +594,6 @@
         <p>Khám phá các thiết kế của Gót Mộc và tự định hình phong cách của riêng bạn.</p>
         <a class="button" href="#/bo-suu-tap">Khám phá 5 thiết kế</a>
       </section>
-    </section>
-
-    <section class="wrap page subpage narrow" data-page="daily" hidden aria-labelledby="daily-title">
-      <p class="eyebrow">Daily</p>
-      <h1 id="daily-title">Dòng Ứng Dụng</h1>
-      <p class="page-intro">Gợi ý guốc mộc để phối đi học, đi làm hoặc dạo phố. Bắt đầu với vẻ tối giản của Wabi hoặc điểm nhấn denim của Sabi.</p>
-      <div class="catalog-grid">
-        <div class="catalog-card">
-          <a class="catalog-detail" href="#/wabi"><img src="assets/san-pham/wabi.webp" width="1050" height="742" alt="Guốc Wabi và quai hoa sen" loading="lazy"><h3>Wabi</h3></a>
-          <a class="outline" href="#/dat-thu/wabi" aria-label="Chọn size Wabi">Chọn size</a>
-        </div>
-        <div class="catalog-card">
-          <a class="catalog-detail" href="#/sabi"><img src="assets/san-pham/sabi.webp" width="742" height="1050" alt="Guốc Sabi và quai denim" loading="lazy"><h3>Sabi</h3></a>
-          <a class="outline" href="#/dat-thu/sabi" aria-label="Chọn size Sabi">Chọn size</a>
-        </div>
-      </div>
-      <div class="actions"><a class="text-link" href="#/phoi-do">Xem cách phối</a><a class="text-link" href="#/ho-tro">Cách đo size</a></div>
     </section>
 
     <section class="wrap page subpage narrow" data-page="quai-module" hidden aria-labelledby="module-title">
@@ -758,26 +774,34 @@
 
   <footer class="footer">
     <div class="wrap brand-footer">
-      <div class="footer-brand">
-        <h2>Gót Mộc Việt Nam</h2>
-        <p>Phụ kiện thời trang văn hóa ứng dụng.</p>
-        <p>Giữ chất mộc · Phá khuôn mẫu · Mở phong cách.</p>
-        <p class="footer-credit">Đồ án Chiến lược Quảng cáo · Nhóm FLEXUAL</p>
-      </div>
-      <nav class="footer-catalog" aria-labelledby="footer-catalog">
-        <h3 id="footer-catalog">Danh mục</h3>
-        <a href="#/daily">Dòng Ứng Dụng</a><a href="#/thiet-ke">Dòng Custom</a>
-        <a href="#/bo-suu-tap/moc-re-play">BST Mộc Re:Play</a><a href="#/bo-suu-tap/wabi-sabi">BST Wabi-Sabi</a>
-        <a href="#/bo-suu-tap/nam-phuong">BST Dấu Ấn Nam Phương</a><a href="#/quai-module">Quai Module tháo rời</a>
-      </nav>
-      <nav aria-labelledby="footer-support">
-        <h3 id="footer-support">Chăm sóc khách hàng</h3>
-        <a href="#/bao-hanh">Chính sách bảo hành và đổi trả</a><a href="#/bao-mat">Chính sách bảo mật</a>
-        <a href="#/dieu-khoan">Điều khoản dịch vụ</a><a href="#/lien-he/ho-tro">Hỗ trợ đơn hàng</a>
-      </nav>
-      <nav class="footer-social" aria-labelledby="footer-social">
-        <h3 id="footer-social">Kết nối</h3>
-        <div class="footer-social-links">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#/" aria-label="Gót Mộc, về trang chủ">
+            <img src="assets/logo.webp" width="420" height="123" alt="Gót Mộc Việt Nam">
+          </a>
+          <p>Thoát khuôn Mộc, bật gu Độc</p>
+        </div>
+        <nav class="footer-nav" aria-labelledby="footer-catalog">
+          <h2 id="footer-catalog">Danh mục</h2>
+          <a href="#/thiet-ke">Dòng Custom</a>
+          <a href="#/bo-suu-tap">Bộ sưu tập</a>
+          <a href="#/quai-module">Quai Module tháo rời</a>
+        </nav>
+        <nav class="footer-nav" aria-labelledby="footer-support">
+          <h2 id="footer-support">Chăm sóc khách hàng</h2>
+          <a href="#/bao-hanh">Chính sách bảo hành và đổi trả</a>
+          <a href="#/bao-mat">Chính sách bảo mật</a>
+          <a href="#/dieu-khoan">Điều khoản dịch vụ</a>
+          <a href="#/lien-he/ho-tro">Hỗ trợ đơn hàng</a>
+        </nav>
+        <nav class="footer-nav" aria-labelledby="footer-about">
+          <h2 id="footer-about">Về Gót Mộc</h2>
+          <a href="#/cau-chuyen">Câu chuyện và sứ mệnh</a>
+          <a href="#/tap-chi">Tạp chí</a>
+          <a href="#/tram-trai-nghiem">Trạm trải nghiệm &amp; Workshop DIY</a>
+        </nav>
+        <nav class="footer-nav footer-social" aria-labelledby="footer-social">
+          <h2 id="footer-social">Kết nối</h2>
           <a href="https://www.tiktok.com/@gotmoc_vietnam">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.75A4.25 4.25 0 1 1 9.75 10.5H11m3-7.5a5 5 0 0 0 5 5"/></svg>
             <span>TikTok</span>
@@ -794,9 +818,16 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
             <span>YouTube</span>
           </a>
-        </div>
-      </nav>
-      <p class="footer-copyright">© 2026–2029 GÓT MỘC Việt Nam. Bảo lưu mọi quyền.</p>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 GÓT MỘC Việt Nam. Bảo lưu mọi quyền.</p>
+        <p class="footer-credit">Đồ án Chiến lược Quảng cáo · Nhóm FLEXUAL</p>
+        <a class="footer-source" href="https://github.com/fucsdeptrai/GotMoc">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Mã nguồn dự án (GitHub)</span>
+        </a>
+      </div>
     </div>
   </footer>
 

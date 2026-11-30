@@ -8,7 +8,7 @@ import {
   type MotionValue,
   type SpringOptions
 } from "framer-motion";
-import { useEffect, useMemo, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
+import { useMemo, useRef, useState, type Dispatch, type FocusEvent, type MouseEventHandler, type ReactNode, type SetStateAction } from "react";
 
 export type DockItemData = {
   icon: ReactNode;
@@ -32,10 +32,7 @@ export type DockProps = {
   spring?: SpringOptions;
 };
 
-function DockLabel({ label, hovered, reduced }: { label: string; hovered: MotionValue<number>; reduced: boolean }) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => hovered.on("change", value => setVisible(value === 1)), [hovered]);
-
+function DockLabel({ label, visible, reduced }: { label: string; visible: boolean; reduced: boolean }) {
   return (
     <AnimatePresence>
       {visible && (
@@ -62,24 +59,37 @@ type DockItemProps = {
   magnification: number;
   distance: number;
   reduced: boolean;
+  labelVisible: boolean;
+  setActiveLabel: Dispatch<SetStateAction<string | null>>;
 };
 
-function DockItem({ item, mouseX, spring, distance, baseItemSize, magnification, reduced }: DockItemProps) {
+function DockItem({ item, mouseX, spring, distance, baseItemSize, magnification, reduced, labelVisible, setActiveLabel }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const hovered = useMotionValue(0);
   const mouseDistance = useTransform(mouseX, x => {
     const bounds = ref.current?.getBoundingClientRect();
     return x - (bounds ? bounds.left + bounds.width / 2 : 0);
   });
   const targetSize = useTransform(mouseDistance, [-distance, 0, distance], [baseItemSize, magnification, baseItemSize]);
   const size = useSpring(targetSize, spring);
+
+  function showLabel() {
+    setActiveLabel(item.label);
+  }
+  function hideLabel() {
+    setActiveLabel(active => active === item.label ? null : active);
+  }
+
   const control = {
     className: "gm-dock-control",
     "aria-label": item.count ? item.label + " (" + item.count + ")" : item.label,
     "aria-current": item.current ? "page" as const : undefined,
     onClick: item.onClick,
-    onFocus: () => hovered.set(1),
-    onBlur: () => hovered.set(ref.current?.matches(":hover") ? 1 : 0),
+    onFocus: (event: FocusEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+      if (event.currentTarget.matches(":focus-visible")) showLabel();
+    },
+    onBlur: () => {
+      if (!ref.current?.matches(":hover")) hideLabel();
+    },
   };
   const content = (
     <>
@@ -93,8 +103,10 @@ function DockItem({ item, mouseX, spring, distance, baseItemSize, magnification,
       ref={ref}
       className={["gm-dock-item", item.className].filter(Boolean).join(" ")}
       style={{ width: reduced ? baseItemSize : size, height: reduced ? baseItemSize : size }}
-      onHoverStart={() => hovered.set(1)}
-      onHoverEnd={() => hovered.set(ref.current?.matches(":focus-within") ? 1 : 0)}
+      onHoverStart={showLabel}
+      onHoverEnd={() => {
+        if (!ref.current?.querySelector(":focus-visible")) hideLabel();
+      }}
     >
       {item.href ? (
         <a {...control} href={item.href}>{content}</a>
@@ -109,7 +121,7 @@ function DockItem({ item, mouseX, spring, distance, baseItemSize, magnification,
           {content}
         </button>
       )}
-      <DockLabel label={item.label} hovered={hovered} reduced={reduced} />
+      <DockLabel label={item.label} visible={labelVisible} reduced={reduced} />
     </motion.div>
   );
 }
@@ -124,6 +136,7 @@ export function MagnificationDock({
   dockHeight = 96,
   baseItemSize = 44
 }: DockProps) {
+  const [activeLabel, setActiveLabel] = useState<string | null>(null);
   const mouseX = useMotionValue(Infinity);
   const hovered = useMotionValue(0);
   const reduced = useReducedMotion() === true;
@@ -151,6 +164,9 @@ export function MagnificationDock({
           mouseX.set(clientX);
         }}
         onPointerLeave={reset}
+        onKeyDown={event => {
+          if (event.key === "Escape") setActiveLabel(null);
+        }}
       >
         {items.map(item => (
           <DockItem
@@ -162,6 +178,8 @@ export function MagnificationDock({
             distance={distance}
             spring={spring}
             reduced={reduced}
+            labelVisible={activeLabel === item.label}
+            setActiveLabel={setActiveLabel}
           />
         ))}
       </motion.nav>

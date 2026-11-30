@@ -6,9 +6,14 @@ const pageByRoute = new Map(pages.map(page => [page.dataset.page, page]));
 const main = document.getElementById("noi-dung");
 const cartDrawer = document.getElementById("cart-drawer");
 const nav = Array.from(document.querySelectorAll(".main-nav a"));
+const catalogNav = document.querySelectorAll(".catalog-nav a");
 const navMenus = Array.from(document.querySelectorAll(".nav-menu"));
 const sectionRoutes = new Map(Array.from(document.querySelectorAll("[data-section-route]"),
   section => [section.dataset.sectionRoute, section]));
+const routeAliases = new Map([
+  ["daily", "bo-suu-tap/wabi-sabi"],
+  ["workshop", "tram-trai-nghiem"]
+]);
 const contactRoutes = {
   "tra-cuu": "Tình trạng đơn hàng",
   "ho-tro": "Hỗ trợ đơn hàng",
@@ -23,6 +28,12 @@ let activePage;
 let activeRoute;
 let atelierRequested = false;
 let localShowcaseAssets;
+
+function focusRouteTarget(target) {
+  if (target.tagName === "DETAILS") target.open = true;
+  target.scrollIntoView({ block: "start" });
+  target.focus({ preventScroll: true });
+}
 
 function loadLocalShowcaseAssets() {
   if (location.protocol !== "file:" || window.gotMocShowcaseAssets) return Promise.resolve();
@@ -40,9 +51,13 @@ function loadLocalShowcaseAssets() {
   return localShowcaseAssets;
 }
 
-function route() {
+function getRoutePath() {
   const requestedPath = location.hash.startsWith("#/") ? location.hash.slice(2) : "";
-  const path = requestedPath === "workshop" ? "tram-trai-nghiem" : requestedPath;
+  return routeAliases.get(requestedPath) ?? requestedPath;
+}
+
+function route() {
+  const path = getRoutePath();
   const article = /^tap-chi\/[a-z0-9-]{1,80}$/.test(path);
   const [area, detail, ...rest] = path.split("/");
   const sectionTarget = sectionRoutes.get(path);
@@ -60,9 +75,15 @@ function route() {
   for (const page of pages) page.hidden = page !== activePage;
 
   const activePath = activePage.dataset.page;
-  const navPath = activePage.hasAttribute("data-product") ? "bo-suu-tap" : sectionTarget || contactRoute ? nextRoute : activePath;
+  let navPath = activePath;
+  if (activePage.hasAttribute("data-product")) navPath = "bo-suu-tap";
+  else if (activePath !== "bo-suu-tap" && (sectionTarget || contactRoute)) navPath = nextRoute;
   for (const link of nav) {
     if (link.hash === "#/" + navPath) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  for (const link of catalogNav) {
+    if (link.hash === "#/" + nextRoute) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
   for (const menu of navMenus) {
@@ -89,17 +110,26 @@ function route() {
     main.focus({ preventScroll: true });
   }
   const target = sectionTarget || (contactRoute && document.getElementById("contact-form"));
-  if (target) {
-    if (target.tagName === "DETAILS") target.open = true;
-    target.scrollIntoView({ block: "start" });
-    target.focus({ preventScroll: true });
-  }
+  if (target) focusRouteTarget(target);
   window.dispatchEvent(new CustomEvent("got-moc:navigation", { detail: nextRoute }));
+}
+
+for (const link of catalogNav) {
+  link.addEventListener("click", event => {
+    if (link.hash !== "#/" + activeRoute || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = sectionRoutes.get(activeRoute);
+    if (!target) return;
+    event.preventDefault();
+    focusRouteTarget(target);
+  });
 }
 
 let pageTransition;
 window.addEventListener("hashchange", () => {
-  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  const path = getRoutePath();
+  const withinCatalog = activePage?.dataset.page === "bo-suu-tap" &&
+    (path === "bo-suu-tap" || (path.startsWith("bo-suu-tap/") && sectionRoutes.has(path)));
+  if (withinCatalog || !document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       (!location.hash.startsWith("#/") && location.hash) || (location.hash === "#/" + activeRoute) ||
       (!location.hash && !activeRoute)) {
     pageTransition?.skipTransition();
@@ -257,7 +287,7 @@ draftForm.addEventListener("submit", event => {
 });
 
 const searchTerms = {
-  "bo-suu-tap": "sản phẩm danh mục guốc giày",
+  "bo-suu-tap": "sản phẩm danh mục guốc giày dòng ứng dụng casual đi làm đi học dạo phố",
   "re-play": "replay re play y2k gothic",
   "uy-linh-moc": "nam phương tứ linh gấm",
   "uyen-moc": "nam phương tứ quý xà cừ",
@@ -270,7 +300,6 @@ const searchTerms = {
   "dat-thu": "giỏ hàng đặt trước đặt guốc",
   "tap-chi": "bài viết blog tạp chí",
   "bao-mat": "chính sách quyền riêng tư dữ liệu",
-  "daily": "dòng ứng dụng casual đi làm đi học",
   "quai-module": "strap module quai tháo rời",
   "tram-trai-nghiem": "pop-up pop up cửa hàng trải nghiệm tự vẽ guốc phối quai",
   "ho-tro": "faq đo size bảo quản",

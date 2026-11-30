@@ -10,7 +10,7 @@ function readDockState() {
   const route = page?.dataset.page ?? "";
   return {
     route,
-    catalog: route === "bo-suu-tap" || route === "daily" || page?.hasAttribute("data-product"),
+    catalog: route === "bo-suu-tap" || page?.hasAttribute("data-product"),
     saved: Number(document.getElementById("saved-count")?.textContent) || 0,
     cart: Number(document.getElementById("cart-count")?.textContent) || 0
   };
@@ -58,14 +58,15 @@ function QuickNavigation() {
 
 const mount = document.getElementById("gm-dock");
 if (mount) {
-  const heroRibbons = document.getElementById("gm-hero-ribbons");
+  const ribbonMounts = document.querySelectorAll<HTMLElement>("#gm-hero-ribbons, .silk-accent");
   createRoot(mount).render(
     <>
       <QuickNavigation />
-      {heroRibbons && createPortal(
-        <Ribbons interactionTarget={heroRibbons.parentElement ?? undefined} />,
-        heroRibbons
-      )}
+      {Array.from(ribbonMounts, target => createPortal(
+        <Ribbons interactionTarget={target.parentElement ?? undefined} />,
+        target,
+        target.id
+      ))}
     </>
   );
 }

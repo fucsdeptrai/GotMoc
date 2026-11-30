@@ -10,6 +10,10 @@
     price: prices[page.dataset.page]
   }]));
   const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
+  for (const label of document.querySelectorAll("[data-catalog-price]")) {
+    const product = products.get(label.dataset.catalogPrice);
+    if (product) label.textContent = money.format(product.price);
+  }
   const order = byId("order-form");
   const picker = byId("pick-product");
   const addButton = picker.querySelector("button");
