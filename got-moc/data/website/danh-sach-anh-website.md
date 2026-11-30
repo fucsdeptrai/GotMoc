@@ -1,8 +1,33 @@
 # Danh sách vị trí ảnh trên website Gót Mộc
 
-Điền đường dẫn hoặc link vào cột **Ảnh mới**. Có thể để ảnh trong `got-moc/data/anh-thay-the/` và ghi tên tệp, hoặc chèn link ảnh trực tiếp vào bảng. Để trống những vị trí muốn giữ nguyên.
+Điền đường dẫn hoặc link vào cột **Ảnh mới** khi cần thay. Có thể để ảnh trong `got-moc/data/` (ví dụ `data/anh-thay-the/`) rồi ghi tên tệp, hoặc chèn link ảnh trực tiếp vào bảng. Để trống những vị trí muốn giữ nguyên.
 
 Đường dẫn ảnh hiện tại tính từ thư mục website `got-moc/dist/`. Mỗi dòng là một vị trí hiển thị. Nếu hai dòng đang dùng chung một tệp, bạn vẫn có thể chọn ảnh mới khác nhau cho từng dòng.
+
+## Lịch sử cập nhật
+
+### 30/11/2026 — Thay 4 ảnh sản phẩm bằng bản đã chỉnh
+
+Nguồn: `data/[GÓT MỘC] Ảnh website /5 đôi nổi bật/Ảnh đã chỉnh/`
+
+| Mẫu | Tệp nguồn | Tệp trên website | Kích thước mới |
+| --- | --- | --- | --- |
+| Re:Play | `1_Re_Play.png` | `assets/san-pham/re-play.webp` | 1222 × 864 |
+| Sabi | `2_Sabi.png` | `assets/san-pham/sabi.webp` | 864 × 1222 |
+| Uy Linh Mộc | `3_Uy linh mộc.png` | `assets/san-pham/uy-linh-moc.webp` | 1222 × 864 |
+| Uyển Mộc | `3_Uyển Mộc.png` | `assets/san-pham/uyen-moc.webp` | 864 × 1220 |
+
+Ảnh được chuyển sang WebP chất lượng 86, bỏ kênh alpha (ảnh đục hoàn toàn) và cập nhật `width`/`height` tương ứng trong `dist/index.html`. Wabi chưa có bản chỉnh sửa nên vẫn dùng `assets/san-pham/wabi.webp` (1050 × 742).
+
+### 30/11/2026 — Tách ảnh trùng ở mục “Từ khối gỗ đến đôi guốc”
+
+`assets/cau-chuyen/sau-deo.webp` trước đây dùng cho cả thẻ “Tạo phom & Cải tiến” và thẻ “Cơ sở Sáu Dẻo”. Thẻ “Tạo phom & Cải tiến” nay dùng ảnh riêng:
+
+| Vị trí | Tệp nguồn | Tệp trên website | Kích thước |
+| --- | --- | --- | --- |
+| Từ khối gỗ đến đôi guốc · Tạo phom & Cải tiến | `data/cauchuyen/cssd.webp` | `assets/cau-chuyen/tao-phom.webp` | 680 × 425 |
+
+Ảnh gốc vuông 680 × 680 được cắt phần trên theo tỉ lệ 16:10 (giữ trọn đầu và hai tay nghệ nhân), chuyển WebP chất lượng 86. Thẻ “Cơ sở Sáu Dẻo” vẫn giữ `assets/cau-chuyen/sau-deo.webp`.
 
 ## Nhận diện dùng chung
 
@@ -98,11 +123,11 @@ Các bảng Lookbook theo thứ tự hiển thị, từ trái sang phải và t�
 
 | Vị trí | Ảnh hiện tại | Ảnh mới |
 | --- | --- | --- |
-| Re:Play · ảnh chính trang `#/re-play` | `assets/san-pham/re-play.webp` · 1050 × 742 | |
-| Uy Linh Mộc · ảnh chính trang `#/uy-linh-moc` | `assets/san-pham/uy-linh-moc.webp` · 1050 × 742 | |
-| Uyển Mộc · ảnh chính trang `#/uyen-moc` | `assets/san-pham/uyen-moc.webp` · 744 × 1050 | |
+| Re:Play · ảnh chính trang `#/re-play` | `assets/san-pham/re-play.webp` · 1222 × 864 | |
+| Uy Linh Mộc · ảnh chính trang `#/uy-linh-moc` | `assets/san-pham/uy-linh-moc.webp` · 1222 × 864 | |
+| Uyển Mộc · ảnh chính trang `#/uyen-moc` | `assets/san-pham/uyen-moc.webp` · 864 × 1220 | |
 | Wabi · ảnh chính trang `#/wabi` | `assets/san-pham/wabi.webp` · 1050 × 742 | |
-| Sabi · ảnh chính trang `#/sabi` | `assets/san-pham/sabi.webp` · 742 × 1050 | |
+| Sabi · ảnh chính trang `#/sabi` | `assets/san-pham/sabi.webp` · 864 × 1222 | |
 
 ## Giỏ hàng
 
@@ -125,7 +150,7 @@ Các bảng Lookbook theo thứ tự hiển thị, từ trái sang phải và t�
 | Vị trí | Ảnh hiện tại | Ảnh mới |
 | --- | --- | --- |
 | Câu chuyện thương hiệu & Sứ mệnh · ảnh nghệ nhân đang đục guốc gỗ | `assets/cau-chuyen-nghe-nhan.webp` · 952 × 535 | |
-| Từ khối gỗ đến đôi guốc · Tạo phom & Cải tiến | `assets/cau-chuyen/sau-deo.webp` | |
+| Từ khối gỗ đến đôi guốc · Tạo phom & Cải tiến | `assets/cau-chuyen/tao-phom.webp` · 680 × 425 | |
 | Từ khối gỗ đến đôi guốc · Chế tác & Hoàn thiện | `assets/cau-chuyen/che-tac.webp` | |
 | Từ khối gỗ đến đôi guốc · Biến hóa & Kiểm tra | `assets/cau-chuyen/thu-guoc.webp` | |
 | Nghệ nhân & Đội ngũ · Cơ sở Guốc gỗ mỹ nghệ Sáu Dẻo | `assets/cau-chuyen/sau-deo.webp` | |
@@ -162,3 +187,4 @@ Các ảnh bài viết lấy từ dữ liệu xuất bản trong Google Sheet. N
 - **Vòng xoay Trang chủ và Xưởng Thử Đồ 360°** dùng các mô hình `re-play.glb`, `uy-linh-moc.glb`, `uyen-moc.glb`, `wabi.glb` và `sabi.glb` trong `assets/showcase/`. Vòng xoay còn dùng ảnh môi trường `assets/showcase/studio_small_03_1k.hdr` cho ánh sáng 3D. Quai trong Xưởng được vẽ bằng mã.
 - **Biểu tượng** ở dock, điều hướng, ưu điểm sản phẩm, giới thiệu Xưởng, liên hệ, chân trang và màn hình quản trị là SVG trong mã. Dải lụa trên trang, lớp vân hạt ở quản trị và báo cáo, cùng các biểu đồ báo cáo cũng được tạo bằng mã.
 - **Tệp chưa gắn vào giao diện cố định** gồm `assets/bia-nho.webp` và `assets/placeholder.png`. Trang Trạm trải nghiệm & Workshop DIY chưa có ô ảnh.
+- **Ảnh nguồn trong `data/` chưa đưa lên website:** bộ ảnh workshop (`data/[GÓT MỘC] Ảnh website /workshop1/`, `workshop2/`) và ảnh minh họa `data/[GÓT MỘC] Ảnh website /Cẩm nang phối đồ/Gemini_Generated_Image_rnteenrnteenrnte.png`.
