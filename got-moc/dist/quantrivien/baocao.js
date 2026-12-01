@@ -96,12 +96,12 @@
         "Hành động · số đơn đặt thử, số đôi và yêu cầu liên hệ."]), true), "c2", "sang");
 
     slide("Nhận diện và sản phẩm", "Ba concept, năm mẫu guốc",
-      card("Dấu Ấn Nam Phương", photo("san-pham/uy-linh-moc.webp","Guốc Uy Linh Mộc") +
-        description("Uy Linh Mộc và Uyển Mộc · họa tiết Tứ Linh, Tứ Quý.")) +
+      card("Mộc Re:Play", photo("san-pham/re-play.webp","Guốc Re:Play") +
+        description("Re:Play · đế xuồng gỗ, chi tiết Y2K và Gothic.")) +
       card("Wabi-Sabi", photo("san-pham/wabi.webp","Guốc Wabi") +
         description("Wabi và Sabi · vân gỗ, sự bất đối xứng và dấu vết thời gian.")) +
-      card("Mộc Re:Play", photo("san-pham/re-play.webp","Guốc Re:Play") +
-        description("Re:Play · đế xuồng gỗ, chi tiết Y2K và Gothic.")), "c3");
+      card("Dấu Ấn Nam Phương", photo("san-pham/uy-linh-moc.webp","Guốc Uy Linh Mộc") +
+        description("Uy Linh Mộc và Uyển Mộc · họa tiết Tứ Linh, Tứ Quý.")), "c3");
 
     slide("Triển khai website", "Từ khám phá mẫu đến gửi yêu cầu",
       card("Hành trình khách truy cập", list(["Xem bộ sưu tập và chi tiết từng mẫu.",

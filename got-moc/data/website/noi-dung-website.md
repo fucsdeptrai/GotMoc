@@ -6,17 +6,17 @@ Gót Mộc không tạo ra đôi guốc chỉ để hoài niệm, mà đưa phom
 
 ## Ý nghĩa & Mục tiêu các concept
 
-- **Dấu Ấn Nam Phương: Uy & Uyển:** Lấy cảm hứng từ vị Hoàng hậu cuối cùng của triều Nguyễn — sự hòa quyện giữa tư duy hiện đại và cốt cách Á Đông; hướng đến hình ảnh người phụ nữ Gen Z vừa bản lĩnh, tự chủ ra ngoài xã hội vừa thanh tao, tĩnh tại từ bên trong.
-- **Wabi-Sabi: Vẻ đẹp của sự không hoàn hảo:** Đối lập với áp lực hoàn hảo và filter trên mạng xã hội, concept tôn vinh sự mộc mạc, bất đối xứng và dấu vết trải nghiệm thực tế, giúp người trẻ tự tin là chính mình.
 - **Mộc Re:Play:** Dòng đặc biệt/giới hạn kết hợp gỗ truyền thống với tinh thần Y2K, Gothic và Maximalism, tạo điểm nhấn thị giác bùng nổ và phá cách cho những dịp nổi bật.
+- **Wabi-Sabi: Vẻ đẹp của sự không hoàn hảo:** Đối lập với áp lực hoàn hảo và filter trên mạng xã hội, concept tôn vinh sự mộc mạc, bất đối xứng và dấu vết trải nghiệm thực tế, giúp người trẻ tự tin là chính mình.
+- **Dấu Ấn Nam Phương: Uy & Uyển:** Lấy cảm hứng từ vị Hoàng hậu cuối cùng của triều Nguyễn — sự hòa quyện giữa tư duy hiện đại và cốt cách Á Đông; hướng đến hình ảnh người phụ nữ Gen Z vừa bản lĩnh, tự chủ ra ngoài xã hội vừa thanh tao, tĩnh tại từ bên trong.
 
 ## 5 Mẫu guốc nổi bật
 
-- **Uy Linh Mộc:** Dáng hình của "Uy" (quyền lực, tự chủ) qua hình tượng Tứ Linh (Long – Lân – Quy – Phụng) khắc laser kết hợp mài nổi trên gỗ tự nhiên, phối quai gấm trắng hoặc kem ngà.
-- **Uyển Mộc:** Dáng hình của "Uyển" (thanh nhã, khí chất) với họa tiết Tứ Quý Mai – Lan – Cúc – Trúc trên gỗ sáng/trắng, quai gấm phối polyester cùng điểm nhấn khảm xà cừ, mạ bạc, đính kết và kim sa tiết chế.
+- **Re:Play:** Mẫu signature/limited mang tinh thần nổi loạn và di sản — đế xuồng gỗ nguyên khối khoảng 6–7 cm có vẽ trang trí trực tiếp, quai kiểu dây nịt phối da tổng hợp/giả da, ren lưới, viền lông giả, đính đá/bi sắt và chi tiết kim loại Y2K – Gothic.
 - **Wabi:** Đại diện cho sự tĩnh tại và tối giản — đế gỗ giữ vân tự nhiên không đánh bóng quá mức, quai da lộn mịn lì cắt rỗng/khắc laser hoa sen cách điệu.
 - **Sabi (The Rebel Denim):** Đại diện cho dấu ấn thời gian và chất đường phố bụi bặm - gỗ sáng/trắng hoàn thiện mờ hoặc bán mờ kết hợp quai denim phối sắc độ, đường ghép xám xanh lấy cảm hứng từ Kintsugi và phụ kiện kim loại đồng trầm.
-- **Re:Play:** Mẫu signature/limited mang tinh thần nổi loạn và di sản — đế xuồng gỗ nguyên khối khoảng 6–7 cm có vẽ trang trí trực tiếp, quai kiểu dây nịt phối da tổng hợp/giả da, ren lưới, viền lông giả, đính đá/bi sắt và chi tiết kim loại Y2K – Gothic.
+- **Uy Linh Mộc:** Dáng hình của "Uy" (quyền lực, tự chủ) qua hình tượng Tứ Linh (Long – Lân – Quy – Phụng) khắc laser kết hợp mài nổi trên gỗ tự nhiên, phối quai gấm trắng hoặc kem ngà.
+- **Uyển Mộc:** Dáng hình của "Uyển" (thanh nhã, khí chất) với họa tiết Tứ Quý Mai – Lan – Cúc – Trúc trên gỗ sáng/trắng, quai gấm phối polyester cùng điểm nhấn khảm xà cừ, mạ bạc, đính kết và kim sa tiết chế.
 
 Ảnh sản phẩm trên Drive: [\[GÓT MỘC\] 5 mẫu guốc](https://drive.google.com/drive/folders/1iEf8ccyMihtgKIEZ8hC2bCegVe6f6Fuw?usp=share_link)
 

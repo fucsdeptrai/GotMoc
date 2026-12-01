@@ -4,14 +4,14 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const SOLES = [
   {
-    name: "Wabi", slug: "wabi",
-    profile: "Gỗ nâu trầm tối giản, gót thấp vững chãi (3cm), giữ trọn vân gỗ mộc tự nhiên.",
-    styling: "Hợp diện cùng quần ống rộng linen, váy midi dáng suông dạo phố hằng ngày."
-  },
-  {
     name: "Re:Play", slug: "re-play",
     profile: "Phom đế xuồng hiện đại, bo góc trẻ trung (5cm), tôn dáng nhưng vẫn êm chân.",
     styling: "Lý tưởng cho phong cách Streetwear, quần cargo hoặc chân váy ngắn năng động."
+  },
+  {
+    name: "Wabi", slug: "wabi",
+    profile: "Gỗ nâu trầm tối giản, gót thấp vững chãi (3cm), giữ trọn vân gỗ mộc tự nhiên.",
+    styling: "Hợp diện cùng quần ống rộng linen, váy midi dáng suông dạo phố hằng ngày."
   },
   {
     name: "Sabi", slug: "sabi",
@@ -343,11 +343,11 @@ async function loadPair(loader, slug, clothMaterial, trimMaterial) {
   const floor = new Three.Box3().setFromObject(right, true).min.y;
   right.add(fitStrap(rightSole, clothMaterial, trimMaterial));
   const left = right.clone(true);
-  right.position.set(1.2, -floor, 5.25);
-  right.rotation.y = -.1;
+  right.position.set(-1.2, -floor, -5.25);
+  right.rotation.y = .1;
   left.scale.z = -1;
-  left.position.set(-1.2, -floor, -5.25);
-  left.rotation.y = .1;
+  left.position.set(1.2, -floor, 5.25);
+  left.rotation.y = -.1;
 
   const pair = new Three.Group();
   pair.add(right, left);

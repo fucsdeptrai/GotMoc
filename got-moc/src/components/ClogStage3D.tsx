@@ -14,8 +14,8 @@ function showcaseAsset(name: string) {
 
 const STUDIO_ENVIRONMENT_PATH = showcaseAsset("studio_small_03_1k.hdr");
 export const CLOG_MODELS = [
-  { slug: "wabi" },
   { slug: "re-play", excludeNode: "Chiếc trái · trục di chuyển" },
+  { slug: "wabi" },
   { slug: "sabi" },
   { slug: "uy-linh-moc" },
   { slug: "uyen-moc" }

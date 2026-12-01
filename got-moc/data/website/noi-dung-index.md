@@ -4,7 +4,7 @@ Bản chép nội dung có sẵn trong [index.html](../../dist/index.html). Ch�
 
 ## Mô tả trang
 
-Khám phá năm mẫu guốc gỗ của Gót Mộc qua ba concept Dấu Ấn Nam Phương, Wabi-Sabi và Mộc Re:Play.
+Khám phá năm mẫu guốc gỗ của Gót Mộc qua ba concept Mộc Re:Play, Wabi-Sabi và Dấu Ấn Nam Phương.
 
 ## Đầu trang và điều hướng
 
@@ -129,7 +129,7 @@ Xoay mô hình để xem từng chất liệu quai khi phối với đế gỗ.
 
 **Đế guốc**
 
-Chọn đế Wabi, Re:Play, Sabi, Uy Linh Mộc hoặc Uyển Mộc.
+Chọn đế Re:Play, Wabi, Sabi, Uy Linh Mộc hoặc Uyển Mộc.
 
 **Quai tháo rời**
 
@@ -174,9 +174,70 @@ Gửi ý tưởng qua [form tư vấn 1:1](../../dist/index.html#/lien-he/tu-van
 
 Gót Mộc
 
-- [Dấu Ấn Nam Phương](../../dist/index.html#/bo-suu-tap/nam-phuong)
-- [Wabi-Sabi](../../dist/index.html#/bo-suu-tap/wabi-sabi)
 - [Mộc Re:Play](../../dist/index.html#/bo-suu-tap/moc-re-play)
+- [Wabi-Sabi](../../dist/index.html#/bo-suu-tap/wabi-sabi)
+- [Dấu Ấn Nam Phương](../../dist/index.html#/bo-suu-tap/nam-phuong)
+
+### Mộc Re:Play
+
+Dòng giới hạn đặt gỗ truyền thống cạnh Y2K, Cyber-Goth và Maximalism. Đế xuồng vẽ họa tiết và quai nhiều lớp tạo điểm nhấn cho những dịp nổi bật.
+
+- [*Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt*](../../dist/index.html#/re-play)
+
+#### [Re:Play](../../dist/index.html#/re-play)
+
+Đế xuồng gỗ nguyên khối 6–7 cm vẽ họa tiết Gothic, phối quai dây nịt nhiều lớp và phụ kiện kim loại.
+
+- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/re-play)
+
+#### Lookbook
+
+- *Phối guốc Re:Play với áo khoác đen và ống chân cao*
+- *Cận đế xuồng Re:Play có hình vẽ trên gỗ*
+- *Phối Re:Play với áo yếm đen và phụ kiện kim loại*
+
+**Xem thêm 4 ảnh**
+
+- *Phối Re:Play với áo lưới đen và túi nhỏ*
+- *Cận cảnh guốc Re:Play và ống chân đen*
+- *Mẫu Re:Play trong trang phục Cyber-Goth góc ba phần tư*
+- *Cận cạnh ngoài của đế guốc Re:Play khi người mẫu nhấc chân*
+
+### Wabi-Sabi
+
+Thay cho áp lực hoàn hảo trên mạng xã hội, Wabi-Sabi tôn vinh vân gỗ mộc, nét bất đối xứng và dấu vết thời gian. Hai mẫu khai thác quai hoa sen cut-out và denim theo tinh thần Kintsugi. Wabi tối giản và Sabi denim đều dễ phối để đi học, đi làm hoặc dạo phố.
+
+*Guốc Wabi có vân gỗ tự nhiên và quai hoa sen cắt rỗng*
+
+#### [Wabi](../../dist/index.html#/wabi)
+
+- [Chọn size](../../dist/index.html#/dat-thu/wabi)
+
+*Guốc Sabi với đế gỗ sáng và quai denim phối nhiều sắc độ*
+
+#### [Sabi](../../dist/index.html#/sabi)
+
+- [Chọn size](../../dist/index.html#/dat-thu/sabi)
+
+#### Lookbook
+
+- *Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp*
+- *Cận cảnh mẫu Wabi với quai hoa sen màu kem*
+- *Phối mẫu Sabi với áo khoác denim và túi nâu*
+- *Cận cảnh mẫu Sabi khi mang với quần short denim*
+
+**Xem thêm 10 ảnh**
+
+- *Mẫu Wabi với váy vàng nhạt, chụp ở tư thế ngồi*
+- *Mẫu Wabi trong bộ váy vàng nhìn chính diện*
+- *Cận hai chiếc guốc Wabi khi người mẫu ngồi bắt chéo chân*
+- *Mẫu Wabi phối váy vàng nhạt nhìn nghiêng*
+- *Cận dáng đế gỗ và gấu váy khi mang Wabi*
+- *Phối mẫu Sabi với bộ denim và túi xách nâu*
+- *Phối mẫu Sabi với kính râm và áo denim đồng bộ*
+- *Hai chiếc guốc Sabi nhìn từ trên khi đang mang*
+- *Mẫu Sabi với trang phục denim, chụp ở góc nghiêng*
+- *Đôi guốc Sabi với quai denim trên bục sáng*
 
 ### Dấu Ấn Nam Phương
 
@@ -216,67 +277,6 @@ Lấy cảm hứng từ Hoàng hậu Nam Phương, Uy và Uyển kết hợp tư
 - *Người mẫu mang Uyển Mộc ngồi trên bục sáng*
 - *Mẫu Uyển Mộc với váy hồng xếp tầng khi đứng*
 
-### Wabi-Sabi
-
-Thay cho áp lực hoàn hảo trên mạng xã hội, Wabi-Sabi tôn vinh vân gỗ mộc, nét bất đối xứng và dấu vết thời gian. Hai mẫu khai thác quai hoa sen cut-out và denim theo tinh thần Kintsugi. Wabi tối giản và Sabi denim đều dễ phối để đi học, đi làm hoặc dạo phố.
-
-*Guốc Wabi có vân gỗ tự nhiên và quai hoa sen cắt rỗng*
-
-#### [Wabi](../../dist/index.html#/wabi)
-
-- [Chọn size](../../dist/index.html#/dat-thu/wabi)
-
-*Guốc Sabi với đế gỗ sáng và quai denim phối nhiều sắc độ*
-
-#### [Sabi](../../dist/index.html#/sabi)
-
-- [Chọn size](../../dist/index.html#/dat-thu/sabi)
-
-#### Lookbook
-
-- *Phối mẫu Wabi với váy vàng nhạt dáng nhiều lớp*
-- *Cận cảnh mẫu Wabi với quai hoa sen màu kem*
-- *Phối mẫu Sabi với áo khoác denim và túi nâu*
-- *Cận cảnh mẫu Sabi khi mang với quần short denim*
-
-**Xem thêm 10 ảnh**
-
-- *Mẫu Wabi với váy vàng nhạt, chụp ở tư thế ngồi*
-- *Mẫu Wabi trong bộ váy vàng nhìn chính diện*
-- *Cận hai chiếc guốc Wabi khi người mẫu ngồi bắt chéo chân*
-- *Mẫu Wabi phối váy vàng nhạt nhìn nghiêng*
-- *Cận dáng đế gỗ và gấu váy khi mang Wabi*
-- *Phối mẫu Sabi với bộ denim và túi xách nâu*
-- *Phối mẫu Sabi với kính râm và áo denim đồng bộ*
-- *Hai chiếc guốc Sabi nhìn từ trên khi đang mang*
-- *Mẫu Sabi với trang phục denim, chụp ở góc nghiêng*
-- *Đôi guốc Sabi với quai denim trên bục sáng*
-
-### Mộc Re:Play
-
-Dòng giới hạn đặt gỗ truyền thống cạnh Y2K, Cyber-Goth và Maximalism. Đế xuồng vẽ họa tiết và quai nhiều lớp tạo điểm nhấn cho những dịp nổi bật.
-
-- [*Guốc Re:Play với đế gỗ vẽ họa tiết và quai kiểu dây nịt*](../../dist/index.html#/re-play)
-
-#### [Re:Play](../../dist/index.html#/re-play)
-
-Đế xuồng gỗ nguyên khối 6–7 cm vẽ họa tiết Gothic, phối quai dây nịt nhiều lớp và phụ kiện kim loại.
-
-- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/re-play)
-
-#### Lookbook
-
-- *Phối guốc Re:Play với áo khoác đen và ống chân cao*
-- *Cận đế xuồng Re:Play có hình vẽ trên gỗ*
-- *Phối Re:Play với áo yếm đen và phụ kiện kim loại*
-
-**Xem thêm 4 ảnh**
-
-- *Phối Re:Play với áo lưới đen và túi nhỏ*
-- *Cận cảnh guốc Re:Play và ống chân đen*
-- *Mẫu Re:Play trong trang phục Cyber-Goth góc ba phần tư*
-- *Cận cạnh ngoài của đế guốc Re:Play khi người mẫu nhấc chân*
-
 ## Re:Play
 
 - [Tất cả mẫu guốc](../../dist/index.html#/bo-suu-tap)
@@ -291,36 +291,6 @@ Chạm chất mộc xưa. Bật gu chẳng trừa.
 
 - Lưu Re:Play
 - [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/re-play)
-
-## Uy Linh Mộc
-
-- [Tất cả mẫu guốc](../../dist/index.html#/bo-suu-tap)
-
-*Guốc Uy Linh Mộc có đế gỗ khắc họa tiết và quai sáng màu*
-
-Dấu Ấn Nam Phương
-
-Khí chất “Uy”
-
-Lấy cảm hứng từ Hoàng hậu Nam Phương, mẫu guốc dùng đế gỗ tự nhiên khắc laser và mài nổi họa tiết Tứ Linh (Long, Lân, Quy, Phụng), phối quai gấm trắng hoặc kem ngà.
-
-- Lưu Uy Linh Mộc
-- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/uy-linh-moc)
-
-## Uyển Mộc
-
-- [Tất cả mẫu guốc](../../dist/index.html#/bo-suu-tap)
-
-*Guốc Uyển Mộc với đế sáng và quai gấm đính họa tiết*
-
-Dấu Ấn Nam Phương
-
-Khí chất “Uyển”
-
-Đế gỗ sáng mịn khảm xà cừ họa tiết Tứ Quý (Mai, Lan, Cúc, Trúc). Quai gấm phối polyester với chi tiết mạ bạc và kim sa đính tiết chế.
-
-- Lưu Uyển Mộc
-- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/uyen-moc)
 
 ## Wabi
 
@@ -351,6 +321,36 @@ Dấu ấn của thời gian · The Rebel Denim
 
 - Lưu Sabi
 - [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/sabi)
+
+## Uy Linh Mộc
+
+- [Tất cả mẫu guốc](../../dist/index.html#/bo-suu-tap)
+
+*Guốc Uy Linh Mộc có đế gỗ khắc họa tiết và quai sáng màu*
+
+Dấu Ấn Nam Phương
+
+Khí chất “Uy”
+
+Lấy cảm hứng từ Hoàng hậu Nam Phương, mẫu guốc dùng đế gỗ tự nhiên khắc laser và mài nổi họa tiết Tứ Linh (Long, Lân, Quy, Phụng), phối quai gấm trắng hoặc kem ngà.
+
+- Lưu Uy Linh Mộc
+- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/uy-linh-moc)
+
+## Uyển Mộc
+
+- [Tất cả mẫu guốc](../../dist/index.html#/bo-suu-tap)
+
+*Guốc Uyển Mộc với đế sáng và quai gấm đính họa tiết*
+
+Dấu Ấn Nam Phương
+
+Khí chất “Uyển”
+
+Đế gỗ sáng mịn khảm xà cừ họa tiết Tứ Quý (Mai, Lan, Cúc, Trúc). Quai gấm phối polyester với chi tiết mạ bạc và kim sa đính tiết chế.
+
+- Lưu Uyển Mộc
+- [Chọn size & đặt hàng](../../dist/index.html#/dat-thu/uyen-moc)
 
 ## Xưởng Thử Đồ 360°
 

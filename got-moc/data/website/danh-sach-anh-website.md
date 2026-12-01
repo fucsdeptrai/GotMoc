@@ -59,34 +59,25 @@ Nguồn: `data/[GÓT MỘC] Ảnh website /5 đôi nổi bật/Ảnh đã chỉn
 
 | Vị trí | Ảnh hiện tại | Ảnh mới |
 | --- | --- | --- |
-| Dấu Ấn Nam Phương · Uy Linh Mộc, thẻ bên trái | `assets/san-pham/uy-linh-moc.webp` | |
-| Dấu Ấn Nam Phương · Uyển Mộc, thẻ bên phải | `assets/san-pham/uyen-moc.webp` | |
+| Mộc Re:Play · ảnh trong thẻ ngang | `assets/san-pham/re-play.webp` | |
 | Wabi-Sabi · Wabi, thẻ bên trái | `assets/san-pham/wabi.webp` | |
 | Wabi-Sabi · Sabi, thẻ bên phải | `assets/san-pham/sabi.webp` | |
-| Mộc Re:Play · ảnh trong thẻ ngang | `assets/san-pham/re-play.webp` | |
+| Dấu Ấn Nam Phương · Uy Linh Mộc, thẻ bên trái | `assets/san-pham/uy-linh-moc.webp` | |
+| Dấu Ấn Nam Phương · Uyển Mộc, thẻ bên phải | `assets/san-pham/uyen-moc.webp` | |
 
-### Lookbook Dấu Ấn Nam Phương
+### Lookbook Mộc Re:Play
 
 Các bảng Lookbook theo thứ tự hiển thị, từ trái sang phải và từ trên xuống. Khung ảnh dọc **3:4** có thể cắt nhẹ mép ảnh. Khi chọn ảnh mới, ưu tiên để thấy trọn đôi guốc và chọn bản không có logo ở góc.
 
 | Vị trí | Nội dung ảnh hiện tại | Tệp hiện tại | Ảnh mới |
 | --- | --- | --- | --- |
-| Hiện ngay · 01 | Uy Linh Mộc phối váy trắng xếp tầng | `assets/lookbook/nam-phuong/51.webp` | |
-| Hiện ngay · 02 | Cận họa tiết khắc trên đế gỗ nâu của Uy Linh Mộc | `assets/lookbook/nam-phuong/58.webp` | |
-| Hiện ngay · 03 | Uyển Mộc phối váy hồng và áo kem | `assets/lookbook/nam-phuong/3.webp` | |
-| Hiện ngay · 04 | Cận đôi Uyển Mộc với quai hoa văn | `assets/lookbook/nam-phuong/8.webp` | |
-| Xem thêm · 01 | Uy Linh Mộc nhìn nghiêng cùng váy trắng | `assets/lookbook/nam-phuong/52.webp` | |
-| Xem thêm · 02 | Dáng đế Uy Linh Mộc khi người mẫu nhấc chân | `assets/lookbook/nam-phuong/53.webp` | |
-| Xem thêm · 03 | Người mẫu ngồi thấp khi mang Uy Linh Mộc | `assets/lookbook/nam-phuong/54.webp` | |
-| Xem thêm · 04 | Cận đế gỗ nâu và quai trắng của Uy Linh Mộc | `assets/lookbook/nam-phuong/55.webp` | |
-| Xem thêm · 05 | Uy Linh Mộc dưới gấu váy trắng khi bước đi | `assets/lookbook/nam-phuong/56.webp` | |
-| Xem thêm · 06 | Uy Linh Mộc phối váy trắng, dáng đứng tựa tường | `assets/lookbook/nam-phuong/57.webp` | |
-| Xem thêm · 07 | Người mẫu mang Uyển Mộc ngồi cạnh bình hoa | `assets/lookbook/nam-phuong/1.webp` | |
-| Xem thêm · 08 | Uyển Mộc nhìn nghiêng khi người mẫu nhấc chân | `assets/lookbook/nam-phuong/2.webp` | |
-| Xem thêm · 09 | Cận đôi Uyển Mộc khi mang với váy hồng | `assets/lookbook/nam-phuong/4.webp` | |
-| Xem thêm · 10 | Uyển Mộc, tư thế ngồi cạnh bục hồng | `assets/lookbook/nam-phuong/5.webp` | |
-| Xem thêm · 11 | Uyển Mộc, tư thế ngồi trên bục sáng | `assets/lookbook/nam-phuong/6.webp` | |
-| Xem thêm · 12 | Uyển Mộc phối váy hồng xếp tầng, dáng đứng | `assets/lookbook/nam-phuong/7.webp` | |
+| Hiện ngay · 01 | Re:Play phối áo khoác đen và ống chân cao | `assets/lookbook/re-play/1.webp` | |
+| Hiện ngay · 02 | Cận đế xuồng Re:Play và hình vẽ trên gỗ | `assets/lookbook/re-play/2.webp` | |
+| Hiện ngay · 03 | Re:Play phối áo yếm đen và phụ kiện kim loại | `assets/lookbook/re-play/5.webp` | |
+| Xem thêm · 01 | Re:Play phối áo lưới đen và túi nhỏ | `assets/lookbook/re-play/3.webp` | |
+| Xem thêm · 02 | Cận Re:Play và ống chân đen | `assets/lookbook/re-play/4.webp` | |
+| Xem thêm · 03 | Re:Play phối đồ Cyber-Goth, góc ba phần tư | `assets/lookbook/re-play/9.webp` | |
+| Xem thêm · 04 | Cận cạnh ngoài đế guốc khi người mẫu nhấc chân | `assets/lookbook/re-play/10.webp` | |
 
 ### Lookbook Wabi-Sabi
 
@@ -107,27 +98,36 @@ Các bảng Lookbook theo thứ tự hiển thị, từ trái sang phải và t�
 | Xem thêm · 09 | Sabi phối denim, góc nghiêng | `assets/lookbook/wabi-sabi/30.webp` | |
 | Xem thêm · 10 | Đôi Sabi trên bục sáng | `assets/lookbook/wabi-sabi/34.webp` | |
 
-### Lookbook Mộc Re:Play
+### Lookbook Dấu Ấn Nam Phương
 
 | Vị trí | Nội dung ảnh hiện tại | Tệp hiện tại | Ảnh mới |
 | --- | --- | --- | --- |
-| Hiện ngay · 01 | Re:Play phối áo khoác đen và ống chân cao | `assets/lookbook/re-play/1.webp` | |
-| Hiện ngay · 02 | Cận đế xuồng Re:Play và hình vẽ trên gỗ | `assets/lookbook/re-play/2.webp` | |
-| Hiện ngay · 03 | Re:Play phối áo yếm đen và phụ kiện kim loại | `assets/lookbook/re-play/5.webp` | |
-| Xem thêm · 01 | Re:Play phối áo lưới đen và túi nhỏ | `assets/lookbook/re-play/3.webp` | |
-| Xem thêm · 02 | Cận Re:Play và ống chân đen | `assets/lookbook/re-play/4.webp` | |
-| Xem thêm · 03 | Re:Play phối đồ Cyber-Goth, góc ba phần tư | `assets/lookbook/re-play/9.webp` | |
-| Xem thêm · 04 | Cận cạnh ngoài đế guốc khi người mẫu nhấc chân | `assets/lookbook/re-play/10.webp` | |
+| Hiện ngay · 01 | Uy Linh Mộc phối váy trắng xếp tầng | `assets/lookbook/nam-phuong/51.webp` | |
+| Hiện ngay · 02 | Cận họa tiết khắc trên đế gỗ nâu của Uy Linh Mộc | `assets/lookbook/nam-phuong/58.webp` | |
+| Hiện ngay · 03 | Uyển Mộc phối váy hồng và áo kem | `assets/lookbook/nam-phuong/3.webp` | |
+| Hiện ngay · 04 | Cận đôi Uyển Mộc với quai hoa văn | `assets/lookbook/nam-phuong/8.webp` | |
+| Xem thêm · 01 | Uy Linh Mộc nhìn nghiêng cùng váy trắng | `assets/lookbook/nam-phuong/52.webp` | |
+| Xem thêm · 02 | Dáng đế Uy Linh Mộc khi người mẫu nhấc chân | `assets/lookbook/nam-phuong/53.webp` | |
+| Xem thêm · 03 | Người mẫu ngồi thấp khi mang Uy Linh Mộc | `assets/lookbook/nam-phuong/54.webp` | |
+| Xem thêm · 04 | Cận đế gỗ nâu và quai trắng của Uy Linh Mộc | `assets/lookbook/nam-phuong/55.webp` | |
+| Xem thêm · 05 | Uy Linh Mộc dưới gấu váy trắng khi bước đi | `assets/lookbook/nam-phuong/56.webp` | |
+| Xem thêm · 06 | Uy Linh Mộc phối váy trắng, dáng đứng tựa tường | `assets/lookbook/nam-phuong/57.webp` | |
+| Xem thêm · 07 | Người mẫu mang Uyển Mộc ngồi cạnh bình hoa | `assets/lookbook/nam-phuong/1.webp` | |
+| Xem thêm · 08 | Uyển Mộc nhìn nghiêng khi người mẫu nhấc chân | `assets/lookbook/nam-phuong/2.webp` | |
+| Xem thêm · 09 | Cận đôi Uyển Mộc khi mang với váy hồng | `assets/lookbook/nam-phuong/4.webp` | |
+| Xem thêm · 10 | Uyển Mộc, tư thế ngồi cạnh bục hồng | `assets/lookbook/nam-phuong/5.webp` | |
+| Xem thêm · 11 | Uyển Mộc, tư thế ngồi trên bục sáng | `assets/lookbook/nam-phuong/6.webp` | |
+| Xem thêm · 12 | Uyển Mộc phối váy hồng xếp tầng, dáng đứng | `assets/lookbook/nam-phuong/7.webp` | |
 
 ## Chi tiết sản phẩm
 
 | Vị trí | Ảnh hiện tại | Ảnh mới |
 | --- | --- | --- |
 | Re:Play · ảnh chính trang `#/re-play` | `assets/san-pham/re-play.webp` · 1222 × 864 | |
-| Uy Linh Mộc · ảnh chính trang `#/uy-linh-moc` | `assets/san-pham/uy-linh-moc.webp` · 1222 × 864 | |
-| Uyển Mộc · ảnh chính trang `#/uyen-moc` | `assets/san-pham/uyen-moc.webp` · 864 × 1220 | |
 | Wabi · ảnh chính trang `#/wabi` | `assets/san-pham/wabi.webp` · 1050 × 742 | |
 | Sabi · ảnh chính trang `#/sabi` | `assets/san-pham/sabi.webp` · 864 × 1222 | |
+| Uy Linh Mộc · ảnh chính trang `#/uy-linh-moc` | `assets/san-pham/uy-linh-moc.webp` · 1222 × 864 | |
+| Uyển Mộc · ảnh chính trang `#/uyen-moc` | `assets/san-pham/uyen-moc.webp` · 864 × 1220 | |
 
 ## Giỏ hàng
 
@@ -176,15 +176,15 @@ Các ảnh bài viết lấy từ dữ liệu xuất bản trong Google Sheet. N
 | Quản trị · biểu tượng tab trình duyệt | Hình vuông nâu bo góc, SVG nhúng trong `quantrivien/index.html` | |
 | Báo cáo · biểu tượng tab trình duyệt | `assets/bieutuong.webp` | |
 | Báo cáo · ảnh bìa ở slide “Mở đầu” | `assets/bia.webp` · 1800 × 684 | |
-| Báo cáo · slide “Nhận diện và sản phẩm”, thẻ Dấu Ấn Nam Phương | `assets/san-pham/uy-linh-moc.webp` | |
-| Báo cáo · slide “Nhận diện và sản phẩm”, thẻ Wabi-Sabi | `assets/san-pham/wabi.webp` | |
 | Báo cáo · slide “Nhận diện và sản phẩm”, thẻ Mộc Re:Play | `assets/san-pham/re-play.webp` | |
+| Báo cáo · slide “Nhận diện và sản phẩm”, thẻ Wabi-Sabi | `assets/san-pham/wabi.webp` | |
+| Báo cáo · slide “Nhận diện và sản phẩm”, thẻ Dấu Ấn Nam Phương | `assets/san-pham/uy-linh-moc.webp` | |
 | Báo cáo · slide “Minh chứng”, thẻ Website | `assets/san-pham/sabi.webp` | |
 | Báo cáo · hộp phóng ảnh | Dùng ảnh được bấm trong bốn thẻ sản phẩm và Website ở trên | |
 
 ## Đồ họa tạo bằng mã và tư liệu chưa dùng
 
-- **Vòng xoay Trang chủ và Xưởng Thử Đồ 360°** dùng các mô hình `re-play.glb`, `uy-linh-moc.glb`, `uyen-moc.glb`, `wabi.glb` và `sabi.glb` trong `assets/showcase/`. Vòng xoay còn dùng ảnh môi trường `assets/showcase/studio_small_03_1k.hdr` cho ánh sáng 3D. Quai trong Xưởng được vẽ bằng mã.
+- **Vòng xoay Trang chủ và Xưởng Thử Đồ 360°** dùng các mô hình `re-play.glb`, `wabi.glb`, `sabi.glb`, `uy-linh-moc.glb` và `uyen-moc.glb` trong `assets/showcase/`. Vòng xoay còn dùng ảnh môi trường `assets/showcase/studio_small_03_1k.hdr` cho ánh sáng 3D. Quai trong Xưởng được vẽ bằng mã.
 - **Biểu tượng** ở dock, điều hướng, ưu điểm sản phẩm, giới thiệu Xưởng, liên hệ, chân trang và màn hình quản trị là SVG trong mã. Dải lụa trên trang, lớp vân hạt ở quản trị và báo cáo, cùng các biểu đồ báo cáo cũng được tạo bằng mã.
 - **Tệp chưa gắn vào giao diện cố định** gồm `assets/bia-nho.webp` và `assets/placeholder.png`. Trang Trạm trải nghiệm & Workshop DIY chưa có ô ảnh.
 - **Ảnh nguồn trong `data/` chưa đưa lên website:** bộ ảnh workshop (`data/[GÓT MỘC] Ảnh website /workshop1/`, `workshop2/`) và ảnh minh họa `data/[GÓT MỘC] Ảnh website /Cẩm nang phối đồ/Gemini_Generated_Image_rnteenrnteenrnte.png`.

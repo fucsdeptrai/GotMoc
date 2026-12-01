@@ -1,9 +1,11 @@
 """Bake one product blend and export a self-contained showcase GLB.
 
-blender -b input.blend -t 4 -P scripts/bake-showcase.py -- output.glb [preview-dir]
+blender -b input.blend -t 4 -P scripts/bake-showcase.py -- output.glb [preview-dir] [--save-blend path]
 """
 from bisect import bisect_right
+from collections import Counter, defaultdict
 from itertools import accumulate
+import argparse
 import math
 from pathlib import Path
 from random import Random
@@ -12,7 +14,7 @@ import sys
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from mathutils.geometry import barycentric_transform
+from mathutils.geometry import barycentric_transform, delaunay_2d_cdt
 
 
 BAKE_UV = "Showcase bake"
@@ -106,7 +108,7 @@ def bake_pass(obj, materials, name, size, bake_type):
     return image
 
 
-def bake_object(obj):
+def bake_object(obj, *, resolution=None):
     layers = [shader_layers(surface_for(material)) for material in obj.data.materials if material]
     blended = any(len(group) > 1 for group in layers)
     shaders = [shader for group in layers for shader in group]
@@ -149,6 +151,7 @@ def bake_object(obj):
     size = 1536 if length >= 12 else 768 if length >= 3 else 512
     if obj.name.startswith(("02 · Quai gấm trắng", "02 · Quai gấm chuyển màu")):
         size = 1536
+    size = resolution if resolution is not None else size
     maps = {}
     for needed, name, kind in (
         (needs_base, "Base Color", "EMIT"),
@@ -296,7 +299,7 @@ def finish_sabi_denim(band, fringe):
     weave.inputs["Distortion"].default_value = 1.6
     tree.links.new(uv.outputs[0], weave.inputs["Vector"])
 
-    # Recolor the warm stripe in the scan to a subdued blue-gray seam.
+    # Recolor the warm stripe in the scan to a muted beige seam like faded thread.
     scan = shader.inputs["Base Color"].links[0].from_socket
     channels = tree.nodes.new("ShaderNodeSeparateColor")
     tree.links.new(scan, channels.inputs[0])
@@ -315,7 +318,7 @@ def finish_sabi_denim(band, fringe):
     tint = tree.nodes.new("ShaderNodeMixRGB")
     tint.blend_type = "MULTIPLY"
     tint.inputs[0].default_value = 1
-    tint.inputs[2].default_value = (.33, .42, .51, 1)
+    tint.inputs[2].default_value = (.87, .74, .57, 1)
     tree.links.new(luminance.outputs[0], tint.inputs[1])
     denim_color = tree.nodes.new("ShaderNodeMixRGB")
     tree.links.new(stripe.outputs["Result"], denim_color.inputs[0])
@@ -324,8 +327,8 @@ def finish_sabi_denim(band, fringe):
 
     thread_value = tree.nodes.new("ShaderNodeMath")
     thread_value.operation = "MULTIPLY_ADD"
-    thread_value.inputs[1].default_value = .29
-    thread_value.inputs[2].default_value = .78
+    thread_value.inputs[1].default_value = .18
+    thread_value.inputs[2].default_value = .87
     tree.links.new(weave.outputs["Fac"], thread_value.inputs[0])
     cloth = tree.nodes.new("ShaderNodeMixRGB")
     cloth.blend_type = "MULTIPLY"
@@ -341,10 +344,11 @@ def finish_sabi_denim(band, fringe):
     tree.links.new(weave.outputs["Fac"], fibers.inputs["Height"])
     tree.links.new(fibers.outputs[0], shader.inputs["Normal"])
 
-    for link in list(shader.inputs["Metallic"].links):
-        tree.links.remove(link)
-    shader.inputs["Metallic"].default_value = 0
-    shader.inputs["Roughness"].default_value = .88
+    for name, value in (("Metallic", 0), ("Roughness", .88)):
+        socket = shader.inputs[name]
+        for link in list(socket.links):
+            tree.links.remove(link)
+        socket.default_value = value
     shader.inputs["Specular IOR Level"].default_value = .18
     shader.inputs["Sheen Tint"].default_value = (.22, .30, .4, 1)
     shader.inputs["Sheen Roughness"].default_value = .82
@@ -352,12 +356,12 @@ def finish_sabi_denim(band, fringe):
     # Keep each thread anchored at its original cut edge, with tapered loose ends.
     random = Random(42)
     fringe.data.bevel_depth = .014
-    fringe.data.bevel_resolution = 2
+    fringe.data.bevel_resolution = 0
     for strand in fringe.data.splines:
         root = strand.points[0].co.to_3d()
-        length = random.uniform(1.45, 2.35)
-        sideways = random.uniform(-.064, .064)
-        lift = random.uniform(-.04, .1)
+        length = random.uniform(.95, 1.46)
+        sideways = random.uniform(-.045, .045)
+        lift = random.uniform(-.03, .06)
         for index, point in enumerate(strand.points):
             t = index / (len(strand.points) - 1)
             location = root + (point.co.to_3d() - root) * length
@@ -366,69 +370,200 @@ def finish_sabi_denim(band, fringe):
             point.radius = (1 - .83 * t) * random.uniform(.8, 1.2)
 
 
-def make_sabi_patch_stitches(band, edge_material):
-    # Follow the denim side of each join in the 690 × 940 source scan.
-    paths = [
-        [(188, 12), (217, 94), (239, 177), (259, 253), (285, 314), (321, 346),
-         (372, 355), (430, 359), (490, 360), (535, 367)],
-        [(548, 12), (525, 65), (517, 115), (519, 166), (506, 210), (507, 225),
-         (532, 245), (558, 270), (565, 304), (565, 342), (580, 380)],
-        [(8, 429), (60, 432), (119, 431), (185, 440), (246, 450), (312, 457),
-         (370, 461), (417, 445), (461, 425), (517, 407)],
-        [(17, 604), (63, 615), (112, 631), (162, 649), (199, 669), (215, 697),
-         (221, 732), (220, 770), (228, 811), (246, 863), (267, 919)],
-        [(477, 448), (484, 482), (497, 517), (501, 550), (502, 580), (516, 613),
-         (538, 641), (573, 667), (609, 685), (652, 713), (682, 727)],
-        [(245, 751), (274, 747), (308, 747), (334, 737), (350, 705), (360, 671),
-         (380, 638), (411, 621), (440, 599), (460, 577)],
+def sabi_patch_layout():
+    # Trace the cut edges in the 690 × 940 denim scan, using shared junctions.
+    junctions = {
+        "top_left": (0, 0), "top_middle": (185, 0), "top_right": (541, 0), "right_top": (689, 0),
+        "left": (0, 458), "left_lower": (0, 570), "right": (689, 455), "right_lower": (689, 751),
+        "bottom_left": (0, 939), "bottom_middle": (293, 939), "bottom_right": (689, 939),
+        "a": (243, 211), "b": (570, 401), "c": (454, 450), "d": (251, 731),
+        "e": (476, 580), "f": (104, 447),
+    }
+    joins = {
+        ("top_middle", "a"): [(210, 78), (221, 135), (235, 181)],
+        ("a", "f"): [(207, 240), (170, 275), (155, 319), (121, 372)],
+        ("a", "b"): [(258, 265), (274, 318), (304, 357), (344, 375), (399, 387), (467, 395)],
+        ("top_right", "b"): [(523, 47), (504, 112), (507, 163), (493, 221), (511, 239),
+                             (540, 250), (552, 290), (550, 334), (558, 375)],
+        ("b", "right"): [(610, 425), (651, 444)],
+        ("b", "c"): [(527, 418), (486, 433)],
+        ("left", "f"): [(24, 449), (72, 445)],
+        ("f", "c"): [(183, 451), (264, 463), (331, 469), (392, 476), (420, 465)],
+        ("c", "e"): [(463, 476), (476, 515), (463, 536), (475, 556)],
+        ("e", "right_lower"): [(489, 620), (506, 667), (527, 685), (565, 692), (607, 711), (649, 729)],
+        ("left_lower", "d"): [(45, 583), (113, 600), (164, 621), (211, 633), (233, 665), (249, 707)],
+        ("d", "e"): [(294, 727), (325, 735), (339, 718), (361, 656), (380, 629),
+                     (418, 615), (434, 593)],
+        ("d", "bottom_middle"): [(248, 762), (259, 805), (275, 850), (288, 901)],
+    }
+    patches = [
+        ("top_left", "top_middle", "a", "f", "left"),
+        ("top_middle", "top_right", "b", "a"),
+        ("top_right", "right_top", "right", "b"),
+        ("a", "b", "c", "f"),
+        ("left", "f", "c", "e", "d", "left_lower"),
+        ("b", "right", "right_lower", "e", "c"),
+        ("left_lower", "d", "bottom_middle", "bottom_left"),
+        ("d", "e", "right_lower", "bottom_right", "bottom_middle"),
     ]
+
+    def edge(start, end):
+        interior = joins.get((start, end))
+        if interior is None:
+            interior = list(reversed(joins.get((end, start), [])))
+        return [Vector(point) for point in [junctions[start], *interior, junctions[end]]]
+
+    outlines = [[point for i, start in enumerate(patch)
+                 for point in edge(start, patch[(i + 1) % len(patch)])[:-1]]
+                for patch in patches]
+    return outlines, [edge(start, end) for start, end in joins]
+
+
+def sabi_denim_surface(band):
     mesh = band.data
     mesh.calc_loop_triangles()
     uv = mesh.uv_layers.active.uv
-    triangles = [triangle for triangle in mesh.loop_triangles if triangle.material_index == 0]
+    triangles = list(mesh.loop_triangles)
     points = [Vector((*uv[index].vector, 0)) for triangle in triangles for index in triangle.loops]
     faces = [(index, index + 1, index + 2) for index in range(0, len(points), 3)]
     lookup = BVHTree.FromPolygons(points, faces, all_triangles=True)
+    uv_by_vertex = {loop.vertex_index: uv[loop.index].vector for loop in mesh.loops}
+    edge_uses = Counter(loop.edge_index for loop in mesh.loops)
+    neighbors = defaultdict(list)
+    for edge in mesh.edges:
+        if edge_uses[edge.index] == 1:
+            a, b = edge.vertices
+            neighbors[a].append(b)
+            neighbors[b].append(a)
+    first = next(iter(neighbors))
+    boundary_vertices = [first]
+    previous, current = first, neighbors[first][0]
+    while current != first:
+        boundary_vertices.append(current)
+        following = next(vertex for vertex in neighbors[current] if vertex != previous)
+        previous, current = current, following
+    boundary = [Vector((uv_by_vertex[i].x * 689, (1 - uv_by_vertex[i].y) * 939)) for i in boundary_vertices]
+    if sum(a.cross(b) for a, b in zip(boundary, boundary[1:] + boundary[:1])) < 0:
+        boundary.reverse()
 
-    def on_denim(pixel, lift):
-        x, y = pixel
-        hit, _, index, _ = lookup.ray_cast(Vector((x / 689, 1 - y / 939, 1)), Vector((0, 0, -1)))
+    def sample(pixel):
+        u = min(.99998, max(.00002, pixel.x / 689))
+        v = min(.99998, max(.00002, 1 - pixel.y / 939))
+        hit, _, index, _ = lookup.ray_cast(Vector((u, v, 1)), Vector((0, 0, -1)))
         if index is None:
-            return None
+            hit, _, index, _ = lookup.find_nearest(Vector((u, v, 0)), .001)
+        if index is None:
+            raise ValueError(f"Sabi UV leaves the strap surface at {pixel}")
         triangle = triangles[index]
-        vertices = [mesh.vertices[vertex].co for vertex in triangle.vertices]
-        return barycentric_transform(hit, *points[index * 3:index * 3 + 3], *vertices) + triangle.normal * lift
+        source = points[index * 3:index * 3 + 3]
+        vertices = [mesh.vertices[vertex] for vertex in triangle.vertices]
+        location = barycentric_transform(hit, *source, *(vertex.co for vertex in vertices))
+        normal = barycentric_transform(hit, *source, *(vertex.normal for vertex in vertices)).normalized()
+        return location, normal
 
+    return sample, boundary
+
+
+def make_sabi_patches(band, outlines, sample, strap_boundary):
+    vertices, faces, texcoords = [], [], []
+    heights = (.104, .125, .109, .087, .113, .094, .103, .101)
+    # Interior grid points keep each cut piece conforming to the old strap arch.
+    grid = [Vector((x, y)) for y in range(12, 939, 18) for x in range(12, 689, 18)]
+    for outline, height in zip(outlines, heights):
+        center = sum(outline, Vector((0, 0))) / len(outline)
+        # Leave an opening of a few scan pixels so the cut edges read at web scale.
+        inset = [point.lerp(center, .014) for point in outline]
+        boundary = []
+        for i, start in enumerate(inset):
+            end = inset[(i + 1) % len(inset)]
+            count = max(1, math.ceil((end - start).length / 21))
+            boundary.extend(start.lerp(end, j / count) for j in range(count))
+        patch_face = list(range(len(boundary)))
+        strap_face = list(range(len(boundary), len(boundary) + len(strap_boundary)))
+        coords, _, triangles, _, _, source_faces = delaunay_2d_cdt(
+            boundary + strap_boundary + grid, [], [patch_face, strap_face], 1, .0001, True,
+        )
+        triangles = [triangle for triangle, sources in zip(triangles, source_faces) if len(sources) == 2]
+        used = {index for triangle in triangles for index in triangle}
+        indices = {}
+        normals = {}
+        for index in sorted(used):
+            pixel = coords[index]
+            location, normal = sample(pixel)
+            indices[index] = len(vertices)
+            normals[index] = normal
+            vertices.append(location + normal * height)
+            texcoords.append((pixel.x / 689, 1 - pixel.y / 939))
+        for triangle in triangles:
+            a, b, c = (indices[index] for index in triangle)
+            if (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a]).dot(normals[triangle[0]]) < 0:
+                b, c = c, b
+            faces.append((a, b, c))
+
+    name = "02b · Tám mảnh denim cắt ghép"
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    uv = mesh.uv_layers.new(name=band.data.uv_layers.active.name)
+    uv.active_render = True
+    for loop in mesh.loops:
+        uv.uv[loop.index].vector = texcoords[loop.vertex_index]
+    for face in mesh.polygons:
+        face.use_smooth = True
+
+    rim = bpy.data.materials.new("Mép cắt denim xanh xám")
+    rim.use_nodes = True
+    shader = shader_layers(surface_for(rim))[0]
+    shader.inputs["Base Color"].default_value = (.135, .176, .226, 1)
+    shader.inputs["Roughness"].default_value = .89
+    mesh.materials.append(band.data.materials[0])
+    mesh.materials.append(rim)
+    patches = bpy.data.objects.new(name, mesh)
+    band.users_collection[0].objects.link(patches)
+    patches.matrix_world = band.matrix_world
+    thickness = patches.modifiers.new("Độ dày từng mảnh vải", "SOLIDIFY")
+    thickness.thickness = .069
+    thickness.offset = -1
+    thickness.use_rim_only = True
+    thickness.material_offset_rim = 1
+
+    # Reuse the fitted lower band as a continuous lining beneath the cut pieces.
+    band.data.materials[0] = band.data.materials[1]
+    lining = band.modifiers.new("Lưới lót nhẹ cho web", "DECIMATE")
+    lining.ratio = .30
+    band.modifiers.move(len(band.modifiers) - 1, 0)
+    return patches
+
+
+def make_sabi_patch_stitches(band, edge_material, paths, sample):
     thread = edge_material.copy()
-    thread.name = "Chỉ xanh xám ghép denim"
+    thread.name = "Chỉ lanh bạc màu ghép denim"
     shader = shader_layers(surface_for(thread))[0]
-    shader.inputs["Base Color"].default_value = (.27, .34, .41, 1)
+    shader.inputs["Base Color"].default_value = (.44, .39, .29, 1)
     shader.inputs["Roughness"].default_value = .92
     curve = bpy.data.curves.new(thread.name, "CURVE")
     curve.dimensions = "3D"
-    curve.bevel_depth = .023
-    curve.bevel_resolution = 2
+    curve.bevel_depth = .016
+    curve.bevel_resolution = 0
     curve.materials.append(thread)
 
-    for path in paths:
-        pixels = [Vector(pixel) for pixel in path]
+    for pixels in paths:
         lengths = list(accumulate(((b - a).length for a, b in zip(pixels, pixels[1:])), initial=0))
-        for distance in range(5, int(lengths[-1]) - 8, 14):
-            samples = []
-            for offset, lift in ((0, .005), (4, .024), (8, .005)):
-                position = distance + offset
-                segment = bisect_right(lengths, position) - 1
-                fraction = (position - lengths[segment]) / (lengths[segment + 1] - lengths[segment])
-                samples.append(on_denim(pixels[segment].lerp(pixels[segment + 1], fraction), lift))
-            if any(sample is None for sample in samples):
-                continue
+        for distance in range(6, int(lengths[-1]) - 8, 16):
             stitch = curve.splines.new("POLY")
             stitch.points.add(2)
-            for point, sample, radius in zip(stitch.points, samples, (.55, 1, .55)):
-                point.co = (*sample, 1)
+            for point, offset, lift, radius in zip(stitch.points, (0, 4, 8), (.103, .141, .103), (.65, 1, .65)):
+                position = distance + offset
+                segment = bisect_right(lengths, position) - 1
+                direction = pixels[segment + 1] - pixels[segment]
+                fraction = (position - lengths[segment]) / direction.length
+                lateral = Vector((-direction.y, direction.x)).normalized()
+                pixel = pixels[segment] + direction * fraction + lateral * (offset - 4)
+                location, normal = sample(pixel)
+                point.co = (*(location + normal * lift), 1)
                 point.radius = radius
 
-    stitches = bpy.data.objects.new("Đường chỉ ghép mảng denim", curve)
+    stitches = bpy.data.objects.new("Đường chỉ ghép tám mảnh denim", curve)
     band.users_collection[0].objects.link(stitches)
     stitches.matrix_world = band.matrix_world
     return stitches
@@ -454,7 +589,11 @@ def preview(objects, path):
 
 
 def main():
-    output, *preview_dirs = sys.argv[sys.argv.index("--") + 1:]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("preview_dir", nargs="?", type=Path)
+    parser.add_argument("--save-blend", type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
@@ -472,33 +611,46 @@ def main():
         if obj.type in {"MESH", "CURVE", "EMPTY"} and not obj.hide_render and not obj.name.startswith("Nền"):
             objects.append(obj)
 
-    if preview_dirs:
-        preview(objects, Path(preview_dirs[0]) / f"{Path(output).stem}-blender-original.png")
+    if args.preview_dir:
+        preview(objects, args.preview_dir / f"{args.output.stem}-blender-original.png")
         scene.cycles.samples = 8
     band = scene.objects.get("02 · Quai denim chắp vá")
     fringe = scene.objects.get("06 · Sợi tưa mép denim")
-    if band and fringe:
-        finish_sabi_denim(band, fringe)
     edge_stitches = scene.objects.get("03 · Đường may mép quai")
-    if band and edge_stitches:
-        edge_stitches.data.bevel_depth = .019
+    patches = None
+    if band and fringe and edge_stitches:
+        finish_sabi_denim(band, fringe)
+        outlines, paths = sabi_patch_layout()
+        sample, strap_boundary = sabi_denim_surface(band)
+        patches = make_sabi_patches(band, outlines, sample, strap_boundary)
+        old_stitches = scene.objects.get("Mũi chỉ theo đường ghép denim")
+        if old_stitches in objects:
+            old_stitches.hide_set(True)
+            old_stitches.hide_render = True
+            objects.remove(old_stitches)
+        edge_stitches.data.bevel_depth = .017
+        edge_stitches.data.bevel_resolution = 0
         edge_material = edge_stitches.data.materials[0]
         edge_shader = shader_layers(surface_for(edge_material))[0]
-        edge_shader.inputs["Base Color"].default_value = (.68, .60, .46, 1)
-        objects.append(make_sabi_patch_stitches(band, edge_material))
+        edge_shader.inputs["Base Color"].default_value = (.61, .54, .42, 1)
+        objects.extend((patches, make_sabi_patch_stitches(band, edge_material, paths, sample)))
 
     surface_materials = {material for obj in objects if obj.type == "MESH"
                          for material in obj.data.materials if material}
     for material in surface_materials:
         finish_surface(material)
+    if args.save_blend:
+        select(objects)
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.save_blend))
     for obj in objects:
         if obj.type == "MESH" and obj.data.materials:
-            bake_object(obj)
-    if preview_dirs:
-        preview(objects, Path(preview_dirs[0]) / f"{Path(output).stem}-blender-baked.png")
+            bake_object(obj, resolution=1024 if obj == patches else None)
+    if args.preview_dir:
+        preview(objects, args.preview_dir / f"{args.output.stem}-blender-baked.png")
 
     select(objects)
-    bpy.ops.export_scene.gltf(filepath=output, export_format="GLB", use_selection=True,
+    bpy.ops.export_scene.gltf(filepath=str(args.output), export_format="GLB", use_selection=True,
                               export_animations=False, export_image_format="AUTO")
 
 
