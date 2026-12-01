@@ -14,12 +14,9 @@
   }
 
   function loadShowcase() {
-    loadLocalShowcaseAssets().then(() => {
-      const script = document.createElement("script");
-      script.src = "vong-xoay.js";
-      script.addEventListener("error", showLoadError, { once: true });
-      document.head.append(script);
-    }, showLoadError);
+    loadLocalShowcaseAssets()
+      .then(() => loadSiteScript("vong-xoay.js"))
+      .catch(showLoadError);
   }
 
   if (!("IntersectionObserver" in window)) {

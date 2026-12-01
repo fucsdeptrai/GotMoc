@@ -14,10 +14,32 @@
   <script defer src="cau-hinh.js"></script>
   <script defer src="du-lieu.js"></script>
   <script defer src="noi-dung.js"></script>
-  <script defer src="site.js"></script>
-  <script defer src="dich-vu.js"></script>
-  <script defer src="trang-chu.js"></script>
-  <script defer src="dock.js"></script>
+  <link rel="preload" href="site.js" as="script">
+  <script>
+    function loadSiteScript(src, retry = true) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        // A failed preload can be reused by WebKit for the rest of this page.
+        script.src = !retry && /^https?:$/.test(location.protocol) ? src + "?retry=1" : src;
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          if (retry) setTimeout(() => resolve(loadSiteScript(src, false)), 750);
+          else reject(new Error("Không thể tải " + src));
+        };
+        document.head.append(script);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        await loadSiteScript("site.js");
+        await Promise.all(["dich-vu.js", "trang-chu.js", "dock.js"].map(src => loadSiteScript(src)));
+      } catch (error) {
+        console.error(error);
+      }
+    });
+  </script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>

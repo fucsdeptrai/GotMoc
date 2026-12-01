@@ -5,6 +5,7 @@ import {
   Box3, CatmullRomCurve3, Group, LatheGeometry, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, ShaderChunk, Spherical, Vector2, Vector3,
   type Material, type Object3D
 } from "three";
+import { retryAssetLoad } from "../retryAssetLoad";
 
 const localAssets = (window as Window & { gotMocShowcaseAssets?: Record<string, string> }).gotMocShowcaseAssets;
 
@@ -196,7 +197,7 @@ type SceneProps = {
 };
 
 function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onResetFocus, onReady }: SceneProps) {
-  const models = useGLTF(MODEL_PATHS, false, true);
+  const models = useGLTF(MODEL_PATHS, false, true, retryAssetLoad);
   const plinths = useMemo(createPlinths, []);
   const { camera, gl, size, invalidate } = useThree();
   const anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
@@ -383,7 +384,7 @@ export function ClogStage3D({ onUnavailable, ...sceneProps }: SceneProps & { onU
         }}
       >
         <Suspense fallback={null}>
-          <Environment files={STUDIO_ENVIRONMENT_PATH} environmentIntensity={.3} />
+          <Environment files={STUDIO_ENVIRONMENT_PATH} environmentIntensity={.3} extensions={retryAssetLoad} />
           <Scene {...sceneProps} />
         </Suspense>
       </Canvas>

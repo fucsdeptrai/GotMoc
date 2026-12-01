@@ -1,6 +1,7 @@
 import * as Three from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { retryAssetLoad } from "./retryAssetLoad";
 
 const SOLES = [
   {
@@ -364,6 +365,7 @@ function createPreview(stage, state, renderer, motion) {
   const scene = new Three.Scene();
   const camera = new Three.PerspectiveCamera(30, 1, .5, 500);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  retryAssetLoad(loader);
   const pairs = new Map();
   const display = new Three.Group();
   const framing = new Three.Sphere(new Three.Vector3(0, 3.5, 0), 19);

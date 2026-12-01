@@ -37,16 +37,9 @@ function focusRouteTarget(target) {
 
 function loadLocalShowcaseAssets() {
   if (location.protocol !== "file:" || window.gotMocShowcaseAssets) return Promise.resolve();
-  localShowcaseAssets ??= new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "assets/showcase/du-lieu-cuc-bo.js";
-    script.addEventListener("load", resolve, { once: true });
-    script.addEventListener("error", () => {
-      localShowcaseAssets = undefined;
-      script.remove();
-      reject(new Error("Không thể đọc dữ liệu 3D cục bộ."));
-    }, { once: true });
-    document.head.append(script);
+  localShowcaseAssets ??= loadSiteScript("assets/showcase/du-lieu-cuc-bo.js").catch(error => {
+    localShowcaseAssets = undefined;
+    throw error;
   });
   return localShowcaseAssets;
 }
@@ -97,12 +90,9 @@ function route() {
 
   if (activePath === "thiet-ke" && !atelierRequested) {
     atelierRequested = true;
-    const script = document.createElement("script");
-    script.src = "atelier.js";
-    script.addEventListener("error", () => {
+    loadSiteScript("atelier.js").catch(() => {
       document.getElementById("atStage").classList.add("nogl");
     });
-    document.head.append(script);
   }
 
   if (previousPage) {
