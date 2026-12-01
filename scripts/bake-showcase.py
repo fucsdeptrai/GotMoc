@@ -6,6 +6,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from itertools import accumulate
 import argparse
+import json
 import math
 from pathlib import Path
 from random import Random
@@ -287,6 +288,20 @@ def finish_surface(material):
     shader.inputs["Sheen Roughness"].default_value = .85
 
 
+def uyen_moc_palette(tree, coordinate):
+    palette = tree.nodes.new("ShaderNodeValToRGB")
+    palette.label = "Xanh phấn chuyển hồng cánh hoa"
+    palette.color_ramp.interpolation = "EASE"
+    palette.color_ramp.elements[0].position = .07
+    palette.color_ramp.elements[0].color = (.43, .65, .70, 1)
+    palette.color_ramp.elements[1].position = .93
+    palette.color_ramp.elements[1].color = (.87, .40, .46, 1)
+    palette.color_ramp.elements.new(.50).color = (.66, .59, .67, 1)
+    tree.links.new(coordinate, palette.inputs["Fac"])
+
+    return palette.outputs["Color"]
+
+
 def finish_uyen_moc_colors(sole, band, folded_edge, stitches, heel_pad):
     material = band.data.materials[0]
     tree = material.node_tree
@@ -297,15 +312,7 @@ def finish_uyen_moc_colors(sole, band, folded_edge, stitches, heel_pad):
     # Use the textile's UV direction so the rear stays blue on both sides.
     uv_axes = tree.nodes.new("ShaderNodeSeparateXYZ")
     tree.links.new(metallic_scan.inputs["Vector"].links[0].from_socket, uv_axes.inputs[0])
-    palette = tree.nodes.new("ShaderNodeValToRGB")
-    palette.label = "Xanh phấn chuyển hồng cánh hoa"
-    palette.color_ramp.interpolation = "EASE"
-    palette.color_ramp.elements[0].position = .07
-    palette.color_ramp.elements[0].color = (.43, .65, .70, 1)
-    palette.color_ramp.elements[1].position = .93
-    palette.color_ramp.elements[1].color = (.87, .40, .46, 1)
-    palette.color_ramp.elements.new(.50).color = (.66, .59, .67, 1)
-    tree.links.new(uv_axes.outputs["X"], palette.inputs["Fac"])
+    palette = uyen_moc_palette(tree, uv_axes.outputs["X"])
 
     # Restore fine petal contours from the scan without inheriting its hue.
     photo = next(node for node in tree.nodes if node.type == "TEX_IMAGE"
@@ -321,7 +328,7 @@ def finish_uyen_moc_colors(sole, band, folded_edge, stitches, heel_pad):
     cloth = tree.nodes.new("ShaderNodeMixRGB")
     cloth.blend_type = "MULTIPLY"
     cloth.inputs[0].default_value = 1
-    tree.links.new(palette.outputs["Color"], cloth.inputs[1])
+    tree.links.new(palette, cloth.inputs[1])
     tree.links.new(weave_tone.outputs["Result"], cloth.inputs[2])
 
     mask = tree.nodes.new("ShaderNodeMapRange")
@@ -353,37 +360,16 @@ def finish_uyen_moc_colors(sole, band, folded_edge, stitches, heel_pad):
 
     wood = sole.data.materials[0]
     tree = wood.node_tree
-    _, inlay = shader_layers(surface_for(wood))
-    inlay_scans = [node for node in tree.nodes if node.type == "TEX_IMAGE" and node.image
-                   and node.image.name in {"uyen-kham-tre-mau", "uyen-kham-tre-noi"}]
-    inlay_uv = tree.nodes.new("ShaderNodeVectorMath")
-    inlay_uv.label = "Khảm tre thu gọn"
-    inlay_uv.operation = "MULTIPLY_ADD"
-    scale = (1 / .82, 1 / .83, 1)
-    inlay_uv.inputs[1].default_value = scale
-    inlay_uv.inputs[2].default_value = (.46 * (1 - scale[0]), .13 * (1 - scale[1]), 0)
-    tree.links.new(inlay_scans[0].inputs["Vector"].links[0].from_socket, inlay_uv.inputs[0])
-    for scan in inlay_scans:
-        scan.extension = "CLIP"
-        tree.links.new(inlay_uv.outputs["Vector"], scan.inputs["Vector"])
-
+    surface = surface_for(wood)
+    wood_shader, _ = shader_layers(surface)
     layer_mix = tree.nodes["Mix (Legacy).002"]
     wood_tint = tree.nodes.new("ShaderNodeMixRGB")
     wood_tint.label = "Gỗ be đào sáng"
     wood_tint.inputs[0].default_value = .41
     wood_tint.inputs[2].default_value = (.93, .65, .48, 1)
     copy_input(tree, layer_mix.inputs[1], wood_tint.inputs[1])
-    tree.links.new(wood_tint.outputs["Color"], layer_mix.inputs[1])
-
-    pearl = tree.nodes.new("ShaderNodeMixRGB")
-    pearl.label = "Ánh khảm ngọc sáng"
-    pearl.inputs[0].default_value = .36
-    pearl.inputs[2].default_value = (.67, .78, .79, 1)
-    copy_input(tree, layer_mix.inputs[2], pearl.inputs[1])
-    tree.links.new(pearl.outputs["Color"], layer_mix.inputs[2])
-    tree.links.new(pearl.outputs["Color"], tree.nodes["Mix (Legacy).003"].inputs[1])
-    inlay.inputs["Metallic"].default_value = .28
-    inlay.inputs["Coat Weight"].default_value = .32
+    tree.links.new(wood_tint.outputs["Color"], tree.nodes["Mix (Legacy).004"].inputs[1])
+    tree.links.new(wood_shader.outputs[0], surface)
 
     lining = band.data.materials[1]
     shader_layers(surface_for(lining))[0].inputs["Base Color"].default_value = (.47, .242, .262, 1)
@@ -435,6 +421,110 @@ def refine_uyen_moc_heel(sole, heel_pad):
         obj.data.update()
         bevel = next(modifier for modifier in obj.modifiers if modifier.type == "BEVEL")
         bevel.width = bevel_width
+
+
+def make_uyen_moc_heel_applique(sole):
+    # The outlines follow the packed bamboo scan, with minor scan specks removed.
+    outline_path = Path(__file__).with_name("uyen-moc-bamboo-outline.json")
+    outlines = json.loads(outline_path.read_text())
+    coords, faces = [], []
+    for outline in outlines:
+        start = len(coords)
+        coords.extend(Vector(point) for point in outline["uv"])
+        faces.append(list(range(start, len(coords))))
+    coords.extend(Vector((u / 8, v / 10)) for u in range(1, 8) for v in range(1, 10))
+    uv, _, triangles, _, _, regions = delaunay_2d_cdt(coords, [], faces, 1, .00001, True)
+    triangles = [triangle for triangle, region in zip(triangles, regions)
+                 if len(region) == 1 and not outlines[region[0]]["hole"]]
+    used = sorted({index for triangle in triangles for index in triangle})
+
+    bpy.context.view_layer.update()
+    surface = BVHTree.FromObject(sole, bpy.context.evaluated_depsgraph_get())
+    coords, faces, texture_uv = [], [], []
+    for side in (-1, 1):
+        indices, normals = {}, {}
+        for index in used:
+            u, v = uv[index]
+            origin = Vector((-11.68 + 3.42 * u, side * 10, .68 + 4.90 * v))
+            hit, normal, _, _ = surface.ray_cast(origin, Vector((0, -side, 0)), 10)
+            if hit is None:
+                raise ValueError(f"Miếng tre Uyển Mộc vượt biên gót tại {u:.3f}, {v:.3f}")
+            indices[index] = len(coords)
+            normals[index] = normal
+            coords.append(hit + normal * .086)
+            texture_uv.append((u, v))
+        for triangle in triangles:
+            a, b, c = (indices[index] for index in triangle)
+            if (coords[b] - coords[a]).cross(coords[c] - coords[a]).dot(normals[triangle[0]]) < 0:
+                b, c = c, b
+            faces.append((a, b, c))
+
+    name = "05 · Họa tiết tre gấm đính nổi"
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(coords, [], faces)
+    mesh.update()
+    uv_layer = mesh.uv_layers.new(name="Mặt đính tre")
+    for loop in mesh.loops:
+        uv_layer.uv[loop.index].vector = texture_uv[loop.vertex_index]
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+
+    textile = bpy.data.materials.new("Uyển Mộc · gấm đính gót")
+    textile.use_nodes = True
+    tree = textile.node_tree
+    shader = shader_layers(surface_for(textile))[0]
+    shader.inputs["Roughness"].default_value = .53
+    shader.inputs["Sheen Weight"].default_value = .16
+    uv_map = tree.nodes.new("ShaderNodeUVMap")
+    uv_map.uv_map = uv_layer.name
+    axis = tree.nodes.new("ShaderNodeSeparateXYZ")
+    tree.links.new(uv_map.outputs[0], axis.inputs[0])
+    direction = tree.nodes.new("ShaderNodeMath")
+    direction.operation = "SUBTRACT"
+    direction.inputs[0].default_value = 1
+    tree.links.new(axis.outputs["Y"], direction.inputs[1])
+    palette = uyen_moc_palette(tree, direction.outputs[0])
+
+    relief = tree.nodes.new("ShaderNodeTexImage")
+    relief.image = bpy.data.images["uyen-kham-tre-noi"]
+    tree.links.new(uv_map.outputs[0], relief.inputs["Vector"])
+    bump = tree.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .32
+    bump.inputs["Distance"].default_value = .012
+    tree.links.new(relief.outputs["Color"], bump.inputs["Height"])
+    tree.links.new(bump.outputs[0], shader.inputs["Normal"])
+
+    # Soft champagne threads catch light in the veins and on the stitched border.
+    glint = tree.nodes.new("ShaderNodeMapRange")
+    glint.interpolation_type = "SMOOTHSTEP"
+    glint.inputs["From Min"].default_value = .45
+    glint.inputs["From Max"].default_value = .66
+    glint.inputs["To Max"].default_value = .57
+    tree.links.new(relief.outputs["Color"], glint.inputs["Value"])
+    face_color = tree.nodes.new("ShaderNodeMixRGB")
+    face_color.inputs[2].default_value = (.97, .87, .79, 1)
+    tree.links.new(palette, face_color.inputs[1])
+    tree.links.new(glint.outputs["Result"], face_color.inputs[0])
+    tree.links.new(face_color.outputs["Color"], shader.inputs["Base Color"])
+
+    trim = bpy.data.materials.new("Uyển Mộc · chỉ champagne viền tre")
+    trim.use_nodes = True
+    shader = shader_layers(surface_for(trim))[0]
+    shader.inputs["Base Color"].default_value = (.82, .65, .55, 1)
+    shader.inputs["Metallic"].default_value = .42
+    shader.inputs["Roughness"].default_value = .31
+    mesh.materials.append(textile)
+    mesh.materials.append(trim)
+
+    applique = bpy.data.objects.new(name, mesh)
+    sole.users_collection[0].objects.link(applique)
+    applique.matrix_world = sole.matrix_world
+    thickness = applique.modifiers.new("Độ nổi của miếng đính", "SOLIDIFY")
+    thickness.thickness = .11
+    thickness.offset = -1
+    thickness.use_rim_only = True
+    thickness.material_offset_rim = 1
+    return applique
 
 
 def finish_sabi_denim(band, fringe):
@@ -796,6 +886,7 @@ def main():
             scene.objects.get("03b · Mũi chỉ ở mép gấm"), heel_pad,
         )
         refine_uyen_moc_heel(sole, heel_pad)
+        objects.append(make_uyen_moc_heel_applique(sole))
 
     surface_materials = {material for obj in objects if obj.type == "MESH"
                          for material in obj.data.materials if material}
