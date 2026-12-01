@@ -204,7 +204,9 @@ def finish_surface(material):
         kind, contrast, relief, roughness = "wood", .18, .008, .7
     elif name.startswith(("Quai hồng phấn", "Quai kem ·")):
         kind, contrast, relief, roughness = "suede", .32, .016, .89
-    elif name.startswith(("Gấm trắng", "Uyển Mộc · gấm")):
+    elif name.startswith("Uyển Mộc · gấm"):
+        kind, contrast, relief, roughness = "brocade", .07, .003, .55
+    elif name.startswith("Gấm trắng"):
         kind, contrast, relief, roughness = "brocade", .13, .009, .76
     elif name.startswith(("Da đen", "Da nâu", "Da lông")):
         kind, contrast, relief, roughness = "leather", .22, .012, .72
@@ -283,6 +285,156 @@ def finish_surface(material):
     shader.inputs["Coat Weight"].default_value *= .35
     shader.inputs["Sheen Tint"].default_value = (.29, .27, .25, 1)
     shader.inputs["Sheen Roughness"].default_value = .85
+
+
+def finish_uyen_moc_colors(sole, band, folded_edge, stitches, heel_pad):
+    material = band.data.materials[0]
+    tree = material.node_tree
+    shader = shader_layers(surface_for(material))[0]
+    metallic_scan = next(node for node in tree.nodes if node.type == "TEX_IMAGE"
+                         and node.image and node.image.name == "uyen-gam-chi-kim")
+
+    # Use the textile's UV direction so the rear stays blue on both sides.
+    uv_axes = tree.nodes.new("ShaderNodeSeparateXYZ")
+    tree.links.new(metallic_scan.inputs["Vector"].links[0].from_socket, uv_axes.inputs[0])
+    palette = tree.nodes.new("ShaderNodeValToRGB")
+    palette.label = "Xanh phấn chuyển hồng cánh hoa"
+    palette.color_ramp.interpolation = "EASE"
+    palette.color_ramp.elements[0].position = .07
+    palette.color_ramp.elements[0].color = (.43, .65, .70, 1)
+    palette.color_ramp.elements[1].position = .93
+    palette.color_ramp.elements[1].color = (.87, .40, .46, 1)
+    palette.color_ramp.elements.new(.50).color = (.66, .59, .67, 1)
+    tree.links.new(uv_axes.outputs["X"], palette.inputs["Fac"])
+
+    # Restore fine petal contours from the scan without inheriting its hue.
+    photo = next(node for node in tree.nodes if node.type == "TEX_IMAGE"
+                 and node.image and node.image.name == "uyen-gam-mau-goc")
+    luma = tree.nodes.new("ShaderNodeRGBToBW")
+    tree.links.new(photo.outputs["Color"], luma.inputs[0])
+    weave_tone = tree.nodes.new("ShaderNodeMapRange")
+    weave_tone.inputs["From Min"].default_value = .11
+    weave_tone.inputs["From Max"].default_value = .77
+    weave_tone.inputs["To Min"].default_value = .62
+    weave_tone.inputs["To Max"].default_value = 1.13
+    tree.links.new(luma.outputs[0], weave_tone.inputs["Value"])
+    cloth = tree.nodes.new("ShaderNodeMixRGB")
+    cloth.blend_type = "MULTIPLY"
+    cloth.inputs[0].default_value = 1
+    tree.links.new(palette.outputs["Color"], cloth.inputs[1])
+    tree.links.new(weave_tone.outputs["Result"], cloth.inputs[2])
+
+    mask = tree.nodes.new("ShaderNodeMapRange")
+    mask.interpolation_type = "SMOOTHSTEP"
+    mask.inputs["From Min"].default_value = .16
+    mask.inputs["From Max"].default_value = .64
+    tree.links.new(metallic_scan.outputs["Color"], mask.inputs["Value"])
+    coverage = mask.outputs["Result"]
+    thread_color = tree.nodes.new("ShaderNodeValToRGB")
+    thread_color.color_ramp.elements[0].position = .12
+    thread_color.color_ramp.elements[0].color = (.36, .215, .173, 1)
+    thread_color.color_ramp.elements[1].position = .91
+    thread_color.color_ramp.elements[1].color = (.97, .87, .79, 1)
+    tree.links.new(luma.outputs[0], thread_color.inputs["Fac"])
+    textile = tree.nodes.new("ShaderNodeMixRGB")
+    tree.links.new(coverage, textile.inputs[0])
+    tree.links.new(cloth.outputs["Color"], textile.inputs[1])
+    tree.links.new(thread_color.outputs["Color"], textile.inputs[2])
+    tree.links.new(textile.outputs["Color"], shader.inputs["Base Color"])
+
+    for name, fabric, thread in (("Metallic", 0, .42), ("Roughness", .53, .31)):
+        value = tree.nodes.new("ShaderNodeMath")
+        value.operation = "MULTIPLY_ADD"
+        tree.links.new(coverage, value.inputs[0])
+        value.inputs[1].default_value = thread - fabric
+        value.inputs[2].default_value = fabric
+        tree.links.new(value.outputs[0], shader.inputs[name])
+    shader.inputs["Sheen Weight"].default_value = .16
+
+    wood = sole.data.materials[0]
+    tree = wood.node_tree
+    _, inlay = shader_layers(surface_for(wood))
+    inlay_scans = [node for node in tree.nodes if node.type == "TEX_IMAGE" and node.image
+                   and node.image.name in {"uyen-kham-tre-mau", "uyen-kham-tre-noi"}]
+    inlay_uv = tree.nodes.new("ShaderNodeVectorMath")
+    inlay_uv.label = "Khảm tre thu gọn"
+    inlay_uv.operation = "MULTIPLY_ADD"
+    scale = (1 / .82, 1 / .83, 1)
+    inlay_uv.inputs[1].default_value = scale
+    inlay_uv.inputs[2].default_value = (.46 * (1 - scale[0]), .13 * (1 - scale[1]), 0)
+    tree.links.new(inlay_scans[0].inputs["Vector"].links[0].from_socket, inlay_uv.inputs[0])
+    for scan in inlay_scans:
+        scan.extension = "CLIP"
+        tree.links.new(inlay_uv.outputs["Vector"], scan.inputs["Vector"])
+
+    layer_mix = tree.nodes["Mix (Legacy).002"]
+    wood_tint = tree.nodes.new("ShaderNodeMixRGB")
+    wood_tint.label = "Gỗ be đào sáng"
+    wood_tint.inputs[0].default_value = .41
+    wood_tint.inputs[2].default_value = (.93, .65, .48, 1)
+    copy_input(tree, layer_mix.inputs[1], wood_tint.inputs[1])
+    tree.links.new(wood_tint.outputs["Color"], layer_mix.inputs[1])
+
+    pearl = tree.nodes.new("ShaderNodeMixRGB")
+    pearl.label = "Ánh khảm ngọc sáng"
+    pearl.inputs[0].default_value = .36
+    pearl.inputs[2].default_value = (.67, .78, .79, 1)
+    copy_input(tree, layer_mix.inputs[2], pearl.inputs[1])
+    tree.links.new(pearl.outputs["Color"], layer_mix.inputs[2])
+    tree.links.new(pearl.outputs["Color"], tree.nodes["Mix (Legacy).003"].inputs[1])
+    inlay.inputs["Metallic"].default_value = .28
+    inlay.inputs["Coat Weight"].default_value = .32
+
+    lining = band.data.materials[1]
+    shader_layers(surface_for(lining))[0].inputs["Base Color"].default_value = (.47, .242, .262, 1)
+    for edge, blue, pink in (
+        (folded_edge, (.41, .62, .66, 1), (.77, .43, .46, 1)),
+        (stitches, (.52, .68, .71, 1), (.83, .52, .54, 1)),
+    ):
+        if not edge:
+            continue
+        if edge == stitches:
+            edge.data.bevel_resolution = 1
+        front = edge.data.materials[0]
+        shader_layers(surface_for(front))[0].inputs["Base Color"].default_value = pink
+        rear = front.copy()
+        rear.name = f"{front.name} · xanh phấn"
+        shader_layers(surface_for(rear))[0].inputs["Base Color"].default_value = blue
+        edge.data.materials.append(rear)
+        for spline in edge.data.splines:
+            if (edge.matrix_world @ spline.points[0].co.to_3d()).x < 4.5:
+                spline.material_index = 1
+
+    if heel_pad:
+        ramp = next(node.color_ramp for node in heel_pad.data.materials[0].node_tree.nodes
+                    if node.type == "VALTORGB")
+        for element, color in zip(ramp.elements, ((.30, .17, .08, 1), (.44, .255, .128, 1), (.53, .34, .18, 1))):
+            element.color = color
+
+
+def refine_uyen_moc_heel(sole, heel_pad):
+    def smoothstep(start, end, value):
+        t = min(1, max(0, (value - start) / (end - start)))
+        return t * t * (3 - 2 * t)
+
+    for obj, bevel_width in ((sole, .094), (heel_pad, .069)):
+        if not obj:
+            continue
+        world = obj.matrix_world.copy()
+        local = world.inverted()
+        for vertex in obj.data.vertices:
+            x, y, z = world @ vertex.co
+            heel = 1 - smoothstep(-7.0, -4.6, x)
+            taper = heel * (1 - smoothstep(.48, 7.5, z))
+            inner_edge = smoothstep(-12.3, -6.15, x)
+            # Preserve the footbed and floor height while opening the arch and
+            # slimming the block progressively towards its contact surface.
+            x += taper * (.29 - 1.10 * inner_edge)
+            y = -.16 + (y + .16) * (1 - .12 * taper)
+            vertex.co = local @ Vector((x, y, z))
+        obj.data.update()
+        bevel = next(modifier for modifier in obj.modifiers if modifier.type == "BEVEL")
+        bevel.width = bevel_width
 
 
 def finish_sabi_denim(band, fringe):
@@ -634,6 +786,16 @@ def main():
         edge_shader = shader_layers(surface_for(edge_material))[0]
         edge_shader.inputs["Base Color"].default_value = (.61, .54, .42, 1)
         objects.extend((patches, make_sabi_patch_stitches(band, edge_material, paths, sample)))
+
+    uyen_band = scene.objects.get("02 · Quai gấm chuyển màu thêu hoa")
+    if uyen_band:
+        sole = scene.objects["01 · Đế gỗ"]
+        heel_pad = scene.objects.get("04 · Miếng lót đế gót")
+        finish_uyen_moc_colors(
+            sole, uyen_band, scene.objects.get("03 · Viền gập của quai"),
+            scene.objects.get("03b · Mũi chỉ ở mép gấm"), heel_pad,
+        )
+        refine_uyen_moc_heel(sole, heel_pad)
 
     surface_materials = {material for obj in objects if obj.type == "MESH"
                          for material in obj.data.materials if material}
