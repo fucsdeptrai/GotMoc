@@ -541,7 +541,7 @@ def finish_sabi_denim(band, fringe):
     weave.inputs["Distortion"].default_value = 1.6
     tree.links.new(uv.outputs[0], weave.inputs["Vector"])
 
-    # Recolor the warm stripe in the scan to a muted beige seam like faded thread.
+    # Lift the gold in the scanned seams while retaining the weave and its shadows.
     scan = shader.inputs["Base Color"].links[0].from_socket
     channels = tree.nodes.new("ShaderNodeSeparateColor")
     tree.links.new(scan, channels.inputs[0])
@@ -551,21 +551,22 @@ def finish_sabi_denim(band, fringe):
     tree.links.new(channels.outputs["Blue"], warmth.inputs[1])
     stripe = tree.nodes.new("ShaderNodeMapRange")
     stripe.interpolation_type = "SMOOTHSTEP"
-    stripe.inputs["From Min"].default_value = .006
-    stripe.inputs["From Max"].default_value = .045
+    stripe.inputs["From Min"].default_value = .012
+    stripe.inputs["From Max"].default_value = .069
     tree.links.new(warmth.outputs[0], stripe.inputs["Value"])
 
     luminance = tree.nodes.new("ShaderNodeRGBToBW")
     tree.links.new(scan, luminance.inputs[0])
-    tint = tree.nodes.new("ShaderNodeMixRGB")
-    tint.blend_type = "MULTIPLY"
-    tint.inputs[0].default_value = 1
-    tint.inputs[2].default_value = (.87, .74, .57, 1)
-    tree.links.new(luminance.outputs[0], tint.inputs[1])
+    tint = tree.nodes.new("ShaderNodeValToRGB")
+    tint.color_ramp.elements[0].position = .05
+    tint.color_ramp.elements[0].color = (.32, .184, .051, 1)
+    tint.color_ramp.elements[1].position = .62
+    tint.color_ramp.elements[1].color = (.93, .68, .28, 1)
+    tree.links.new(luminance.outputs[0], tint.inputs["Fac"])
     denim_color = tree.nodes.new("ShaderNodeMixRGB")
     tree.links.new(stripe.outputs["Result"], denim_color.inputs[0])
     tree.links.new(scan, denim_color.inputs[1])
-    tree.links.new(tint.outputs[0], denim_color.inputs[2])
+    tree.links.new(tint.outputs["Color"], denim_color.inputs[2])
 
     thread_value = tree.nodes.new("ShaderNodeMath")
     thread_value.operation = "MULTIPLY_ADD"
@@ -779,13 +780,14 @@ def make_sabi_patches(band, outlines, sample, strap_boundary):
 
 def make_sabi_patch_stitches(band, edge_material, paths, sample):
     thread = edge_material.copy()
-    thread.name = "Chỉ lanh bạc màu ghép denim"
+    thread.name = "Chỉ vàng ghép denim"
     shader = shader_layers(surface_for(thread))[0]
-    shader.inputs["Base Color"].default_value = (.44, .39, .29, 1)
-    shader.inputs["Roughness"].default_value = .92
+    shader.inputs["Base Color"].default_value = (.95, .68, .24, 1)
+    shader.inputs["Metallic"].default_value = .28
+    shader.inputs["Roughness"].default_value = .44
     curve = bpy.data.curves.new(thread.name, "CURVE")
     curve.dimensions = "3D"
-    curve.bevel_depth = .016
+    curve.bevel_depth = .020
     curve.bevel_resolution = 0
     curve.materials.append(thread)
 
@@ -809,6 +811,98 @@ def make_sabi_patch_stitches(band, edge_material, paths, sample):
     band.users_collection[0].objects.link(stitches)
     stitches.matrix_world = band.matrix_world
     return stitches
+
+
+def refine_sabi_forefoot(sole, fabric):
+    # Blender source units are centimetres; preserve the floor and heel profile.
+    floor = min((sole.matrix_world @ vertex.co).z for vertex in sole.data.vertices)
+
+    def smoothstep(start, end, value):
+        t = min(1, max(0, (value - start) / (end - start)))
+        return t * t * (3 - 2 * t)
+
+    def profile(position):
+        x, y, z = position
+        height = min(1, max(0, (z - floor) / (3.2 - floor)))
+        drop = .51 * smoothstep(.7, 8.7, x) * height
+        # Round the corners into a shorter, flatter front outline.
+        tip = smoothstep(10.05, 12.3, x)
+        return Vector((x - .47 * tip, y + (y - .42) * .04 * tip, z - drop))
+
+    for obj in (sole, *fabric):
+        world = obj.matrix_world.copy()
+        local = world.inverted()
+        if obj.type == "MESH":
+            for vertex in obj.data.vertices:
+                vertex.co = local @ profile(world @ vertex.co)
+            obj.data.update()
+        else:
+            for spline in obj.data.splines:
+                for point in spline.points:
+                    point.co = (*(local @ profile(world @ point.co.to_3d())), point.co.w)
+
+
+def make_sabi_rivets(band, patches):
+    # Rounded solid brass head with a darker rolled collar, in source centimetres.
+    segments = 24
+    profile = (
+        (.235, -.035), (.260, -.017), (.267, .006), (.254, .027),
+        (.232, .066), (.185, .102), (.119, .128), (.059, .140),
+    )
+    circle = [(math.cos(math.tau * i / segments), math.sin(math.tau * i / segments))
+              for i in range(segments)]
+    vertices = [(r * x, r * y, z) for r, z in profile for x, y in circle]
+    crown = len(vertices)
+    vertices.append((0, 0, .144))
+    faces = [tuple(reversed(range(segments)))]
+    for ring in range(len(profile) - 1):
+        lower, upper = ring * segments, (ring + 1) * segments
+        for i in range(segments):
+            j = (i + 1) % segments
+            faces.append((lower + i, lower + j, upper + j, upper + i))
+    last = (len(profile) - 1) * segments
+    faces.extend((last + i, last + (i + 1) % segments, crown) for i in range(segments))
+
+    mesh = bpy.data.meshes.new("Đinh đồng đầu vòm đặc")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    for label, color, roughness in (
+        ("Viền đinh đồng cổ", (.105, .062, .027, 1), .40),
+        ("Đầu đinh đồng chải", (.31, .194, .083, 1), .31),
+    ):
+        material = bpy.data.materials.new(label)
+        material.use_nodes = True
+        shader = shader_layers(surface_for(material))[0]
+        shader.inputs["Base Color"].default_value = color
+        shader.inputs["Metallic"].default_value = .82
+        shader.inputs["Roughness"].default_value = roughness
+        mesh.materials.append(material)
+    for face in mesh.polygons:
+        face.use_smooth = face.index != 0
+        face.material_index = int(face.index > 3 * segments)
+
+    # Seat each cap on the deformed outer denim rather than on the lining.
+    sample, _ = sabi_denim_surface(band)
+    bpy.context.view_layer.update()
+    surface = BVHTree.FromObject(patches, bpy.context.evaluated_depsgraph_get())
+    to_patch = patches.matrix_world.inverted() @ band.matrix_world
+    normal_to_world = band.matrix_world.to_3x3().inverted().transposed()
+    rivets = []
+    for side, heel_y, toe_y in (("sườn ngoài", 903, 891), ("sườn trong", 32, 45)):
+        for end, pixel in (("gót", (47, heel_y)), ("mũi", (643, toe_y))):
+            position, normal = sample(Vector(pixel))
+            axis = (to_patch.to_3x3() @ normal).normalized()
+            hit, _, _, _ = surface.ray_cast(to_patch @ position + axis * .65, -axis, .65)
+            if hit is None:
+                raise ValueError(f"Đinh Sabi tại {pixel} không chạm mặt denim")
+            outward = (normal_to_world @ normal).normalized()
+            rivet = bpy.data.objects.new(f"Đinh đồng đầu vòm · {side} · {end}", mesh)
+            band.users_collection[0].objects.link(rivet)
+            rivet.location = patches.matrix_world @ hit - outward * .018
+            rivet.rotation_mode = "QUATERNION"
+            rivet.rotation_quaternion = outward.to_track_quat("Z", "Y")
+            rivets.append(rivet)
+    return rivets
 
 
 def preview(objects, path):
@@ -875,7 +969,16 @@ def main():
         edge_material = edge_stitches.data.materials[0]
         edge_shader = shader_layers(surface_for(edge_material))[0]
         edge_shader.inputs["Base Color"].default_value = (.61, .54, .42, 1)
-        objects.extend((patches, make_sabi_patch_stitches(band, edge_material, paths, sample)))
+        seams = make_sabi_patch_stitches(band, edge_material, paths, sample)
+        objects.extend((patches, seams))
+        sole = scene.objects["01 · Đế gỗ"]
+        old_rivets = [obj for obj in objects if obj.name.startswith(("04 · Đinh đồng", "05 · Đinh đồng"))]
+        for obj in old_rivets:
+            obj.hide_set(True)
+            obj.hide_render = True
+            objects.remove(obj)
+        refine_sabi_forefoot(sole, (band, patches, edge_stitches, fringe, seams))
+        objects.extend(make_sabi_rivets(band, patches))
 
     uyen_band = scene.objects.get("02 · Quai gấm chuyển màu thêu hoa")
     if uyen_band:

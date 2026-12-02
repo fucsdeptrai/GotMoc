@@ -149,7 +149,7 @@ Các bảng Lookbook theo thứ tự hiển thị, từ trái sang phải và t�
 
 | Vị trí | Ảnh hiện tại | Ảnh mới |
 | --- | --- | --- |
-| Câu chuyện thương hiệu & Sứ mệnh · ảnh nghệ nhân đang đục guốc gỗ | `assets/cau-chuyen-nghe-nhan.webp` · 952 × 535 | |
+| Câu chuyện thương hiệu & Sứ mệnh · ảnh ghép các công đoạn làm guốc | `assets/cau-chuyen-nghe-nhan.webp` · 1440 × 810 | |
 | Từ khối gỗ đến đôi guốc · Tạo phom & Cải tiến | `assets/cau-chuyen/tao-phom.webp` · 680 × 425 | |
 | Từ khối gỗ đến đôi guốc · Chế tác & Hoàn thiện | `assets/cau-chuyen/che-tac.webp` | |
 | Từ khối gỗ đến đôi guốc · Biến hóa & Kiểm tra | `assets/cau-chuyen/thu-guoc.webp` | |

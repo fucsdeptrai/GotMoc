@@ -29,6 +29,18 @@ let activeRoute;
 let atelierRequested = false;
 let localShowcaseAssets;
 
+// Pages cached before the startup script was added still load this file directly.
+window.loadSiteScript ??= src => new Promise((resolve, reject) => {
+  const script = document.createElement("script");
+  script.src = src;
+  script.onload = resolve;
+  script.onerror = () => {
+    script.remove();
+    reject(new Error("Không thể tải " + src));
+  };
+  document.head.append(script);
+});
+
 function focusRouteTarget(target) {
   if (target.tagName === "DETAILS") target.open = true;
   target.scrollIntoView({ block: "start" });

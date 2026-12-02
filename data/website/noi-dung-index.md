@@ -418,6 +418,8 @@ Về Gót Mộc
 
 Thoát khuôn Mộc, Bật Gu độc.
 
+*Ảnh ghép các công đoạn xẻ gỗ, tạo phom và hoàn thiện đế guốc tại xưởng.*
+
 ### Câu chuyện thương hiệu & Sứ mệnh
 
 Gót Mộc đưa phom guốc mộc truyền thống thoát khỏi khuôn mẫu cũ để đồng hành cùng Gen Z. Thương hiệu giữ hồn gỗ và bản sắc văn hóa Việt, làm mới chất liệu, phom dáng và cách phối để người trẻ tự tin thể hiện cá tính riêng.
@@ -427,8 +429,6 @@ Cảm hứng đến từ nghề thủ công và chất liệu gỗ tự nhiên c
 ### Vì sao là Gót Mộc?
 
 Nhiều người trẻ yêu thích nét văn hóa và sự độc bản của guốc mộc, nhưng ngại mang thường xuyên vì kiểu dáng quen thuộc khó phối đồ, cùng lo lắng về độ cứng, cảm giác đau chân, trơn trượt và tiếng gõ. Gót Mộc muốn thay đổi điều đó bằng những thiết kế có thể phối linh hoạt với phong cách Casual, Streetwear và Smart-casual mỗi ngày.
-
-*Nghệ nhân đang đục guốc gỗ. Câu chuyện nghệ nhân – Người giữ hồn guốc Việt.*
 
 ### Chúng tôi tin vào
 
