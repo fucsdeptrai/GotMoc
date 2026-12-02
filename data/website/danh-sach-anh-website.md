@@ -47,7 +47,7 @@ Nguồn: `data/[GÓT MỘC] Ảnh website /5 đôi nổi bật/Ảnh đã chỉn
 | Vòng xoay “5 mẫu guốc mộc hiện đại” · nền sân khấu | `assets/showcase/limestone-studio.webp` · 1550 × 1034 | |
 | Vòng xoay · logo ở góc trên bên trái | `assets/logo.webp` | |
 | Vòng xoay · ảnh dự phòng khi 3D không mở được | Dùng ảnh của mẫu đang chọn từ bảng [Chi tiết sản phẩm](#chi-tiết-sản-phẩm) | |
-| Mục giới thiệu Re:Play · ảnh lớn cạnh phần mô tả | `assets/san-pham/re-play.webp` | |
+| Mục giới thiệu Re:Play · ảnh lớn cạnh phần mô tả | `assets/san-pham/re-play-trang-chu.webp` · 1222 × 1728 | |
 | Mục giới thiệu Xưởng Thử Đồ 360° · ảnh trên thẻ “Xem 360°” | `assets/san-pham/wabi.webp` | |
 | Thẻ “Quà tặng độc bản” | `assets/san-pham/uyen-moc.webp` | |
 | Thẻ “Phối guốc theo gu” | `assets/san-pham/re-play.webp` | |

@@ -58,9 +58,7 @@ Khám phá năm mẫu guốc gỗ của Gót Mộc qua ba concept Mộc Re:Play,
 
 ## Trang chủ
 
-Thoát khuôn Mộc, bật gu Độc
-
-### Xỏ GU MỘC, phá rập khuôn, *bật phong cách.*
+### Thoát khuôn Mộc, *bật gu Độc*
 
 Đưa chất liệu gỗ thủ công Việt Nam bước vào nhịp sống đường phố và công sở đương đại.
 
