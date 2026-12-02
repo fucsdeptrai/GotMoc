@@ -84,9 +84,9 @@
 }
 
 .has-quick-dock .header-tools { display: none; }
-.has-quick-dock .footer { padding-block-end: calc(6.25rem + env(safe-area-inset-bottom, 0px)); }
-@media (hover: hover) {
-  .has-quick-dock .footer { padding-block-end: calc(9.25rem + env(safe-area-inset-bottom, 0px)); }
+.has-quick-dock .footer { padding-block-end: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
+@media (any-hover: hover) and (min-width: 500px) {
+  .has-quick-dock .footer { padding-block-end: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 html:has(body.has-quick-dock) { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
 

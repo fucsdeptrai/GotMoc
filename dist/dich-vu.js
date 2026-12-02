@@ -219,11 +219,23 @@
   renderTotals();
 
   const { escape, markup, cover } = window.GotMocArticles;
+  const articlePlaceholder = `
+    <p class="page-intro">Gót Mộc đang tỉ mỉ chắt lọc những câu chuyện về nghệ thuật chế tác, hành trình giữ lửa nghề mộc và nguồn cảm hứng sống chậm để sớm gửi đến bạn. Trong lúc chờ đợi, mời bạn ghé thăm góc nhỏ của chúng mình trên mạng xã hội nhé.</p>
+    <div class="actions">
+      <a class="outline" href="https://www.tiktok.com/@gotmoc_vietnam">TikTok</a>
+      <a class="outline" href="https://www.instagram.com/got_moc/">Instagram</a>
+      <a class="outline" href="https://www.facebook.com/profile.php?id=61596090622567">Facebook</a>
+      <a class="outline" href="https://www.youtube.com/@gotmoc_vietnam">YouTube</a>
+    </div>`;
   let articleRequest = 0;
   async function showArticles(path) {
     const seq = ++articleRequest;
     const region = byId("article-content");
     const slug = path.split("/")[1];
+    if (!slug && !api.valid) {
+      region.innerHTML = articlePlaceholder;
+      return;
+    }
     region.textContent = "Đang tải bài viết…";
     try {
       const articles = (await api.articles()).filter(item => /^[a-z0-9-]{1,80}$/.test(item.duongDan));
@@ -231,7 +243,7 @@
       if (!slug) {
         region.innerHTML = articles.length ? '<ul class="article-list">' + articles.map(item =>
           '<li><a class="text-link" href="#/tap-chi/' + item.duongDan + '">' + escape(item.tieuDe) +
-          "</a><p>" + escape(item.tomTat) + "</p></li>").join("") + "</ul>" : "<p>Chưa có bài viết đã xuất bản.</p>";
+          "</a><p>" + escape(item.tomTat) + "</p></li>").join("") + "</ul>" : articlePlaceholder;
         return;
       }
       const item = articles.find(article => article.duongDan === slug);
