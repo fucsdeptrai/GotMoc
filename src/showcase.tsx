@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { CLOG_MODELS, ClogStage3D, wrapClog } from "./components/ClogStage3D";
 
@@ -17,7 +18,7 @@ function readProduct(slug: string) {
   };
 }
 
-function Showcase({ container }: { container: HTMLElement }) {
+function Showcase({ container, info }: { container: HTMLElement; info: HTMLElement | null }) {
   const [products] = useState(() => CLOG_MODELS.map(({ slug }) => readProduct(slug)));
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(false);
@@ -72,29 +73,8 @@ function Showcase({ container }: { container: HTMLElement }) {
     move(event.key === "ArrowLeft" ? -1 : 1);
   }
 
-  return (
+  const productInfo = (
     <>
-      <div className={`spin-stage${ready && !unavailable ? (focusRequest ? " is-ready is-focused" : " is-ready") : ""}`} id="spin-stage">
-        {mounted && !unavailable && (
-          <ClogStage3D
-            step={step}
-            auto={auto}
-            focusRequest={focusRequest}
-            visible={visible}
-            reducedMotion={reducedMotion}
-            onPick={pick}
-            onResetFocus={onResetFocus}
-            onReady={onReady}
-            onUnavailable={onUnavailable}
-          />
-        )}
-        {unavailable ? (
-          <div className="spin-fallback">
-            <img src={product.photo} alt={product.alt} />
-            <p role="status">Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu.</p>
-          </div>
-        ) : !ready && <p className="spin-loading" role="status">Đang tải sân khấu 3D…</p>}
-      </div>
       <div className="spin-controls" id="spin-controls" role="group" aria-label="Điều khiển vòng xoay" onKeyDown={handleKeys}>
         <button type="button" className="outline" id="spin-prev" aria-label="Mẫu trước" onClick={() => move(-1)}>&lt;</button>
         <p><a id="spin-product" href={product.href}>{product.name}</a></p>
@@ -123,7 +103,35 @@ function Showcase({ container }: { container: HTMLElement }) {
       <p id="spin-status" className="visually-hidden" aria-live="polite">Đang chọn {product.name}</p>
     </>
   );
+
+  return (
+    <>
+      <div className={`spin-stage${ready && !unavailable ? (focusRequest ? " is-ready is-focused" : " is-ready") : ""}`} id="spin-stage">
+        {mounted && !unavailable && (
+          <ClogStage3D
+            step={step}
+            auto={auto}
+            focusRequest={focusRequest}
+            visible={visible}
+            reducedMotion={reducedMotion}
+            onPick={pick}
+            onResetFocus={onResetFocus}
+            onReady={onReady}
+            onUnavailable={onUnavailable}
+          />
+        )}
+        {unavailable ? (
+          <div className="spin-fallback">
+            <img src={product.photo} alt={product.alt} />
+            <p role="status">Không thể mở chế độ 3D. Bạn vẫn có thể xem từng mẫu.</p>
+          </div>
+        ) : !ready && <p className="spin-loading" role="status">Đang tải sân khấu 3D…</p>}
+      </div>
+      {info ? createPortal(productInfo, info) : productInfo}
+    </>
+  );
 }
 
 const container = document.getElementById("spin-showcase");
-if (container) createRoot(container).render(<Showcase container={container} />);
+const info = document.getElementById("spin-info");
+if (container) createRoot(container).render(<Showcase container={container} info={info} />);

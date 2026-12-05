@@ -203,6 +203,25 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
   const anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
   const clogs = useMemo(() => models.map((model, index) =>
     centerClog(model.scene, CLOG_MODELS[index], anisotropy)), [models, anisotropy]);
+  const focusRadius = useMemo(() => {
+    const bounds = new Box3();
+    const target = VIEW_TARGET.clone().sub(SLOTS[0]);
+    // Bound each model around the orbit target so the fit holds as it rotates.
+    return Math.max(...clogs.map(clog => {
+      bounds.setFromObject(clog, true);
+      return Math.hypot(
+        Math.max(Math.abs(bounds.min.x - target.x), Math.abs(bounds.max.x - target.x)),
+        Math.max(Math.abs(bounds.min.y - target.y), Math.abs(bounds.max.y - target.y)),
+        Math.max(Math.abs(bounds.min.z - target.z), Math.abs(bounds.max.z - target.z))
+      );
+    }));
+  }, [clogs]);
+  const aspect = size.width && size.height ? size.width / size.height : 1;
+  const fitWidth = 2 * Math.atan(Math.tan(MathUtils.degToRad(64 / 2)) / aspect);
+  const fov = Math.max(32, MathUtils.radToDeg(fitWidth));
+  const halfVertical = MathUtils.degToRad(fov / 2);
+  const halfHorizontal = Math.atan(Math.tan(halfVertical) * aspect);
+  const minFocusDistance = focusRadius / Math.sin(Math.min(halfVertical, halfHorizontal)) * 1.06;
   const groups = useRef<(Group | null)[]>([]);
   const gestureStartDistance = useRef<number | null>(null);
   const zoomTarget = useRef<number | null>(null);
@@ -211,21 +230,18 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
   const phase = useRef(step);
 
   useEffect(() => {
-    if (!size.width || !size.height) return;
     const perspective = camera as PerspectiveCamera;
-    const aspect = size.width / size.height;
-    const fitWidth = 2 * Math.atan(Math.tan(MathUtils.degToRad(64 / 2)) / aspect);
-    perspective.fov = Math.max(32, MathUtils.radToDeg(fitWidth));
+    perspective.fov = fov;
     perspective.updateProjectionMatrix();
     invalidate();
-  }, [camera, size.width, size.height, invalidate]);
+  }, [camera, fov, invalidate]);
 
   useLayoutEffect(() => {
     camera.lookAt(VIEW_TARGET);
   }, [camera]);
 
   useEffect(() => {
-    if (focusRequest) zoomTarget.current = Math.min(camera.position.distanceTo(VIEW_TARGET), FOCUS_DISTANCE);
+    zoomTarget.current = focusRequest ? Math.min(camera.position.distanceTo(VIEW_TARGET), FOCUS_DISTANCE) : null;
     invalidate();
   }, [camera, focusRequest, invalidate]);
 
@@ -239,7 +255,6 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
 
   useFrame((_, elapsed) => {
     const delta = Math.min(elapsed, .05);
-    const target = zoomTarget.current;
     const returning = !focusRequest && !camera.position.equals(OVERVIEW_POSITION);
     if (returning) {
       cameraOrbit.setFromVector3(cameraOffset.copy(camera.position).sub(VIEW_TARGET));
@@ -254,11 +269,12 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
         camera.position.copy(cameraOffset.setFromSpherical(cameraOrbit).add(VIEW_TARGET));
       }
       camera.lookAt(VIEW_TARGET);
-    } else if (target !== null) {
+    } else if (focusRequest) {
       const distance = cameraOffset.copy(camera.position).sub(VIEW_TARGET).length();
+      const target = Math.max(zoomTarget.current ?? distance, minFocusDistance);
       const done = reducedMotion || Math.abs(distance - target) < .005;
-      const next = done ? target : MathUtils.damp(distance, target, 9, delta);
-      camera.position.copy(cameraOffset.setLength(next).add(VIEW_TARGET));
+      const next = done ? target : Math.max(minFocusDistance, MathUtils.damp(distance, target, 9, delta));
+      if (next !== distance) camera.position.copy(cameraOffset.setLength(next).add(VIEW_TARGET));
       if (done) zoomTarget.current = null;
     }
     const active = wrapClog(step);
@@ -273,7 +289,7 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
     groups.current.forEach((group, index) => {
       if (!group) return;
       group.visible = !closeUp || index === active;
-      const slot = wrapClog(index - phase.current);
+      const slot = closeUp && index === active ? 0 : wrapClog(index - phase.current);
       const settledSlot = Number.isInteger(slot);
       if (settledSlot) group.position.copy(SLOTS[slot]);
       else {
@@ -344,7 +360,7 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
       {focusRequest > 0 && (
         <OrbitControls
           enablePan={false} enableDamping={!reducedMotion} target={VIEW_TARGET}
-          minPolarAngle={.24} maxPolarAngle={1.49} minDistance={1.3} maxDistance={OVERVIEW_DISTANCE}
+          minPolarAngle={.24} maxPolarAngle={1.49} minDistance={minFocusDistance} maxDistance={OVERVIEW_DISTANCE}
           onStart={startOrbit}
           onEnd={endOrbit}
         />

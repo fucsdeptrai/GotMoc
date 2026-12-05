@@ -281,18 +281,20 @@ main { min-height: 55vh; }
 }
 
 .spin {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  color: #352318;
+  text-align: center;
+}
+.spin-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-top: clamp(2rem, 5vw, 4rem);
   padding-block: clamp(1.6rem, 4vw, 3rem);
   border-radius: 1.5rem;
   background: #e5dccb url("assets/showcase/limestone-studio.webp") center / cover no-repeat;
   background-blend-mode: luminosity;
-  color: #352318;
-  text-align: center;
 }
-.spin::before {
+.spin-panel::before {
   position: absolute;
   z-index: -1;
   inset: clamp(.85rem, 3vw, 2rem) auto auto clamp(.85rem, 3vw, 2rem);
@@ -302,8 +304,8 @@ main { min-height: 55vh; }
   opacity: .84;
   content: "";
 }
-.spin > h2, .spin > p { padding-inline: 1rem; }
-.spin > p { margin-top: .5rem; }
+.spin-panel > h2, .spin-panel > p { padding-inline: 1rem; }
+.spin-panel > p { margin-top: .5rem; }
 .spin-stage {
   position: relative;
   height: clamp(19rem, 43vw, 33rem);
@@ -326,7 +328,8 @@ main { min-height: 55vh; }
 .spin-loading { pointer-events: none; }
 .spin-loading a { pointer-events: auto; }
 .spin-fallback img { max-height: clamp(12rem, 30vw, 21rem); border-radius: .8rem; }
-.spin > #spin-showcase { margin-top: .5rem; }
+#spin-showcase { margin-top: .5rem; }
+#spin-info:not(:empty) { margin-top: clamp(1.5rem, 4vw, 3rem); }
 .spin-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1186,7 +1189,7 @@ main:has(.story-page:not([hidden])) { background: #F7F5F0; }
   .home-benefits .home-links, .home-stack article { grid-template-columns: 1fr; }
   .atelier-feature { grid-template-columns: 1fr; }
   .home-stack img { justify-self: start; }
-  .spin {
+  .spin-panel {
     border-radius: 1rem;
     padding-top: 2.9rem;
     background-position: center 84%;
