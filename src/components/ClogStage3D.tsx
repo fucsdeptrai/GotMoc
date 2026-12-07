@@ -42,6 +42,7 @@ const OVERVIEW_ORBIT = new Spherical().setFromVector3(OVERVIEW_POSITION.clone().
 const OVERVIEW_DISTANCE = OVERVIEW_ORBIT.radius;
 const OVERVIEW_THRESHOLD = OVERVIEW_DISTANCE - .025;
 const FOCUS_DISTANCE = 1.95;
+const FOCUS_SHADOW_RADIUS = .92;
 
 export function wrapClog(index: number) {
   return MathUtils.euclideanModulo(index, CLOG_MODELS.length);
@@ -218,18 +219,22 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
   }, [clogs]);
   const aspect = size.width && size.height ? size.width / size.height : 1;
   const fitWidth = 2 * Math.atan(Math.tan(MathUtils.degToRad(64 / 2)) / aspect);
-  const fov = Math.max(32, MathUtils.radToDeg(fitWidth));
+  const fov = Math.max(focusRequest ? 50 : 32, MathUtils.radToDeg(fitWidth));
   const halfVertical = MathUtils.degToRad(fov / 2);
   const halfHorizontal = Math.atan(Math.tan(halfVertical) * aspect);
-  const minFocusDistance = focusRadius / Math.sin(Math.min(halfVertical, halfHorizontal)) * 1.06;
+  const platformRadius = Math.hypot(FOCUS_SHADOW_RADIUS, VIEW_TARGET.y - FLOOR_Y);
+  const focusFrameRadius = Math.max(focusRadius, platformRadius);
+  const minFocusDistance = focusFrameRadius / Math.sin(Math.min(halfVertical, halfHorizontal)) * 1.06;
   const groups = useRef<(Group | null)[]>([]);
+  const floorShadow = useRef<Mesh>(null);
+  const focusShadow = useRef<Mesh>(null);
   const gestureStartDistance = useRef<number | null>(null);
   const zoomTarget = useRef<number | null>(null);
   const cameraOffset = useMemo(() => new Vector3(), []);
   const cameraOrbit = useMemo(() => new Spherical(), []);
   const phase = useRef(step);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const perspective = camera as PerspectiveCamera;
     perspective.fov = fov;
     perspective.updateProjectionMatrix();
@@ -282,6 +287,8 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
       camera.position.distanceTo(VIEW_TARGET) < OVERVIEW_THRESHOLD);
     const spinning = auto && gestureStartDistance.current === null;
     plinths.forEach((plinth, index) => { plinth.visible = index === 0 || !closeUp; });
+    if (floorShadow.current) floorShadow.current.visible = !closeUp;
+    if (focusShadow.current) focusShadow.current.visible = closeUp;
 
     const moving = !reducedMotion && Math.abs(step - phase.current) > .002;
     phase.current = moving ? MathUtils.damp(phase.current, step, 8, delta) : step;
@@ -343,9 +350,25 @@ function Scene({ step, auto, focusRequest, visible, reducedMotion, onPick, onRes
         shadow-camera-top={3.7} shadow-camera-bottom={-3.7} shadow-camera-far={13}
         shadow-normalBias={.018}
       />
-      <mesh receiveShadow position={[0, FLOOR_Y - .002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh ref={floorShadow} receiveShadow position={[0, FLOOR_Y - .002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[16, 16]} />
         <shadowMaterial opacity={.34} depthWrite={false} />
+      </mesh>
+      <mesh ref={focusShadow} visible={false} position={[0, FLOOR_Y - .002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[FOCUS_SHADOW_RADIUS, 64]} />
+        <shaderMaterial transparent depthWrite={false} vertexShader={`
+          varying vec2 shadowUv;
+          void main() {
+            shadowUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `} fragmentShader={`
+          varying vec2 shadowUv;
+          void main() {
+            float alpha = 1.0 - smoothstep(0.32, 0.5, distance(shadowUv, vec2(0.5)));
+            gl_FragColor = vec4(0.18, 0.12, 0.07, 0.26 * alpha);
+          }
+        `} />
       </mesh>
       {clogs.map((clog, index) => (
         <group

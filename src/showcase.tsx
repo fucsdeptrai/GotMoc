@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -75,10 +76,12 @@ function Showcase({ container, info }: { container: HTMLElement; info: HTMLEleme
 
   const productInfo = (
     <>
-      <div className="spin-controls" id="spin-controls" role="group" aria-label="Điều khiển vòng xoay" onKeyDown={handleKeys}>
-        <button type="button" className="outline" id="spin-prev" aria-label="Mẫu trước" onClick={() => move(-1)}>&lt;</button>
-        <p><a id="spin-product" href={product.href}>{product.name}</a></p>
-        <button type="button" className="outline" id="spin-next" aria-label="Mẫu sau" onClick={() => move(1)}>&gt;</button>
+      <div className="spin-product-heading">
+        <h3><a id="spin-product" href={product.href}>{product.name}</a></h3>
+        <div className="spin-controls" id="spin-controls" role="group" aria-label="Chọn mẫu guốc" onKeyDown={handleKeys}>
+          <button type="button" className="outline" id="spin-prev" aria-label="Mẫu trước" onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
+          <button type="button" className="outline" id="spin-next" aria-label="Mẫu sau" onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+        </div>
       </div>
       <p className="spin-summary" id="spin-summary">
         {products.map(({ name, description }, index) => (
@@ -89,6 +92,16 @@ function Showcase({ container, info }: { container: HTMLElement; info: HTMLEleme
         <a className="button" href={product.orderHref} aria-label={`Chọn size & đặt hàng ${product.name}`}>
           Chọn size &amp; đặt hàng
         </a>
+        <button
+          type="button"
+          className="spin-view"
+          hidden={unavailable}
+          disabled={!ready}
+          aria-controls="spin-stage"
+          onClick={() => focusRequest ? onResetFocus() : pick(active)}
+        >
+          {focusRequest ? "Về toàn cảnh" : "Xem cận cảnh"}
+        </button>
         <button
           type="button"
           id="spin-auto"

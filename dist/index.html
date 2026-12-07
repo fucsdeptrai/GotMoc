@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&amp;display=swap&amp;subset=vietnamese">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="dock.css">
   <script defer src="cau-hinh.js"></script>
   <script defer src="du-lieu.js"></script>
@@ -36,7 +36,7 @@
     document.addEventListener("DOMContentLoaded", async () => {
       try {
         await loadSiteScript("site.js");
-        await Promise.all(["dich-vu.js", "trang-chu.js?v=3", "dock.js"].map(src => loadSiteScript(src)));
+        await Promise.all(["dich-vu.js", "trang-chu.js?v=4", "dock.js"].map(src => loadSiteScript(src)));
       } catch (error) {
         console.error(error);
       }
@@ -194,9 +194,11 @@
       </section>
 
       <section class="wrap spin" aria-labelledby="spin-title">
-        <div class="spin-panel">
+        <div class="spin-intro">
           <h2 id="spin-title">5 mẫu guốc mộc hiện đại</h2>
-          <p>Chạm vào mô hình để phóng to rồi kéo để xoay. Chọn tên mẫu bên dưới để xem sản phẩm.</p>
+          <p>Chọn một mẫu trên sân khấu rồi kéo để xem các góc.</p>
+        </div>
+        <div class="spin-panel">
           <div id="spin-showcase">
             <div class="spin-stage"><p class="spin-loading" role="status">Đang tải sân khấu 3D…</p></div>
           </div>

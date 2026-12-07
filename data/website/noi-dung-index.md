@@ -102,7 +102,7 @@ Phối quai denim, da lộn, gấm hoặc vải lanh theo gu của bạn. Mức 
 
 ### 5 mẫu guốc mộc hiện đại
 
-Chạm vào mô hình để phóng to rồi kéo để xoay. Chọn tên mẫu bên dưới để xem sản phẩm.
+Chọn một mẫu trên sân khấu rồi kéo để xem các góc.
 
 Đang tải sân khấu 3D…
 
