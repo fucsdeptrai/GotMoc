@@ -505,7 +505,12 @@
           <div><h2>Đế guốc</h2><div class="chips" id="atSoles" role="group" aria-label="Đế guốc"></div></div>
           <div><h2>Chất liệu quai</h2><div class="chips strap-options" id="swStrap" role="group" aria-label="Chất liệu quai"></div></div>
           <p class="at-sum" id="atSum" aria-live="polite"></p>
-          <button class="button" id="atSend" type="button">Dùng cấu hình này</button>
+          <div class="actions">
+            <button class="button" id="atSend" type="button">Dùng cấu hình này</button>
+            <button class="outline" id="atTryOn" type="button" disabled>Thử mẫu này bằng AI</button>
+          </div>
+          <p id="atTryOnStatus" role="status" hidden></p>
+          <a id="atTryOnDownload" class="text-link" download="guoc-tu-xuong.jpg" hidden>Tải ảnh guốc</a>
           <dl class="at-spec" aria-live="polite">
             <div><dt>Dáng đế:</dt> <dd id="atSoleSpec"></dd></div>
             <div><dt>Bề mặt quai:</dt> <dd id="atStrapSpec"></dd></div>

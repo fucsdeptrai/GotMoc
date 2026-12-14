@@ -128,8 +128,86 @@ function initAtelier(stage) {
     stage.classList.add("nogl");
     return;
   }
-  updatePreview = createPreview(stage, state, renderer, motion);
+  const tryOn = document.getElementById("atTryOn");
+  let transferring = false;
+  function syncTryOn() {
+    tryOn.disabled = transferring || !stage.classList.contains("ready");
+  }
+  updatePreview = createPreview(stage, state, renderer, motion, syncTryOn);
+  bindTryOn(tryOn, updatePreview.capture, busy => {
+    transferring = busy;
+    syncTryOn();
+  });
   updatePreview("sole");
+}
+
+function bindTryOn(button, capture, setBusy) {
+  const destination = new URL("/thu-guoc?tu=xuong", "https://the-gu.vercel.app");
+  const status = document.getElementById("atTryOnStatus");
+  const download = document.getElementById("atTryOnDownload");
+  let downloadUrl;
+
+  function showStatus(text) {
+    status.textContent = text;
+    status.hidden = !text;
+  }
+
+  button.addEventListener("click", () => {
+    setBusy(true);
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    download.hidden = true;
+    download.removeAttribute("href");
+    showStatus("Đang chụp và chuyển ảnh sang The Gu…");
+    const tab = window.open(destination.href, "_blank");
+    const image = capture();
+    let timer;
+    let sent = false;
+    let finished = false;
+
+    function stop() {
+      finished = true;
+      clearTimeout(timer);
+      window.removeEventListener("message", receive);
+      setBusy(false);
+    }
+
+    async function fallback() {
+      if (finished) return;
+      stop();
+      const blob = await image.catch(() => null);
+      if (!blob) {
+        showStatus("Chưa chụp được mẫu guốc. Hãy tải lại Xưởng rồi thử lại.");
+        return;
+      }
+      downloadUrl = URL.createObjectURL(blob);
+      download.href = downloadUrl;
+      download.hidden = false;
+      showStatus("Chưa chuyển được ảnh. Bạn có thể tải ảnh rồi chọn ảnh trong Thử guốc AI.");
+    }
+
+    async function receive(event) {
+      if (event.origin !== destination.origin || event.source !== tab) return;
+      if (event.data?.type === "the-gu:atelier:ready" && !sent) {
+        sent = true;
+        const blob = await image.catch(() => null);
+        if (finished || !blob) return;
+        tab.postMessage({ type: "the-gu:atelier:image", image: blob }, destination.origin);
+      }
+      if (event.data?.type === "the-gu:atelier:received" && sent) {
+        stop();
+        showStatus("Đã chuyển ảnh sang The Gu.");
+      }
+      if (event.data?.type === "the-gu:atelier:error") void fallback();
+    }
+
+    if (!tab) {
+      void fallback();
+      return;
+    }
+    window.addEventListener("message", receive);
+    timer = window.setTimeout(() => void fallback(), 25_000);
+    void image.catch(() => { tab.close(); void fallback(); });
+  });
 }
 
 function canvasTexture(renderer, width, height) {
@@ -361,7 +439,7 @@ async function loadPair(loader, slug, clothMaterial, trimMaterial) {
   return pair;
 }
 
-function createPreview(stage, state, renderer, motion) {
+function createPreview(stage, state, renderer, motion, syncTryOn) {
   const scene = new Three.Scene();
   const camera = new Three.PerspectiveCamera(30, 1, .5, 500);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -378,6 +456,7 @@ function createPreview(stage, state, renderer, motion) {
   renderer.domElement.addEventListener("webglcontextlost", () => {
     stage.classList.remove("ready");
     stage.classList.add("nogl");
+    syncTryOn();
   }, { once: true });
 
   const key = new Three.DirectionalLight(0xfff0de, 2.1);
@@ -404,6 +483,7 @@ function createPreview(stage, state, renderer, motion) {
     const { slug } = SOLES[state.sole];
     const request = ++selectedRequest;
     stage.classList.remove("ready", "nogl");
+    syncTryOn();
     display.visible = false;
     dirty = true;
     if (!pairs.has(slug)) {
@@ -421,6 +501,7 @@ function createPreview(stage, state, renderer, motion) {
       display.visible = true;
       dirty = true;
       stage.classList.add("ready");
+      syncTryOn();
     } catch (error) {
       if (request !== selectedRequest) return;
       console.error(error);
@@ -490,6 +571,11 @@ function createPreview(stage, state, renderer, motion) {
     }
     if (!dirty || !display.visible) return;
     dirty = false;
+    positionCamera(camera, yaw, pitch);
+    renderer.render(scene, camera);
+  }
+
+  function positionCamera(camera, yaw, pitch) {
     const halfFov = Three.MathUtils.degToRad(camera.fov / 2);
     const halfHorizontal = Math.atan(Math.tan(halfFov) * camera.aspect);
     const distance = framing.radius / Math.sin(Math.min(halfFov, halfHorizontal)) * 1.06;
@@ -499,7 +585,6 @@ function createPreview(stage, state, renderer, motion) {
       distance * Math.cos(pitch) * Math.cos(yaw)
     ).add(framing.center);
     camera.lookAt(framing.center);
-    renderer.render(scene, camera);
   }
 
   if ("IntersectionObserver" in window) {
@@ -512,11 +597,45 @@ function createPreview(stage, state, renderer, motion) {
     requestAnimationFrame(tick);
   }
 
-  return key => {
+  function update(key) {
     if (key === "sole") selectSole();
     if (key === "strap") updateStrap();
     dirty = true;
+  }
+
+  update.capture = async () => {
+    if (!stage.classList.contains("ready") || renderer.getContext().isContextLost()) throw new Error("Preview unavailable");
+    const width = 1024, height = 768;
+    const output = document.createElement("canvas");
+    output.width = width;
+    output.height = height;
+    const context = output.getContext("2d", { alpha: false });
+    if (!context) throw new Error("Capture unavailable");
+    const previousSize = renderer.getSize(new Three.Vector2());
+    const previousRatio = renderer.getPixelRatio();
+    const snapshot = camera.clone();
+    snapshot.aspect = width / height;
+    snapshot.updateProjectionMatrix();
+    positionCamera(snapshot, .55, .32);
+    try {
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, height, false);
+      renderer.render(scene, snapshot);
+      context.fillStyle = "#f7f4ef";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(renderer.domElement, 0, 0);
+    } finally {
+      renderer.setSize(previousSize.x, previousSize.y, false);
+      renderer.setPixelRatio(previousRatio);
+      dirty = true;
+    }
+    for (const quality of [.92, .8, .65]) {
+      const blob = await new Promise(resolve => output.toBlob(resolve, "image/jpeg", quality));
+      if (blob?.type === "image/jpeg" && blob.size > 0 && blob.size <= 512 * 1024) return blob;
+    }
+    throw new Error("Could not encode reference");
   };
+  return update;
 }
 
 const stage = document.getElementById("atStage");
