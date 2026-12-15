@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&amp;display=swap&amp;subset=vietnamese">
   <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="dock.css">
-  <script defer src="cau-hinh.js"></script>
+  <script defer src="cau-hinh.js?v=3"></script>
   <script defer src="du-lieu.js"></script>
   <script defer src="noi-dung.js"></script>
-  <link rel="preload" href="site.js?v=4" as="script">
+  <link rel="preload" href="site.js?v=5" as="script">
   <script>
     function loadSiteScript(src, retry = true) {
       return new Promise((resolve, reject) => {
@@ -35,8 +35,8 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       try {
-        await loadSiteScript("site.js?v=4");
-        await Promise.all(["dich-vu.js", "trang-chu.js?v=4", "dock.js"].map(src => loadSiteScript(src)));
+        await loadSiteScript("site.js?v=5");
+        await Promise.all(["dich-vu.js", "trang-chu.js?v=5", "dock.js"].map(src => loadSiteScript(src)));
       } catch (error) {
         console.error(error);
       }

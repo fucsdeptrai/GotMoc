@@ -2,6 +2,7 @@ import * as Three from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { retryAssetLoad } from "./retryAssetLoad";
+import { showcaseAsset } from "./showcaseAsset";
 
 const SOLES = [
   {
@@ -131,7 +132,7 @@ function initAtelier(stage) {
   const tryOn = document.getElementById("atTryOn");
   let transferring = false;
   function syncTryOn() {
-    tryOn.disabled = transferring || !stage.classList.contains("ready");
+    tryOn.disabled = transferring || stage.hasAttribute("aria-busy") || !stage.classList.contains("ready") || stage.classList.contains("nogl");
   }
   updatePreview = createPreview(stage, state, renderer, motion, syncTryOn);
   bindTryOn(tryOn, updatePreview.capture, busy => {
@@ -226,7 +227,7 @@ function drawStrap(texture, { color, pattern }) {
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, width, height);
 
-  // Regenerate the same fabric grain whenever this strap is selected.
+  // Give every strap the same deterministic fabric grain.
   let seed = 3;
   const random = () => {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
@@ -403,8 +404,7 @@ function fitStrap(sole, clothMaterial, trimMaterial) {
 async function loadPair(loader, slug, clothMaterial, trimMaterial) {
   await loadLocalShowcaseAssets();
   const file = slug + ".glb";
-  const url = window.gotMocShowcaseAssets?.[file] ?? "assets/showcase/" + file;
-  const { scene } = await loader.loadAsync(url);
+  const { scene } = await loader.loadAsync(showcaseAsset(file));
   let sole, heelPad;
   scene.traverse(object => {
     const name = object.userData.name ?? "";
@@ -436,7 +436,7 @@ async function loadPair(loader, slug, clothMaterial, trimMaterial) {
       object.receiveShadow = true;
     }
   });
-  return pair;
+  return { pair, bounds: new Three.Box3().setFromObject(pair, true).getBoundingSphere(new Three.Sphere()) };
 }
 
 function createPreview(stage, state, renderer, motion, syncTryOn) {
@@ -473,45 +473,60 @@ function createPreview(stage, state, renderer, motion, syncTryOn) {
   ground.receiveShadow = true;
   scene.add(new Three.HemisphereLight(0xfff6e9, 0xb8a18b, 1.8), key, rim, ground, display);
 
-  const cloth = canvasTexture(renderer, 1024, 512);
-  const clothMaterial = new Three.MeshStandardMaterial({ map: cloth, alphaTest: .5, side: Three.DoubleSide });
+  const strapTextures = STRAPS.map(strap => {
+    const texture = canvasTexture(renderer, 1024, 512);
+    drawStrap(texture, strap);
+    return texture;
+  });
+  const clothMaterial = new Three.MeshStandardMaterial({ map: strapTextures[0], alphaTest: .5, side: Three.DoubleSide });
   const trimMaterial = new Three.MeshStandardMaterial({ roughness: .55 });
 
   let selectedRequest = 0;
   let dirty = true;
-  async function selectSole() {
-    const { slug } = SOLES[state.sole];
-    const request = ++selectedRequest;
-    stage.classList.remove("ready", "nogl");
-    syncTryOn();
-    display.visible = false;
-    dirty = true;
+  function preparePair(slug) {
     if (!pairs.has(slug)) {
       pairs.set(slug, loadPair(loader, slug, clothMaterial, trimMaterial).catch(error => {
         pairs.delete(slug);
         throw error;
       }));
     }
+    return pairs.get(slug);
+  }
+
+  for (const { slug } of SOLES) {
+    preparePair(slug).catch(() => {});
+  }
+
+  async function selectSole() {
+    const { slug } = SOLES[state.sole];
+    const request = ++selectedRequest;
+    stage.classList.remove("nogl");
+    stage.setAttribute("aria-busy", "true");
+    syncTryOn();
     try {
-      const pair = await pairs.get(slug);
+      const { pair, bounds } = await preparePair(slug);
       if (request !== selectedRequest) return;
       display.clear();
       display.add(pair);
-      new Three.Box3().setFromObject(pair, true).getBoundingSphere(framing);
+      framing.copy(bounds);
       display.visible = true;
       dirty = true;
       stage.classList.add("ready");
-      syncTryOn();
     } catch (error) {
       if (request !== selectedRequest) return;
       console.error(error);
       stage.classList.add("nogl");
+    } finally {
+      if (request === selectedRequest) {
+        stage.removeAttribute("aria-busy");
+        syncTryOn();
+      }
     }
   }
 
   function updateStrap() {
     const strap = STRAPS[state.strap];
-    drawStrap(cloth, strap);
+    clothMaterial.map = strapTextures[state.strap];
     clothMaterial.roughness = strap.roughness;
     trimMaterial.color.set(strap.color).multiplyScalar(.68);
   }

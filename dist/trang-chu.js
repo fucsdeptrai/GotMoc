@@ -15,7 +15,7 @@
 
   function loadShowcase() {
     loadLocalShowcaseAssets()
-      .then(() => loadSiteScript("vong-xoay.js?v=4"))
+      .then(() => loadSiteScript("vong-xoay.js?v=5"))
       .catch(showLoadError);
   }
 

@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
-import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
+import { Environment, OrbitControls, useEnvironment, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
   Box3, CatmullRomCurve3, Group, LatheGeometry, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, ShaderChunk, Spherical, Vector2, Vector3,
@@ -7,11 +7,7 @@ import {
 } from "three";
 import { retryAssetLoad } from "../retryAssetLoad";
 
-const localAssets = (window as Window & { gotMocShowcaseAssets?: Record<string, string> }).gotMocShowcaseAssets;
-
-function showcaseAsset(name: string) {
-  return localAssets?.[name] ?? "assets/showcase/" + name;
-}
+import { showcaseAsset } from "../showcaseAsset";
 
 const STUDIO_ENVIRONMENT_PATH = showcaseAsset("studio_small_03_1k.hdr");
 export const CLOG_MODELS = [
@@ -22,6 +18,11 @@ export const CLOG_MODELS = [
   { slug: "uyen-moc" }
 ];
 const MODEL_PATHS = CLOG_MODELS.map(({ slug }) => showcaseAsset(slug + ".glb"));
+
+export function preloadClogStage() {
+  useGLTF.preload(MODEL_PATHS, false, true, retryAssetLoad);
+  useEnvironment.preload({ files: STUDIO_ENVIRONMENT_PATH, extensions: retryAssetLoad });
+}
 const FLOOR_Y = -.06;
 const PLINTHS = [
   { x: 0, z: 0, top: .32, radius: .75, color: "#d3c4ab" },

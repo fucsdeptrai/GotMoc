@@ -26,7 +26,7 @@ const contactRoutes = {
 };
 let activePage;
 let activeRoute;
-let atelierRequested = false;
+let atelierRequest;
 let localShowcaseAssets;
 
 // Pages cached before the startup script was added still load this file directly.
@@ -54,6 +54,21 @@ function loadLocalShowcaseAssets() {
     throw error;
   });
   return localShowcaseAssets;
+}
+
+function loadAtelier() {
+  atelierRequest ??= loadSiteScript("atelier.js?v=4").catch(() => {
+    atelierRequest = undefined;
+    if (activePage?.dataset.page === "thiet-ke") {
+      document.getElementById("atStage").classList.add("nogl");
+    }
+  });
+}
+
+for (const eventName of ["pointerover", "focusin"]) {
+  document.addEventListener(eventName, event => {
+    if (event.target.closest('a[href="#/thiet-ke"]')) loadAtelier();
+  });
 }
 
 function getRoutePath() {
@@ -100,12 +115,7 @@ function route() {
     ? activePage.querySelector("h1").textContent + " | Gót Mộc"
     : "Gót Mộc Việt Nam";
 
-  if (activePath === "thiet-ke" && !atelierRequested) {
-    atelierRequested = true;
-    loadSiteScript("atelier.js").catch(() => {
-      document.getElementById("atStage").classList.add("nogl");
-    });
-  }
+  if (activePath === "thiet-ke") loadAtelier();
 
   if (previousPage) {
     window.scrollTo(0, 0);

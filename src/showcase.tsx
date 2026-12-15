@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { CLOG_MODELS, ClogStage3D, wrapClog } from "./components/ClogStage3D";
+import { CLOG_MODELS, ClogStage3D, preloadClogStage, wrapClog } from "./components/ClogStage3D";
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -147,4 +147,7 @@ function Showcase({ container, info }: { container: HTMLElement; info: HTMLEleme
 
 const container = document.getElementById("spin-showcase");
 const info = document.getElementById("spin-info");
-if (container) createRoot(container).render(<Showcase container={container} info={info} />);
+if (container) {
+  preloadClogStage();
+  createRoot(container).render(<Showcase container={container} info={info} />);
+}
