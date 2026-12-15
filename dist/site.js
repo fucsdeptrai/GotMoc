@@ -180,7 +180,9 @@ for (const menu of navMenus) {
     }, 120);
   });
   menu.addEventListener("focusout", event => {
-    if (menu.contains(event.relatedTarget) || (navHover.matches && menu.matches(":hover"))) return;
+    // WebKit can blur the summary before dispatching a tap's click on a link.
+    if (!event.relatedTarget || menu.contains(event.relatedTarget) ||
+        (navHover.matches && menu.matches(":hover"))) return;
     menu.open = false;
   });
 }

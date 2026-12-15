@@ -14,7 +14,7 @@
   <script defer src="cau-hinh.js"></script>
   <script defer src="du-lieu.js"></script>
   <script defer src="noi-dung.js"></script>
-  <link rel="preload" href="site.js" as="script">
+  <link rel="preload" href="site.js?v=4" as="script">
   <script>
     function loadSiteScript(src, retry = true) {
       return new Promise((resolve, reject) => {
@@ -35,7 +35,7 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       try {
-        await loadSiteScript("site.js");
+        await loadSiteScript("site.js?v=4");
         await Promise.all(["dich-vu.js", "trang-chu.js?v=4", "dock.js"].map(src => loadSiteScript(src)));
       } catch (error) {
         console.error(error);
